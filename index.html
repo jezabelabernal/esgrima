@@ -208,6 +208,21 @@
       gap: 0.75rem;
     }
 
+    .tactical-group-title {
+      font-family: var(--font-display);
+      color: var(--gold-bright);
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: 1.5rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dashed var(--ink-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
     .motion-toolbar {
       display: inline-flex;
       align-items: center;
@@ -633,7 +648,7 @@
     }
 
     .treta-visual-banner svg {
-      width: 210px;
+      width: 224px;
       max-width: 100%;
       height: auto;
       display: block;
@@ -655,6 +670,42 @@
       letter-spacing: 0.05em;
       color: var(--gold);
       margin-bottom: 0.22rem;
+    }
+
+    .practical-one-liner {
+      background: rgba(200, 157, 76, 0.09);
+      border-left: 3px solid var(--gold-bright);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0 3px 3px 0;
+      margin: 0.65rem 0;
+      font-size: 0.9rem;
+      color: var(--parchment-text);
+    }
+
+    .practical-one-liner strong {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-right: 0.35rem;
+    }
+
+    .treta-notes {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--parchment-muted);
+      margin-top: 0.5rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .treta-notes li strong {
+      color: var(--parchment-text);
+    }
+
+    .treta-notes li.mistake-item strong {
+      color: #f3a49f;
     }
 
     @keyframes pulseMarker {
@@ -975,11 +1026,9 @@
               <span class="body-legend"><strong>●</strong> Centro/Hombros · <strong>◡</strong> Pies · <strong>→</strong> Mirada/Punta</span>
             </div>
             <svg width="360" height="156" viewBox="0 0 360 156">
-              <!-- 1. Posición inicial / círculo común -->
               <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. MEDIDA Y COMPÁS</text>
               <circle cx="84" cy="84" r="38" fill="none" stroke="#c89d4c" stroke-width="1.5" stroke-dasharray="4,3"/>
               <line x1="46" y1="84" x2="122" y2="84" stroke="#e7c67d" stroke-width="1.2"/>
-              <!-- Pies y centro de gravedad A -->
               <ellipse cx="78" cy="76" rx="4" ry="2.2" fill="#e7c67d"/>
               <ellipse cx="88" cy="92" rx="4" ry="2.2" fill="#e7c67d"/>
               <circle cx="84" cy="84" r="4.5" fill="#e7c67d" class="anim-pulse"/>
@@ -987,13 +1036,10 @@
               <line x1="84" y1="84" x2="104" y2="72" stroke="#c89d4c" stroke-width="1" stroke-dasharray="2,2"/>
               <text x="16" y="138" fill="#b6a893" font-size="8.2">1→2: Salida angular sin entrar de frente</text>
 
-              <!-- 2 & 3. Atajo y resultado en vista cenital -->
               <text x="158" y="14" fill="#f3a49f" font-size="8.6" font-weight="bold">2→3. ATAJO Y CONTROL</text>
-              <!-- Rival B -->
               <circle cx="318" cy="64" r="5" fill="#c2423b"/>
               <line x1="318" y1="64" x2="226" y2="96" stroke="#cfd8e0" stroke-width="2.2"/>
               <text x="292" y="54" fill="#f3a49f" font-size="8">Rival (B)</text>
-              <!-- Tú A desplazándote y sujetando -->
               <g class="anim-step-diag">
                 <ellipse cx="182" cy="48" rx="4" ry="2.2" fill="#e7c67d"/>
                 <ellipse cx="192" cy="60" rx="4" ry="2.2" fill="#e7c67d"/>
@@ -1029,13 +1075,10 @@
             </div>
             <svg width="360" height="156" viewBox="0 0 360 156">
               <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. CENTRO → 2. BARRIDO → 3. CORTE BAJO</text>
-              <!-- Arco de barrido cenital -->
               <path d="M52,96 Q180,26 308,96" fill="none" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/>
               <text x="116" y="34" fill="#e7c67d" font-size="8.2">2. Barrido amplio de dos manos</text>
-              <!-- Línea de corte bajo -->
               <line x1="52" y1="96" x2="308" y2="96" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="4,3"/>
               <text x="122" y="110" fill="#f3a49f" font-size="8.2">3. Corte bajo / cierre de espacio</text>
-              <!-- Pies y centro en movimiento -->
               <g class="anim-step-lat">
                 <ellipse cx="173" cy="76" rx="4" ry="2.2" fill="#e7c67d"/>
                 <ellipse cx="187" cy="76" rx="4" ry="2.2" fill="#e7c67d"/>
@@ -1071,17 +1114,14 @@
             </div>
             <svg width="360" height="156" viewBox="0 0 360 156">
               <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. VOR (INICIATIVA) → 2. INDES (FÜHLEN) → 3. NACH</text>
-              <!-- 1. Vor -->
               <ellipse cx="44" cy="40" rx="4" ry="2.2" fill="#e7c67d"/>
               <circle cx="48" cy="46" r="5" fill="#c89d4c"/>
               <line x1="22" y1="46" x2="178" y2="46" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/>
               <text x="22" y="30" fill="#e7c67d" font-size="8.2">1. VOR: tomas la iniciativa</text>
 
-              <!-- 2. Indes -->
               <circle cx="182" cy="74" r="5.5" fill="#c2423b" class="anim-pulse"/>
               <text x="114" y="68" fill="#f3a49f" font-size="8.2">2. INDES: cruce y tacto (Fühlen)</text>
 
-              <!-- 3. Nach -->
               <line x1="120" y1="104" x2="328" y2="104" stroke="#cfd8e0" stroke-width="2" class="anim-dash"/>
               <text x="196" y="118" fill="#cfd8e0" font-size="8.2">3. NACH: respuesta / continuación</text>
               <text x="22" y="138" fill="#b6a893" font-size="8.2">Lees en el hierro si el rival cede o resiste para decidir</text>
@@ -1289,7 +1329,7 @@
     <section id="principios" class="section">
       <div class="folio-heading">
         <h2 class="section-title">Geometría Aplicada, Paradas y Tretas Visuales</h2>
-        <p class="section-desc">Esquemas explicativos en vista cenital (desde arriba) con secuencia 1 → 2 → 3 y conexión física para comprender los compases, la geometría, las paradas y las tretas.</p>
+        <p class="section-desc">Esquemas explicativos en vista cenital (desde arriba) con secuencia 1 → 2 → 3, reacción del rival y lectura práctica para comprender compases, paradas y tretas.</p>
       </div>
 
       <h3 class="sub-heading">
@@ -1313,39 +1353,26 @@
             </div>
             <svg width="360" height="202" viewBox="0 0 360 202">
               <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">VISTA CENITAL: CÍRCULO COMÚN, DIÁMETRO Y TRANSVERSAL</text>
-              <!-- Círculo común -->
               <circle cx="176" cy="102" r="54" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="5,3"/>
-              <!-- Diámetro común -->
               <line x1="122" y1="102" x2="230" y2="102" stroke="#e7c67d" stroke-width="2"/>
               <text x="148" y="115" fill="#e7c67d" font-size="8">Diámetro común</text>
-
-              <!-- Líneas infinitas laterales -->
               <line x1="122" y1="26" x2="122" y2="164" stroke="#9ca7b0" stroke-width="1.3" stroke-dasharray="3,3"/>
               <line x1="230" y1="26" x2="230" y2="164" stroke="#9ca7b0" stroke-width="1.3" stroke-dasharray="3,3"/>
               <text x="86" y="34" fill="#cfd8e0" font-size="7.8">Línea infinita</text>
-
-              <!-- Línea transversal (2. Desplazamiento) -->
               <line x1="122" y1="102" x2="212" y2="48" stroke="#c2423b" stroke-width="2" class="anim-dash"/>
               <text x="152" y="44" fill="#f3a49f" font-size="8">2. Transversal</text>
-
-              <!-- 1. Diestro A en diámetro con pies, hombros y punta -->
               <ellipse cx="116" cy="94" rx="4" ry="2.2" fill="#e7c67d"/>
               <ellipse cx="126" cy="110" rx="4" ry="2.2" fill="#e7c67d"/>
               <line x1="115" y1="102" x2="129" y2="102" stroke="#e7c67d" stroke-width="1.8"/>
               <line x1="122" y1="102" x2="152" y2="102" stroke="#efe6d5" stroke-width="1.8"/>
-
-              <!-- 2→3. Avance diagonal / abertura -->
               <g class="anim-step-diag">
                 <circle cx="122" cy="102" r="5.5" fill="#c89d4c"/>
                 <line x1="122" y1="102" x2="154" y2="84" stroke="#e7c67d" stroke-width="2"/>
               </g>
-
-              <!-- Rival B -->
               <ellipse cx="226" cy="94" rx="4" ry="2.2" fill="#f3a49f"/>
               <ellipse cx="236" cy="110" rx="4" ry="2.2" fill="#f3a49f"/>
               <circle cx="230" cy="102" r="5.5" fill="#c2423b"/>
               <line x1="230" y1="102" x2="198" y2="102" stroke="#cfd8e0" stroke-width="1.8"/>
-
               <text x="16" y="96" fill="#e7c67d" font-size="8.2">1. Tú (A)</text>
               <text x="239" y="96" fill="#f3a49f" font-size="8.2">Rival (B)</text>
               <text x="54" y="184" fill="#cfd8e0" font-size="8.2">3. Resultado: rompes el eje frontal sin entrar directo a su punta</text>
@@ -1372,7 +1399,6 @@
             </div>
             <svg width="360" height="202" viewBox="0 0 360 202">
               <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. MEDIO DE PROPORCIÓN → 2→3. MEDIO PROPORCIONADO</text>
-              <!-- 1. Medio de Proporción -->
               <ellipse cx="42" cy="48" rx="4" ry="2.2" fill="#e7c67d"/>
               <ellipse cx="52" cy="60" rx="4" ry="2.2" fill="#e7c67d"/>
               <circle cx="46" cy="54" r="5.5" fill="#c89d4c"/>
@@ -1384,8 +1410,6 @@
               <line x1="282" y1="54" x2="220" y2="54" stroke="#9ca7b0" stroke-width="2.2"/>
               <text x="262" y="38" fill="#f3a49f" font-size="7.8">Rival</text>
               <text x="16" y="76" fill="#b6a893" font-size="8.2">1. Medio de Proporción: observas, perfilas y mides sin riesgo.</text>
-
-              <!-- 2→3. Medio Proporcionado -->
               <g class="anim-step-fwd">
                 <ellipse cx="76" cy="118" rx="4" ry="2.2" fill="#e7c67d"/>
                 <ellipse cx="86" cy="130" rx="4" ry="2.2" fill="#e7c67d"/>
@@ -1423,18 +1447,15 @@
               <text x="20" y="38" fill="#e7c67d" font-size="8.2">Fuerte (cerca mano)</text>
               <text x="150" y="38" fill="#cfd8e0" font-size="8.2">Medio</text>
               <text x="254" y="38" fill="#f3a49f" font-size="8.2">Débil (punta)</text>
-
               <ellipse cx="26" cy="54" rx="4" ry="2.2" fill="#e7c67d"/>
               <circle cx="30" cy="60" r="6" fill="#c89d4c"/>
               <line x1="30" y1="60" x2="320" y2="60" stroke="#efe6d5" stroke-width="2.8"/>
               <line x1="126" y1="50" x2="126" y2="70" stroke="#c89d4c" stroke-width="1.4"/>
               <line x1="222" y1="50" x2="222" y2="70" stroke="#c89d4c" stroke-width="1.4"/>
-
               <g class="anim-fulcrum">
                 <line x1="80" y1="124" x2="162" y2="38" stroke="#c2423b" stroke-width="2.2"/>
                 <circle cx="122" cy="60" r="5" fill="#c2423b" class="anim-pulse"/>
               </g>
-
               <text x="16" y="156" fill="#b6a893" font-size="8.2">1→2: Contactas con tu fuerte cerca de la guarnición.</text>
               <text x="16" y="174" fill="#e7c67d" font-size="8.2">3: Tu brazo corto de palanca domina el brazo largo de su punta.</text>
             </svg>
@@ -1465,16 +1486,12 @@
               <circle cx="46" cy="102" r="5.5" fill="#c89d4c"/>
               <line x1="46" y1="102" x2="72" y2="102" stroke="#e7c67d" stroke-width="1.2" stroke-dasharray="2,2"/>
               <text x="18" y="124" fill="#e7c67d" font-size="8">1. Punto A</text>
-
               <circle cx="304" cy="102" r="5.5" fill="#c2423b" class="anim-pulse"/>
               <text x="264" y="124" fill="#f3a49f" font-size="8">3. Punto B</text>
-
               <line x1="46" y1="102" x2="304" y2="102" stroke="#e7c67d" stroke-width="2.1" class="anim-dash"/>
               <text x="114" y="94" fill="#e7c67d" font-size="8">2. Línea recta (menor tiempo)</text>
-
               <path d="M46,102 Q175,28 304,102" fill="none" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="4,3"/>
               <text x="108" y="42" fill="#cfd8e0" font-size="8">Arco amplio (mayor tiempo)</text>
-
               <text x="18" y="158" fill="#b6a893" font-size="8.2">Medida = distancia entre A y B · Tiempo = duración del trayecto.</text>
               <text x="18" y="176" fill="#b6a893" font-size="8">A igual distancia, la línea directa llega antes que el rodeo.</text>
             </svg>
@@ -1779,6 +1796,13 @@
           <option value="Escuela Italiana">Puntos, Líneas, Tiempos y Pases Italianos</option>
           <option value="Escuela Inglesa">Proporción, Medida y Defensa Inglesa</option>
         </select>
+        <select id="filter-treta-problem">
+          <option value="all">Todos los problemas tácticos</option>
+          <option value="Ataque en línea">Problema: Ataque en línea</option>
+          <option value="Hoja pesada encima">Problema: Hoja pesada encima</option>
+          <option value="Guardia alta">Problema: Guardia alta</option>
+          <option value="Corta distancia">Problema: Corta distancia</option>
+        </select>
         <select id="filter-treta-school">
           <option value="all">Todas las escuelas</option>
           <option value="Española">Española</option>
@@ -1787,10 +1811,14 @@
           <option value="Italiana">Italiana</option>
           <option value="Inglesa">Inglesa</option>
         </select>
-        <input type="text" id="search-treta" placeholder="Buscar treta, zornhau, montante, cavazione, silver..." style="min-width:270px;">
+        <select id="group-treta-mode">
+          <option value="flat">Vista: Listado por filtros</option>
+          <option value="problem">Vista: Agrupado por problema táctico</option>
+        </select>
+        <input type="text" id="search-treta" placeholder="Buscar treta, zornhau, montante, cavazione, silver..." style="min-width:250px;">
       </div>
 
-      <div class="grid-2" id="tretas-grid"></div>
+      <div id="tretas-container"></div>
     </section>
 
     <!-- FOLIO IV: FUENTES -->
@@ -1986,26 +2014,286 @@
     ];
 
     const tretas = [
-      { title: "1.ª Treta General: Estrechar", category: "Tretas Generales (Destreza)", school: "Española", source: "Pacheco de Narváez / Etenhard / Tamariz", phrase: "Sujetar y estrechar la espada contraria ganando grados con compás.", visualDesc: "Tu hoja avanza hacia la espada rival y estrecha su línea ganando grados.", tactic: "Se aplica cuando el oponente sostiene su espada en línea; se busca sujetar su hoja y ganar grados hacia su guarnición.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><text x="8" y="12" fill="#cfd8e0" font-size="7.8">Hoja rival</text><line x1="24" y1="66" x2="174" y2="26" stroke="#cfd8e0" stroke-width="2.2"/><path d="M44,22 Q108,24 134,36 Q148,44 122,48" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="44" y="78" fill="#e7c67d" font-size="7.8">Estrecha y gana grados hacia guarnición</text></svg>` },
-      { title: "2.ª Treta General: Línea en Cruz", category: "Tretas Generales (Destreza)", school: "Española", source: "Pacheco de Narváez / Etenhard (1675)", phrase: "Formar cruz sobre la espada contraria para desviarla y abrir paso a la estocada.", visualDesc: "Cruza la hoja propia sobre la del rival en el punto de contacto para desviarla.", tactic: "Permite apartar la hoja rival cuando intenta avanzar o ganar grados y entrar en línea.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="26" y1="58" x2="176" y2="28" stroke="#cfd8e0" stroke-width="2.2"/><g class="anim-step-diag"><line x1="74" y1="16" x2="132" y2="68" stroke="#e7c67d" stroke-width="2.4"/></g><circle cx="102" cy="43" r="4.5" fill="#c2423b" class="anim-pulse"/><text x="26" y="79" fill="#f3a49f" font-size="7.8">Cruz desvía la línea rival</text></svg>` },
-      { title: "3.ª Treta General: Flaqueza bajo la Fuerza", category: "Tretas Generales (Destreza)", school: "Española", source: "Pacheco de Narváez / Tamariz (1696)", phrase: "Ceder por debajo cuando el contrario carga con fuerza sobre nuestra espada.", visualDesc: "Elude por debajo de la presión superior rival para buscar el hueco opuesto.", tactic: "Si el adversario presiona fuertemente por arriba, se elude por debajo para buscar el hueco opuesto.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="46" y1="28" x2="162" y2="28" stroke="#c2423b" stroke-width="2.1"/><text x="108" y="21" fill="#f3a49f" font-size="7.5">Presión arriba</text><path d="M46,34 Q104,70 174,34" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="46" y="79" fill="#e7c67d" font-size="7.8">Pasa por debajo sin chocar</text></svg>` },
-      { title: "4.ª Treta General: Flaqueza sobre la Fuerza", category: "Tretas Generales (Destreza)", school: "Española", source: "Pacheco de Narváez / Lorenz de Rada", phrase: "Elevar y pasar por encima cuando el rival baja o presiona por debajo.", visualDesc: "Eleva la hoja y pasa por encima cuando el contrario baja o presiona abajo.", tactic: "Cuando el contrario baja su punta o presiona por debajo, se pasa por encima buscando ángulo favorable.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="46" y1="58" x2="162" y2="58" stroke="#c2423b" stroke-width="2.1"/><text x="108" y="70" fill="#f3a49f" font-size="7.5">Presión abajo</text><path d="M46,52 Q104,14 174,52" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="46" y="80" fill="#e7c67d" font-size="7.8">Pasa por encima</text></svg>` },
-      { title: "1.ª Treta Particular: La Estocada", category: "Tretas Particulares (Destreza)", school: "Española", source: "Carranza (1582) / Pacheco (1600)", phrase: "Herir de punta por la línea recta conservando la cobertura y el perfil.", visualDesc: "Trayectoria recta directa de punta hacia el objetivo.", tactic: "Emplea la línea recta tras asegurar el control o la distancia adecuada.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><g class="anim-thrust"><line x1="22" y1="42" x2="178" y2="42" stroke="#e7c67d" stroke-width="2.5"/><polygon points="178,42 167,37 167,47" fill="#e7c67d"/></g><text x="22" y="68" fill="#e7c67d" font-size="7.8">Línea recta directa de punta</text></svg>` },
-      { title: "2.ª Treta Particular: El Tajo", category: "Tretas Particulares (Destreza)", school: "Española", source: "Pacheco de Narváez / Etenhard", phrase: "Corte circular desde el lado derecho con el filo verdadero.", visualDesc: "Corte en arco descendente desde el lado derecho.", tactic: "Se descarga buscando el ángulo adecuado sin perder el control corporal.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><path d="M44,16 A56,56 0 0,1 156,60" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><polygon points="156,60 146,57 151,49" fill="#e7c67d"/><text x="24" y="78" fill="#e7c67d" font-size="7.8">Corte circular desde derecha</text></svg>` },
-      { title: "3.ª Treta Particular: El Revés", category: "Tretas Particulares (Destreza)", school: "Española", source: "Pacheco de Narváez / Tamariz", phrase: "Corte circular desde el lado izquierdo hacia el lado contrario.", visualDesc: "Corte en arco desde la izquierda hacia el lado opuesto.", tactic: "Útil cuando se abre línea por el lado izquierdo o tras liberar la hoja.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><path d="M156,16 A56,56 0 0,0 44,60" fill="none" stroke="#c2423b" stroke-width="2.4" class="anim-dash"/><polygon points="44,60 54,57 49,49" fill="#c2423b"/><text x="24" y="78" fill="#f3a49f" font-size="7.8">Corte circular desde izquierda</text></svg>` },
-      { title: "Movimiento de Conclusión", category: "Sujeción y conclusión", school: "Española", source: "Carranza / Pacheco / Thibault (1628)", phrase: "Llegar a la guarnición contraria, sujetarla con la mano izquierda y presentar la punta.", visualDesc: "Acercamiento a la guarnición rival para sujetarla y presentar punta.", tactic: "Neutraliza el arma adversaria a corta distancia.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><g class="anim-step-fwd"><circle cx="56" cy="42" r="8" fill="#c89d4c"/></g><circle cx="146" cy="42" r="8" fill="#c2423b" class="anim-pulse"/><line x1="64" y1="42" x2="138" y2="42" stroke="#e7c67d" stroke-width="2.2"/><text x="24" y="72" fill="#e7c67d" font-size="7.8">Sujeta guarnición y presenta punta</text></svg>` },
-      { title: "Herir sin ser herido", category: "Sujeción y conclusión", school: "Española", source: "Jerónimo Sánchez de Carranza (1582)", phrase: "La verdadera destreza es ciencia demostrativa que enseña a herir sin ser herido.", visualDesc: "Ataque en línea protegido manteniendo defensa y distancia.", tactic: "Evita el golpe simultáneo asegurando defensa y ataque.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><circle cx="44" cy="42" r="20" fill="none" stroke="#c89d4c" stroke-width="1.5"/><g class="anim-thrust"><line x1="44" y1="42" x2="176" y2="42" stroke="#e7c67d" stroke-width="2.2"/><polygon points="176,42 166,37 166,47" fill="#e7c67d"/></g><text x="24" y="76" fill="#b6a893" font-size="7.8">Control previo + ataque seguro</text></svg>` },
-      { title: "Reglas del Montante y Destreza Común", category: "Destreza Común y Montante", school: "Portuguesa", source: "Domingo Luis Godinho (1599) / Diogo Gomes de Figueiredo (1651)", phrase: "Reglas prácticas para el manejo de la espada y del montante en distintas situaciones.", visualDesc: "Barrido amplio del montante con cortes encadenados.", tactic: "Organiza cortes y pasos con arma de dos manos, incluyendo defensa frente a varios oponentes.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><path d="M24,56 Q105,14 186,56" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><line x1="24" y1="56" x2="186" y2="56" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/><text x="24" y="76" fill="#e7c67d" font-size="7.8">Secuencia amplia y cortes bajos</text></svg>` },
-      { title: "Zambullida y Tretas de la Esgrima Vulgar", category: "Destreza Común y Montante", school: "Española", source: "Godinho (1599) / Cruzado y Peralta (1702)", phrase: "Acciones y tretas de la esgrima vulgar y común analizadas en los tratados.", visualDesc: "Descenso por debajo de la línea alta rival.", tactic: "Documentadas en la tradición común y criticadas o contrarrestadas desde la Verdadera Destreza.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="30" y1="24" x2="176" y2="24" stroke="#cfd8e0" stroke-width="2"/><path d="M32,32 Q88,68 178,56" fill="none" stroke="#c2423b" stroke-width="2.4" class="anim-dash"/><text x="24" y="78" fill="#f3a49f" font-size="7.8">Entrada baja bajo línea alta</text></svg>` },
-      { title: "Vor y Nach (Iniciativa y Respuesta)", category: "Escuela Alemana", school: "Alemana", source: "Codex Döbringer (1389) / Meyer (1570)", phrase: "Vor und Nach, das sind zwei Ding, daraus entspringt aller Kunst Ursprung.", visualDesc: "Secuencia entre iniciativa (Vor) y respuesta (Nach).", tactic: "Ordena el tiempo táctico: tomar la iniciativa o responder con precisión.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="20" y1="28" x2="144" y2="28" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/><text x="20" y="19" fill="#e7c67d" font-size="8">VOR (iniciativa)</text><line x1="66" y1="54" x2="188" y2="54" stroke="#c2423b" stroke-width="2" class="anim-dash"/><text x="116" y="70" fill="#f3a49f" font-size="8">NACH (respuesta)</text></svg>` },
-      { title: "Los Cinco Golpes Maestros (Meisterhauen)", category: "Escuela Alemana", school: "Alemana", source: "Liechtenauer / Codex Döbringer (1389) / Meyer (1570)", phrase: "Zornhau, Krumphau, Zwerchhau, Schielhau y Scheitelhau.", visualDesc: "Ángulos cruzados y horizontales de los golpes maestros.", tactic: "Golpes de espada larga que combinan corte, desvío o cambio de ángulo para romper guardias.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="36" y1="18" x2="174" y2="62" stroke="#e7c67d" stroke-width="2" class="anim-dash"/><line x1="36" y1="62" x2="174" y2="18" stroke="#c2423b" stroke-width="2" class="anim-dash"/><line x1="28" y1="40" x2="182" y2="40" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="3,2"/><text x="28" y="78" fill="#b6a893" font-size="7.8">Diagonales y cruce horizontal</text></svg>` },
-      { title: "Fühlen (Tacto en el Hierro)", category: "Escuela Alemana", school: "Alemana", source: "Tradición Liechtenauer / Codex Döbringer (1389)", phrase: "Sentir y leer la presión en la espada del adversario al cruzarse las hojas.", visualDesc: "Contacto entre hojas con lectura de resistencia en el cruce.", tactic: "Permite decidir si girar, ceder o avanzar según la fuerza percibida en el hierro.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="32" y1="58" x2="176" y2="24" stroke="#e7c67d" stroke-width="2"/><line x1="32" y1="24" x2="176" y2="58" stroke="#cfd8e0" stroke-width="2"/><circle cx="104" cy="41" r="5" fill="#c2423b" class="anim-pulse"/><text x="24" y="78" fill="#f3a49f" font-size="7.8">Lee presión en el punto de contacto</text></svg>` },
-      { title: "Puntos, Líneas, Tiempos y Medidas", category: "Escuela Italiana", school: "Italiana", source: "Camillo Agrippa (1553)", phrase: "...questa Professione si governa solamente con punti, linee, tempi, misure...", visualDesc: "Conexión geométrica entre punto de partida y blanco.", tactic: "Analiza la esgrima a partir de puntos, líneas, tiempos y medidas.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><circle cx="34" cy="46" r="5" fill="#c89d4c"/><circle cx="174" cy="46" r="5" fill="#c2423b" class="anim-pulse"/><line x1="34" y1="46" x2="174" y2="46" stroke="#e7c67d" stroke-width="2" class="anim-dash"/><text x="24" y="72" fill="#e7c67d" font-size="7.8">Punto A → Línea/Medida → Punto B</text></svg>` },
-      { title: "Volta Stabile y Mezza Volta", category: "Escuela Italiana", school: "Italiana", source: "Fiore dei Liberi (c. 1409–1410)", phrase: "Distinción entre jugar sin desplazar los pies y pasar adelante o atrás cambiando de lado.", visualDesc: "Desplazamiento de paso cambiando de lado respecto a la guardia.", tactic: "Organiza cómo jugar desde las guardias según se mantenga o cambie el paso.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><circle cx="52" cy="54" r="5" fill="#c89d4c"/><path d="M52,54 Q108,18 160,54" fill="none" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/><text x="24" y="76" fill="#b6a893" font-size="7.8">Paso con cambio de lado</text></svg>` },
-      { title: "Preferencia de la Estocada y Uso del Engaño", category: "Escuela Italiana", school: "Italiana", source: "Giacomo di Grassi (1570)", phrase: "Relación entre longitud de armas, estocada, corte y engaño en ataque y defensa.", visualDesc: "Proyección directa de punta según longitud del arma.", tactic: "Relaciona la técnica con la longitud del arma y el engaño táctico.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><g class="anim-thrust"><line x1="24" y1="42" x2="178" y2="42" stroke="#e7c67d" stroke-width="2.3"/><polygon points="178,42 168,37 168,47" fill="#e7c67d"/></g><text x="24" y="70" fill="#e7c67d" font-size="7.8">Estocada directa según medida</text></svg>` },
-      { title: "Cavazione y Juego en Distancia Corta", category: "Escuela Italiana", school: "Italiana", source: "Capoferro (1610) / Tradición Italiana", phrase: "Eludir por debajo de la hoja rival y resolver en distancia corta.", visualDesc: "Pase por debajo de la hoja contraria hacia la abertura.", tactic: "Evita la oposición directa pasando por debajo hacia el blanco abierto.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><path d="M44,36 Q96,74 164,34" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><line x1="88" y1="22" x2="114" y2="56" stroke="#c2423b" stroke-width="2.2"/><text x="24" y="78" fill="#b6a893" font-size="7.8">Elude hoja rival por debajo</text></svg>` },
-      { title: "Proporción de Armas y Medida", category: "Escuela Inglesa", school: "Inglesa", source: "George Silver, Paradoxes of Defence (1599)", phrase: "Examen de las proporciones entre armas cortas, medias y largas y el juicio de distancia.", visualDesc: "Comparación de alcance y proyección según proporción de arma.", tactic: "Evalúa cómo influye la longitud y proporción del arma en la distancia y la defensa.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="24" y1="30" x2="118" y2="30" stroke="#cfd8e0" stroke-width="2"/><g class="anim-thrust"><line x1="24" y1="48" x2="178" y2="48" stroke="#e7c67d" stroke-width="2.2"/><polygon points="178,48 168,43 168,53" fill="#e7c67d"/></g><text x="24" y="74" fill="#b6a893" font-size="7.8">Ajusta paso a la proporción real</text></svg>` },
-      { title: "Defensa y Ofensa en la Ciencia de Defensa", category: "Escuela Inglesa", school: "Inglesa", source: "George Silver (1599) / Joseph Swetnam (1617)", phrase: "Equilibrio entre cubrir las líneas de defensa y golpear con oportunidad.", visualDesc: "Cobertura defensiva con salida ofensiva equilibrada.", tactic: "Prioriza no quedar descubierto al atacar y mantener equilibrio corporal.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><rect x="74" y="18" width="44" height="44" rx="4" fill="rgba(200,157,76,0.14)" stroke="#c89d4c" stroke-width="1.6"/><g class="anim-thrust"><line x1="118" y1="40" x2="184" y2="40" stroke="#e7c67d" stroke-width="2.2"/><polygon points="184,40 174,35 174,45" fill="#e7c67d"/></g><text x="24" y="78" fill="#e7c67d" font-size="7.8">Defensa firme + golpe oportuno</text></svg>` }
+      {
+        title: "1.ª Treta General: Estrechar",
+        category: "Tretas Generales (Destreza)",
+        problem: "Ataque en línea",
+        school: "Española",
+        source: "Pacheco de Narváez / Etenhard / Tamariz",
+        phrase: "Sujetar y estrechar la espada contraria ganando grados con compás.",
+        practical: "Tomar el hierro del rival y caminar hacia su guarnición para quitarle ángulo y punta.",
+        when: "Cuando el rival adelanta la hoja en línea recta y puedes ganar grados con tu fuerte.",
+        mistake: "Empujar solo con el brazo sin acompañar con el paso de compás o dejar tu propio centro descubierto.",
+        visualDesc: "Rival (gris/rojo) amenaza en línea; tu hoja estrecha su acero y avanza hacia su guarnición.",
+        tactic: "Se aplica cuando el oponente sostiene su espada en línea; se busca sujetar su hoja y ganar grados hacia su guarnición.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="186" cy="46" r="6" fill="#9ca7b0"/><line x1="186" y1="46" x2="88" y2="46" stroke="#c2423b" stroke-width="2" stroke-dasharray="4,2"/><text x="148" y="34" fill="#f3a49f" font-size="7.5">Amenaza rival</text><circle cx="34" cy="46" r="6" fill="#c89d4c"/><g class="anim-step-fwd"><line x1="34" y1="46" x2="118" y2="46" stroke="#e7c67d" stroke-width="2.5"/><circle cx="112" cy="46" r="4" fill="#e7c67d" class="anim-pulse"/></g><text x="24" y="76" fill="#e7c67d" font-size="7.6">Estrecha su línea y avanza hacia su guarda</text></svg>`
+      },
+      {
+        title: "2.ª Treta General: Línea en Cruz",
+        category: "Tretas Generales (Destreza)",
+        problem: "Ataque en línea",
+        school: "Española",
+        source: "Pacheco de Narváez / Etenhard (1675)",
+        phrase: "Formar cruz sobre la espada contraria para desviarla y abrir paso a la estocada.",
+        practical: "Cruzar tu hoja por encima de la suya en el choque para desviar su punta y entrar por el hueco.",
+        when: "Cuando el rival tira o adelanta por una línea y buscas apartar su hoja con oposición limpia.",
+        mistake: "Cruzar demasiado lejos de tu guardia (en el débil) o quedarte parado en la cruz sin rematar.",
+        visualDesc: "Rival (gris/rojo) proyecta su amenaza; tu hoja forma cruz en el contacto y desvía su línea.",
+        tactic: "Permite apartar la hoja rival cuando intenta avanzar o ganar grados y entrar en línea.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="188" cy="54" r="6" fill="#9ca7b0"/><line x1="188" y1="54" x2="72" y2="34" stroke="#c2423b" stroke-width="2" class="anim-dash"/><text x="142" y="34" fill="#f3a49f" font-size="7.5">Línea rival</text><circle cx="34" cy="44" r="6" fill="#c89d4c"/><g class="anim-step-diag"><line x1="86" y1="18" x2="138" y2="68" stroke="#e7c67d" stroke-width="2.5"/></g><circle cx="114" cy="42" r="4.5" fill="#c2423b" class="anim-pulse"/><text x="22" y="82" fill="#e7c67d" font-size="7.6">Cruz desvía la amenaza y abre paso</text></svg>`
+      },
+      {
+        title: "3.ª Treta General: Flaqueza bajo la Fuerza",
+        category: "Tretas Generales (Destreza)",
+        problem: "Hoja pesada encima",
+        school: "Española",
+        source: "Pacheco de Narváez / Tamariz (1696)",
+        phrase: "Ceder por debajo cuando el contrario carga con fuerza sobre nuestra espada.",
+        practical: "Escurrirte por debajo cuando el rival te aplasta o presiona fuerte desde arriba.",
+        when: "Cuando sientes peso o presión superior del rival y forcejear de frente te pone en desventaja.",
+        mistake: "Intentar aguantar a pulso una carga pesada arriba o bajar la punta sin proteger la distancia.",
+        visualDesc: "Rival (gris/rojo) carga con fuerza arriba; tu hoja pasa por debajo buscando el hueco.",
+        tactic: "Si el adversario presiona fuertemente por arriba, se elude por debajo para buscar el hueco opuesto.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="188" cy="34" r="6" fill="#9ca7b0"/><line x1="188" y1="34" x2="76" y2="34" stroke="#c2423b" stroke-width="2.2"/><text x="128" y="24" fill="#f3a49f" font-size="7.5">Carga pesada rival</text><circle cx="34" cy="46" r="6" fill="#c89d4c"/><path d="M44,40 Q104,74 176,38" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="22" y="83" fill="#e7c67d" font-size="7.6">Elude por debajo de la presión superior</text></svg>`
+      },
+      {
+        title: "4.ª Treta General: Flaqueza sobre la Fuerza",
+        category: "Tretas Generales (Destreza)",
+        problem: "Guardia alta",
+        school: "Española",
+        source: "Pacheco de Narváez / Lorenz de Rada",
+        phrase: "Elevar y pasar por encima cuando el rival baja o presiona por debajo.",
+        practical: "Levantar la hoja y pasar por encima cuando el rival tiene la guardia/punta baja o presiona abajo.",
+        when: "Cuando el contrario baja su defensa o carga por debajo dejando despejada la línea superior.",
+        mistake: "Subir el brazo sin control del cuerpo o pasar por encima cuando el rival ya está armado arriba.",
+        visualDesc: "Rival (gris/rojo) amenaza o presiona abajo; tu hoja pasa por encima hacia el hueco alto.",
+        tactic: "Cuando el contrario baja su punta o presiona por debajo, se pasa por encima buscando ángulo favorable.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="188" cy="58" r="6" fill="#9ca7b0"/><line x1="188" y1="58" x2="82" y2="58" stroke="#c2423b" stroke-width="2.2"/><text x="128" y="71" fill="#f3a49f" font-size="7.5">Amenaza/presión baja</text><circle cx="34" cy="44" r="6" fill="#c89d4c"/><path d="M44,50 Q104,14 176,48" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="22" y="84" fill="#e7c67d" font-size="7.6">Pasa por encima buscando el hueco alto</text></svg>`
+      },
+      {
+        title: "1.ª Treta Particular: La Estocada",
+        category: "Tretas Particulares (Destreza)",
+        problem: "Ataque en línea",
+        school: "Española",
+        source: "Carranza (1582) / Pacheco (1600)",
+        phrase: "Herir de punta por la línea recta conservando la cobertura y el perfil.",
+        practical: "Lanzar la punta recta al blanco cuando la línea está abierta y la distancia es justa.",
+        when: "Cuando has ganado ángulo, desviado el hierro rival o el contrario deja franco el eje recto.",
+        mistake: "Estirar el brazo antes del paso o entrar en línea recta sin haber neutralizado antes la punta rival.",
+        visualDesc: "Rival (gris/rojo) con línea abierta; tu punta avanza recta y directa sobre el blanco.",
+        tactic: "Emplea la línea recta tras asegurar el control o la distancia adecuada.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="188" cy="44" r="6" fill="#9ca7b0"/><line x1="188" y1="44" x2="146" y2="56" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="3,2"/><text x="148" y="28" fill="#f3a49f" font-size="7.5">Hueco abierto</text><circle cx="34" cy="44" r="6" fill="#c89d4c"/><g class="anim-thrust"><line x1="34" y1="44" x2="178" y2="44" stroke="#e7c67d" stroke-width="2.5"/><polygon points="178,44 168,39 168,49" fill="#e7c67d"/></g><text x="22" y="80" fill="#e7c67d" font-size="7.6">Estocada directa por la línea recta</text></svg>`
+      },
+      {
+        title: "2.ª Treta Particular: El Tajo",
+        category: "Tretas Particulares (Destreza)",
+        problem: "Guardia alta",
+        school: "Española",
+        source: "Pacheco de Narváez / Etenhard",
+        phrase: "Corte circular desde el lado derecho con el filo verdadero.",
+        practical: "Lanzar un corte circular desde tu derecha con el filo principal hacia el lado abierto del rival.",
+        when: "Cuando el rival expone su costado izquierdo o su línea alta/media tras un compás favorable.",
+        mistake: "Golpear solo con la muñeca o dar un círculo enorme que dé tiempo al rival a entrar antes.",
+        visualDesc: "Rival (gris/rojo) en guardia; tu tajo baja en arco desde la derecha hacia su flanco.",
+        tactic: "Se descarga buscando el ángulo adecuado sin perder el control corporal.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="182" cy="48" r="6" fill="#9ca7b0"/><line x1="182" y1="48" x2="132" y2="32" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="3,2"/><text x="144" y="24" fill="#f3a49f" font-size="7.5">Flanco/guardia</text><path d="M54,16 A58,58 0 0,1 168,56" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><polygon points="168,56 158,53 163,45" fill="#e7c67d"/><text x="22" y="82" fill="#e7c67d" font-size="7.6">Corte circular desde la derecha</text></svg>`
+      },
+      {
+        title: "3.ª Treta Particular: El Revés",
+        category: "Tretas Particulares (Destreza)",
+        problem: "Guardia alta",
+        school: "Española",
+        source: "Pacheco de Narváez / Tamariz",
+        phrase: "Corte circular desde el lado izquierdo hacia el lado contrario.",
+        practical: "Cortar en arco desde tu izquierda hacia el otro lado cuando se abre ese carril.",
+        when: "Cuando la defensa del rival se desplaza a tu derecha y deja libre su lado derecho/alto.",
+        mistake: "Girar el torso de espaldas o perder el equilibrio al terminar el recorrido del corte.",
+        visualDesc: "Rival (gris/rojo) cubierto a un lado; tu revés cruza desde la izquierda hacia su abertura.",
+        tactic: "Útil cuando se abre línea por el lado izquierdo o tras liberar la hoja.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="182" cy="48" r="6" fill="#9ca7b0"/><line x1="182" y1="48" x2="134" y2="62" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="3,2"/><text x="136" y="74" fill="#f3a49f" font-size="7.5">Línea rival</text><path d="M158,16 A58,58 0 0,0 44,56" fill="none" stroke="#c2423b" stroke-width="2.4" class="anim-dash"/><polygon points="44,56 54,53 49,45" fill="#c2423b"/><text x="22" y="84" fill="#f3a49f" font-size="7.6">Corte circular desde la izquierda</text></svg>`
+      },
+      {
+        title: "Movimiento de Conclusión",
+        category: "Sujeción y conclusión",
+        problem: "Corta distancia",
+        school: "Española",
+        source: "Carranza / Pacheco / Thibault (1628)",
+        phrase: "Llegar a la guarnición contraria, sujetarla con la mano izquierda y presentar la punta.",
+        practical: "Entrar a corta distancia, sujetar la guarnición del rival con tu mano libre y apuntarle con la espada.",
+        when: "Cuando ya estás a corta distancia tras controlar o desviar su espada y quieres anular su arma.",
+        mistake: "Intentar la conclusión desde lejos o acercarse sin haber controlado antes la amenaza de su punta.",
+        visualDesc: "Rival (gris/rojo) en corta distancia; avanzas y sujetas su guarnición controlando su punta.",
+        tactic: "Neutraliza el arma adversaria a corta distancia.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="176" cy="44" r="7" fill="#9ca7b0"/><line x1="176" y1="44" x2="134" y2="54" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="3,2"/><g class="anim-step-fwd"><circle cx="66" cy="44" r="7" fill="#c89d4c"/><line x1="73" y1="44" x2="162" y2="44" stroke="#e7c67d" stroke-width="2.3"/></g><circle cx="164" cy="44" r="4.5" fill="#c2423b" class="anim-pulse"/><text x="22" y="78" fill="#e7c67d" font-size="7.6">Sujeta su guarnición en corta distancia</text></svg>`
+      },
+      {
+        title: "Herir sin ser herido",
+        category: "Sujeción y conclusión",
+        problem: "Ataque en línea",
+        school: "Española",
+        source: "Jerónimo Sánchez de Carranza (1582)",
+        phrase: "La verdadera destreza es ciencia demostrativa que enseña a herir sin ser herido.",
+        practical: "Atacar asegurando primero que el rival no pueda alcanzarte a la vez.",
+        when: "En cualquier entrada: prioriza ángulo, medida y control antes de lanzar el golpe.",
+        mistake: "Atacar 'a ciegas' confiando solo en la velocidad y aceptando un golpe doble.",
+        visualDesc: "Rival (gris/rojo) con su línea marcada; entras con cobertura previa y punta al blanco.",
+        tactic: "Evita el golpe simultáneo asegurando defensa y ataque.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="188" cy="44" r="6" fill="#9ca7b0"/><line x1="188" y1="44" x2="128" y2="44" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="3,2"/><circle cx="44" cy="44" r="18" fill="none" stroke="#c89d4c" stroke-width="1.5"/><g class="anim-thrust"><line x1="44" y1="44" x2="176" y2="44" stroke="#e7c67d" stroke-width="2.3"/><polygon points="176,44 166,39 166,49" fill="#e7c67d"/></g><text x="22" y="80" fill="#b6a893" font-size="7.6">Cobertura previa + golpe sin doble</text></svg>`
+      },
+      {
+        title: "Reglas del Montante y Destreza Común",
+        category: "Destreza Común y Montante",
+        problem: "Hoja pesada encima",
+        school: "Portuguesa",
+        source: "Domingo Luis Godinho (1599) / Diogo Gomes de Figueiredo (1651)",
+        phrase: "Reglas prácticas para el manejo de la espada y del montante en distintas situaciones.",
+        practical: "Mover el montante con amplitud y cortes bajos encadenados para limpiar el espacio.",
+        when: "Cuando enfrentas presión pesada o múltiples rivales y necesitas mantener distancia y control.",
+        mistake: "Frenar el arma a medio camino o perder el eje de los pies durante los giros.",
+        visualDesc: "Rivales/amenazas (rojo/gris) a los lados; el barrido y corte bajo cierran el espacio.",
+        tactic: "Organiza cortes y pasos con arma de dos manos, incluyendo defensa frente a varios oponentes.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="32" cy="36" r="5" fill="#9ca7b0"/><circle cx="192" cy="36" r="5" fill="#c2423b"/><line x1="32" y1="36" x2="88" y2="44" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/><line x1="192" y1="36" x2="136" y2="44" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/><path d="M26,56 Q112,14 198,56" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="24" y="80" fill="#e7c67d" font-size="7.6">Barrido y corte bajo de montante</text></svg>`
+      },
+      {
+        title: "Zambullida y Tretas de la Esgrima Vulgar",
+        category: "Destreza Común y Montante",
+        problem: "Guardia alta",
+        school: "Española",
+        source: "Godinho (1599) / Cruzado y Peralta (1702)",
+        phrase: "Acciones y tretas de la esgrima vulgar y común analizadas en los tratados.",
+        practical: "Colarse por debajo de una línea alta lanzada arriba para buscar un golpe bajo.",
+        when: "Cuando el rival ataca o mantiene la guardia muy alta y deja libre el carril inferior.",
+        mistake: "Bajar la cabeza sin control de la distancia ni de la punta rival que cae.",
+        visualDesc: "Rival (gris/rojo) amenaza arriba; la trayectoria baja pasa por debajo de su línea.",
+        tactic: "Documentadas en la tradición común y criticadas o contrarrestadas desde la Verdadera Destreza.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="188" cy="24" r="6" fill="#9ca7b0"/><line x1="188" y1="24" x2="86" y2="24" stroke="#c2423b" stroke-width="2"/><text x="126" y="16" fill="#f3a49f" font-size="7.5">Línea alta rival</text><path d="M34,34 Q96,68 178,56" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="22" y="82" fill="#e7c67d" font-size="7.6">Paso bajo cuando su línea está alta</text></svg>`
+      },
+      {
+        title: "Vor y Nach (Iniciativa y Respuesta)",
+        category: "Escuela Alemana",
+        problem: "Ataque en línea",
+        school: "Alemana",
+        source: "Codex Döbringer (1389) / Meyer (1570)",
+        phrase: "Vor und Nach, das sind zwei Ding, daraus entspringt aller Kunst Ursprung.",
+        practical: "O atacas primero tomando el mando (Vor) o respondes a tiempo cuando el rival ataca (Nach).",
+        when: "En todo intercambio: actúa en Vor si ganas el tiempo; responde en Nach si el rival ya inició.",
+        mistake: "Dudar a medio camino entre atacar y defender, quedando a destiempo.",
+        visualDesc: "En Vor tu línea sale primero; si el rival ataca en rojo, respondes en Nach.",
+        tactic: "Ordena el tiempo táctico: tomar la iniciativa o responder con precisión.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><line x1="22" y1="26" x2="152" y2="26" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/><text x="22" y="17" fill="#e7c67d" font-size="7.6">VOR (tú tomas iniciativa)</text><circle cx="188" cy="52" r="5.5" fill="#9ca7b0"/><line x1="188" y1="52" x2="112" y2="52" stroke="#c2423b" stroke-width="2" class="anim-dash"/><line x1="48" y1="64" x2="142" y2="64" stroke="#e7c67d" stroke-width="2"/><text x="22" y="82" fill="#f3a49f" font-size="7.6">Si rival ataca (rojo), respondes en NACH</text></svg>`
+      },
+      {
+        title: "Los Cinco Golpes Maestros (Meisterhauen)",
+        category: "Escuela Alemana",
+        problem: "Guardia alta",
+        school: "Alemana",
+        source: "Liechtenauer / Codex Döbringer (1389) / Meyer (1570)",
+        phrase: "Zornhau, Krumphau, Zwerchhau, Schielhau y Scheitelhau.",
+        practical: "Cinco golpes angulares de espada larga pensados para romper guardias y ganar ángulo sin chocar de frente.",
+        when: "Frente a guardias altas o amenazas armadas donde un golpe simple chocaría contra la guardia.",
+        mistake: "Cortar en línea recta sin girar el filo o sin desplazar el cuerpo fuera del peligro.",
+        visualDesc: "Rival (gris/rojo) en guardia; los golpes maestros cruzan y barren por ángulos distintos.",
+        tactic: "Golpes de espada larga que combinan corte, desvío o cambio de ángulo para romper guardias.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="184" cy="40" r="6" fill="#9ca7b0"/><line x1="184" y1="40" x2="128" y2="34" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="3,2"/><line x1="36" y1="18" x2="172" y2="58" stroke="#e7c67d" stroke-width="2" class="anim-dash"/><path d="M36,58 Q86,20 164,34" fill="none" stroke="#c2423b" stroke-width="2" class="anim-dash"/><text x="22" y="82" fill="#e7c67d" font-size="7.6">Ángulos cruzados contra guardia rival</text></svg>`
+      },
+      {
+        title: "Fühlen (Tacto en el Hierro)",
+        category: "Escuela Alemana",
+        problem: "Hoja pesada encima",
+        school: "Alemana",
+        source: "Tradición Liechtenauer / Codex Döbringer (1389)",
+        phrase: "Sentir y leer la presión en la espada del adversario al cruzarse las hojas.",
+        practical: "Notar en las manos si el rival empuja fuerte o afloja cuando se tocan las hojas.",
+        when: "Al contactar los aceros: si pesa mucho, gira; si cede, entra por el hueco.",
+        mistake: "Mirar solo la punta o forzar contra una presión firme sin cambiar de línea.",
+        visualDesc: "En el cruce (punto rojo), lees la fuerza del rival para girar o avanzar.",
+        tactic: "Permite decidir si girar, ceder o avanzar según la fuerza percibida en el hierro.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="186" cy="44" r="6" fill="#9ca7b0"/><line x1="186" y1="44" x2="52" y2="24" stroke="#c2423b" stroke-width="2"/><line x1="36" y1="58" x2="174" y2="26" stroke="#e7c67d" stroke-width="2.2"/><circle cx="112" cy="39" r="5" fill="#c2423b" class="anim-pulse"/><text x="22" y="82" fill="#f3a49f" font-size="7.6">Lee en el cruce si el rival pesa o cede</text></svg>`
+      },
+      {
+        title: "Puntos, Líneas, Tiempos y Medidas",
+        category: "Escuela Italiana",
+        problem: "Ataque en línea",
+        school: "Italiana",
+        source: "Camillo Agrippa (1553)",
+        phrase: "...questa Professione si governa solamente con punti, linee, tempi, misure...",
+        practical: "Medir bien la distancia (medida) y elegir el camino más rápido (línea) en el momento justo (tiempo).",
+        when: "Antes de lanzar una punta o corte: entra solo cuando la distancia te alcanza y la línea está libre.",
+        mistake: "Lanzarte desde fuera de medida o dar rodeos lentos cuando la línea directa está abierta.",
+        visualDesc: "Rival (gris/rojo) en su punto; la línea directa llega antes que un rodeo largo.",
+        tactic: "Analiza la esgrima a partir de puntos, líneas, tiempos y medidas.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="34" cy="46" r="5" fill="#c89d4c"/><circle cx="186" cy="46" r="6" fill="#9ca7b0"/><circle cx="186" cy="46" r="4" fill="#c2423b" class="anim-pulse"/><line x1="34" y1="46" x2="180" y2="46" stroke="#e7c67d" stroke-width="2.1" class="anim-dash"/><path d="M34,46 Q110,12 186,46" fill="none" stroke="#9ca7b0" stroke-width="1.3" stroke-dasharray="3,3"/><text x="22" y="80" fill="#e7c67d" font-size="7.6">Línea recta y medida exacta = menor tiempo</text></svg>`
+      },
+      {
+        title: "Volta Stabile y Mezza Volta",
+        category: "Escuela Italiana",
+        problem: "Corta distancia",
+        school: "Italiana",
+        source: "Fiore dei Liberi (c. 1409–1410)",
+        phrase: "Distinción entre jugar sin desplazar los pies y pasar adelante o atrás cambiando de lado.",
+        practical: "Decidir si resuelves sin mover los pies o dando un paso que cambia tu lado respecto al rival.",
+        when: "Cuando el rival se acerca o cambia de ángulo y necesitas ajustar tu posición sin perder equilibrio.",
+        mistake: "Cruzar los pies torpemente o moverlos cuando basta resolver en el sitio.",
+        visualDesc: "Rival (gris/rojo) frente a ti; el paso cambia de lado para ganar ángulo.",
+        tactic: "Organiza cómo jugar desde las guardias según se mantenga o cambie el paso.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="184" cy="48" r="6" fill="#9ca7b0"/><line x1="184" y1="48" x2="132" y2="48" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="3,2"/><circle cx="52" cy="56" r="5.5" fill="#c89d4c"/><path d="M52,56 Q108,18 156,52" fill="none" stroke="#e7c67d" stroke-width="2.3" class="anim-dash"/><text x="22" y="82" fill="#e7c67d" font-size="7.6">Paso con cambio de lado respecto al rival</text></svg>`
+      },
+      {
+        title: "Preferencia de la Estocada y Uso del Engaño",
+        category: "Escuela Italiana",
+        problem: "Ataque en línea",
+        school: "Italiana",
+        source: "Giacomo di Grassi (1570)",
+        phrase: "Relación entre longitud de armas, estocada, corte y engaño en ataque y defensa.",
+        practical: "Aprovechar la punta directa cuando tienes alcance y engañar al rival para que descubra una línea.",
+        when: "Cuando el oponente cubre un lado con rigidez o tu arma ofrece buen alcance de punta.",
+        mistake: "Fintar sin amenaza real de modo que el rival no reaccione y tu engaño quede en nada.",
+        visualDesc: "Rival (gris/rojo) cubre arriba; la estocada entra directa por la línea descubierta.",
+        tactic: "Relaciona la técnica con la longitud del arma y el engaño táctico.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="186" cy="44" r="6" fill="#9ca7b0"/><line x1="186" y1="44" x2="136" y2="24" stroke="#c2423b" stroke-width="1.9"/><g class="anim-thrust"><line x1="32" y1="48" x2="178" y2="48" stroke="#e7c67d" stroke-width="2.4"/><polygon points="178,48 168,43 168,53" fill="#e7c67d"/></g><text x="22" y="80" fill="#e7c67d" font-size="7.6">Punta directa al hueco abierto</text></svg>`
+      },
+      {
+        title: "Cavazione y Juego en Distancia Corta",
+        category: "Escuela Italiana",
+        problem: "Hoja pesada encima",
+        school: "Italiana",
+        source: "Capoferro (1610) / Tradición Italiana",
+        phrase: "Eludir por debajo de la hoja rival y resolver en distancia corta.",
+        practical: "Pasar la punta por debajo de la espada del rival para entrar por el otro lado sin chocar.",
+        when: "Cuando el rival toma o presiona tu hoja por arriba o intenta cerrarte el paso.",
+        mistake: "Hacer un círculo enorme con la mano que tarda demasiado y permite al rival pararte de nuevo.",
+        visualDesc: "Rival (gris/rojo) baja su hoja en amenaza; tu punta pasa por debajo hacia el hueco.",
+        tactic: "Evita la oposición directa pasando por debajo hacia el blanco abierto.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="186" cy="44" r="6" fill="#9ca7b0"/><line x1="186" y1="44" x2="96" y2="26" stroke="#c2423b" stroke-width="2.1"/><text x="116" y="20" fill="#f3a49f" font-size="7.5">Hoja rival</text><path d="M42,38 Q98,74 174,38" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="22" y="82" fill="#e7c67d" font-size="7.6">Elude por debajo de su hoja sin chocar</text></svg>`
+      },
+      {
+        title: "Proporción de Armas y Medida",
+        category: "Escuela Inglesa",
+        problem: "Ataque en línea",
+        school: "Inglesa",
+        source: "George Silver, Paradoxes of Defence (1599)",
+        phrase: "Examen de las proporciones entre armas cortas, medias y largas y el juicio de distancia.",
+        practical: "Ajustar tu distancia y ritmo según si tu arma es más corta, igual o más larga que la del rival.",
+        when: "Al medirte con un oponente de distinto alcance: no entres gratis si él domina la distancia.",
+        mistake: "Ignorar la diferencia de alcance y lanzarte directo contra una punta más larga.",
+        visualDesc: "Compara el alcance rival (rojo) con tu entrada medida (oro).",
+        tactic: "Evalúa cómo influye la longitud y proporción del arma en la distancia y la defensa.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="188" cy="32" r="6" fill="#9ca7b0"/><line x1="188" y1="32" x2="96" y2="32" stroke="#c2423b" stroke-width="2" class="anim-dash"/><text x="102" y="24" fill="#f3a49f" font-size="7.5">Alcance rival</text><g class="anim-thrust"><line x1="28" y1="54" x2="176" y2="54" stroke="#e7c67d" stroke-width="2.3"/><polygon points="176,54 166,49 166,59" fill="#e7c67d"/></g><text x="22" y="82" fill="#e7c67d" font-size="7.6">Entrada ajustada a la medida real</text></svg>`
+      },
+      {
+        title: "Defensa y Ofensa en la Ciencia de Defensa",
+        category: "Escuela Inglesa",
+        problem: "Corta distancia",
+        school: "Inglesa",
+        source: "George Silver (1599) / Joseph Swetnam (1617)",
+        phrase: "Equilibrio entre cubrir las líneas de defensa y golpear con oportunidad.",
+        practical: "Mantener tu guardia firme y equilibrada para frenar el ataque y golpear cuando toca.",
+        when: "Cuando el combate se acelera o se acerca y necesitas no perder estabilidad ni cobertura.",
+        mistake: "Romper la postura o desequilibrarte por querer golpear antes de estar cubierto.",
+        visualDesc: "Rival (gris/rojo) busca entrar; tu guardia cubre y sale golpeando con equilibrio.",
+        tactic: "Prioriza no quedar descubierto al atacar y mantener equilibrio corporal.",
+        svg: `<svg width="224" height="92" viewBox="0 0 224 92"><circle cx="188" cy="42" r="6" fill="#9ca7b0"/><line x1="188" y1="42" x2="128" y2="42" stroke="#c2423b" stroke-width="1.9" class="anim-dash"/><rect x="68" y="20" width="44" height="44" rx="4" fill="rgba(200,157,76,0.14)" stroke="#c89d4c" stroke-width="1.6"/><g class="anim-thrust"><line x1="112" y1="42" x2="180" y2="42" stroke="#e7c67d" stroke-width="2.2"/><polygon points="180,42 170,37 170,47" fill="#e7c67d"/></g><text x="22" y="82" fill="#e7c67d" font-size="7.6">Cobertura firme + golpe oportuno</text></svg>`
+      }
     ];
 
     const treatises = [
@@ -2263,45 +2551,85 @@
     document.getElementById('search-item').addEventListener('input', renderItems);
     renderItems();
 
-    function renderTretas() {
-      const cat = document.getElementById('filter-treta-cat').value;
-      const school = document.getElementById('filter-treta-school').value;
-      const q = document.getElementById('search-treta').value.toLowerCase();
-
-      const filtered = tretas.filter(tr =>
-        (cat === 'all' || tr.category === cat) &&
-        (school === 'all' || tr.school === school) &&
-        (
-          tr.title.toLowerCase().includes(q) ||
-          tr.phrase.toLowerCase().includes(q) ||
-          tr.tactic.toLowerCase().includes(q) ||
-          tr.source.toLowerCase().includes(q)
-        )
-      );
-
-      document.getElementById('tretas-grid').innerHTML = filtered.map(tr => `
+    function buildTretaCard(tr) {
+      return `
         <div class="card">
           <div class="card-header">
-            <div class="card-header-top"><span class="badge crimson">${tr.category}</span></div>
+            <div class="card-header-top">
+              <span class="badge crimson">${tr.category}</span>
+              <span class="badge">${tr.problem}</span>
+            </div>
             <h3>${tr.title}</h3>
           </div>
           <div class="badge-row">
             <span class="badge">${tr.school}</span>
             <span class="badge steel">${tr.source}</span>
           </div>
+          <div class="practical-one-liner"><strong>Qué es en la práctica:</strong> ${tr.practical}</div>
           <blockquote>"${tr.phrase}"</blockquote>
           <div class="treta-visual-banner">
             <div>${tr.svg}</div>
             <div class="treta-caption">
-              <strong>ESQUEMA EXPLICATIVO</strong>
+              <strong>RIVAL Y AMENAZA</strong>
               ${tr.visualDesc}
             </div>
           </div>
-          <p style="font-size:0.89rem;"><strong>Aplicación en combate:</strong> ${tr.tactic}</p>
+          <ul class="treta-notes">
+            <li><strong>Cuándo conviene usarla:</strong> ${tr.when}</li>
+            <li class="mistake-item"><strong>Error frecuente:</strong> ${tr.mistake}</li>
+            <li><strong>Aplicación en combate:</strong> ${tr.tactic}</li>
+          </ul>
         </div>
-      `).join('');
+      `;
     }
-    ['filter-treta-cat', 'filter-treta-school'].forEach(id => {
+
+    function renderTretas() {
+      const cat = document.getElementById('filter-treta-cat').value;
+      const prob = document.getElementById('filter-treta-problem').value;
+      const school = document.getElementById('filter-treta-school').value;
+      const mode = document.getElementById('group-treta-mode').value;
+      const q = document.getElementById('search-treta').value.toLowerCase();
+
+      const filtered = tretas.filter(tr =>
+        (cat === 'all' || tr.category === cat) &&
+        (prob === 'all' || tr.problem === prob) &&
+        (school === 'all' || tr.school === school) &&
+        (
+          tr.title.toLowerCase().includes(q) ||
+          tr.phrase.toLowerCase().includes(q) ||
+          tr.practical.toLowerCase().includes(q) ||
+          tr.when.toLowerCase().includes(q) ||
+          tr.mistake.toLowerCase().includes(q) ||
+          tr.problem.toLowerCase().includes(q) ||
+          tr.tactic.toLowerCase().includes(q) ||
+          tr.source.toLowerCase().includes(q)
+        )
+      );
+
+      const container = document.getElementById('tretas-container');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="note-banner">No hay tretas que coincidan con los filtros seleccionados.</div>`;
+        return;
+      }
+
+      if (mode === 'problem') {
+        const order = ["Ataque en línea", "Hoja pesada encima", "Guardia alta", "Corta distancia"];
+        container.innerHTML = order.map(pName => {
+          const groupItems = filtered.filter(t => t.problem === pName);
+          if (!groupItems.length) return '';
+          return `
+            <div class="tactical-group-title">
+              <span>Problema táctico: ${pName}</span>
+              <span class="badge">${groupItems.length} ${groupItems.length === 1 ? 'treta' : 'tretas'}</span>
+            </div>
+            <div class="grid-2">${groupItems.map(buildTretaCard).join('')}</div>
+          `;
+        }).join('');
+      } else {
+        container.innerHTML = `<div class="grid-2">${filtered.map(buildTretaCard).join('')}</div>`;
+      }
+    }
+    ['filter-treta-cat', 'filter-treta-problem', 'filter-treta-school', 'group-treta-mode'].forEach(id => {
       document.getElementById(id).addEventListener('change', renderTretas);
     });
     document.getElementById('search-treta').addEventListener('input', renderTretas);
@@ -2358,39 +2686,40 @@
           (school === 'all' || r.school === school) &&
           (t === 'all' || effectiveType === t) &&
           (
-            r.author.toLowerCase().includes(q) ||
             r.title.toLowerCase().includes(q) ||
-            r.year.toLowerCase().includes(q) ||
+            r.author.toLowerCase().includes(q) ||
             r.country.toLowerCase().includes(q) ||
             r.school.toLowerCase().includes(q) ||
+            r.year.toLowerCase().includes(q) ||
             r.publisher.toLowerCase().includes(q) ||
-            effectiveType.toLowerCase().includes(q) ||
             r.link.toLowerCase().includes(q)
           );
       });
 
       document.getElementById('refs-tbody').innerHTML = filtered.map(r => {
-        const effectiveType = r.link.toLowerCase().includes('agea') ? 'Edición impresa' : r.type;
-        const linkCell = r.link.startsWith('http')
-          ? `<a class="ref-link" href="${r.link}" target="_blank" rel="noopener noreferrer">${r.link}</a>`
-          : r.link;
+        const isAgea = r.link.toLowerCase().includes('agea');
+        const typeLabel = isAgea ? 'Edición impresa' : r.type;
+        const pubLabel = isAgea ? 'AGEA Editora' : r.publisher;
+        const linkCell = r.link === 'pendiente'
+          ? `<span class="badge steel">Pendiente</span>`
+          : `<a class="ref-link" href="${r.link}" target="_blank" rel="noopener noreferrer">${r.link}</a>`;
         return `
           <tr>
-            <td><span class="badge ${effectiveType === 'Edición impresa' ? 'crimson' : ''}">${effectiveType}</span></td>
+            <td><span class="badge ${isAgea ? 'crimson' : 'steel'}">${typeLabel}</span></td>
             <td>${r.country}</td>
-            <td><span class="badge steel">${r.school}</span></td>
+            <td><span class="badge">${r.school}</span></td>
             <td><strong>${r.author}</strong></td>
             <td><em>${r.title}</em></td>
             <td>${r.year}</td>
-            <td>${r.publisher}</td>
+            <td>${pubLabel}</td>
             <td>${linkCell}</td>
           </tr>
         `;
       }).join('');
     }
     ['search-ref', 'filter-ref-country', 'filter-ref-school', 'filter-ref-type'].forEach(id => {
-      const el = document.getElementById(id);
-      el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', renderReferences);
+      document.getElementById(id).addEventListener('input', renderReferences);
+      document.getElementById(id).addEventListener('change', renderReferences);
     });
     renderReferences();
   </script>
