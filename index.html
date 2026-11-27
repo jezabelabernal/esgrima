@@ -511,9 +511,101 @@
       overflow: hidden;
     }
 
+    .diagram-meta-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dashed rgba(200, 157, 76, 0.22);
+      font-size: 0.72rem;
+    }
+
+    .view-tag {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.16rem 0.46rem;
+      border-radius: 3px;
+      background: rgba(200, 157, 76, 0.13);
+      color: var(--gold-bright);
+      border: 1px solid rgba(200, 157, 76, 0.35);
+    }
+
+    .body-legend {
+      color: var(--parchment-muted);
+      font-size: 0.73rem;
+    }
+
+    .body-legend strong {
+      color: var(--parchment-text);
+    }
+
+    .step-sequence {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .step-chip {
+      background: rgba(28, 22, 17, 0.92);
+      border: 1px solid var(--ink-border);
+      border-left: 2.5px solid var(--gold);
+      border-radius: 3px;
+      padding: 0.36rem 0.5rem;
+      font-size: 0.74rem;
+      line-height: 1.28;
+      color: var(--parchment-muted);
+      text-align: left;
+    }
+
+    .step-chip.s2 { border-left-color: var(--vermilion-bright); }
+    .step-chip.s3 { border-left-color: var(--gold-bright); }
+
+    .step-chip strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 0.1rem;
+    }
+
+    .step-chip.s2 strong { color: #f3a49f; }
+
+    .sensation-box {
+      width: 100%;
+      margin-top: 0.55rem;
+      padding: 0.48rem 0.65rem;
+      border-radius: 3px;
+      background: rgba(142, 41, 36, 0.13);
+      border-left: 2.5px solid var(--vermilion-bright);
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      line-height: 1.35;
+      color: var(--parchment-text);
+      text-align: left;
+    }
+
+    .sensation-box strong {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #f3a49f;
+      margin-right: 0.35rem;
+    }
+
     .diagram-box svg {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       height: auto;
       display: block;
     }
@@ -878,24 +970,46 @@
           </div>
           <p>En <strong>Carranza</strong> (1582), <strong>Pacheco de Narváez</strong> (1600, 1608, 1612, 1632/1672), <strong>Thibault</strong> (1628), <strong>Díaz de Viedma</strong> (1639), <strong>Cala</strong> (1642), <strong>Pérez de Mendoza</strong> (1672, 1675), <strong>Etenhard</strong> (1675, 1697), <strong>Tamariz</strong> (1696) y <strong>Lorenz de Rada</strong> (1695–1705), el combate se analiza como relación de ángulos, distancias y grados de fuerza en la espada.</p>
           <div class="diagram-box">
-            <svg width="360" height="148" viewBox="0 0 360 148">
-              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">1. COMPÁS Y CÍRCULO COMÚN</text>
-              <circle cx="82" cy="82" r="38" fill="none" stroke="#c89d4c" stroke-width="1.5" stroke-dasharray="4,3"/>
-              <line x1="44" y1="82" x2="120" y2="82" stroke="#e7c67d" stroke-width="1.3"/>
-              <circle cx="82" cy="82" r="4.5" fill="#e7c67d" class="anim-pulse"/>
-              <text x="20" y="135" fill="#b6a893" font-size="8.6">Salida angular sin entrar de frente</text>
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital · Desde arriba</span>
+              <span class="body-legend"><strong>●</strong> Centro/Hombros · <strong>◡</strong> Pies · <strong>→</strong> Mirada/Punta</span>
+            </div>
+            <svg width="360" height="156" viewBox="0 0 360 156">
+              <!-- 1. Posición inicial / círculo común -->
+              <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. MEDIDA Y COMPÁS</text>
+              <circle cx="84" cy="84" r="38" fill="none" stroke="#c89d4c" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="46" y1="84" x2="122" y2="84" stroke="#e7c67d" stroke-width="1.2"/>
+              <!-- Pies y centro de gravedad A -->
+              <ellipse cx="78" cy="76" rx="4" ry="2.2" fill="#e7c67d"/>
+              <ellipse cx="88" cy="92" rx="4" ry="2.2" fill="#e7c67d"/>
+              <circle cx="84" cy="84" r="4.5" fill="#e7c67d" class="anim-pulse"/>
+              <line x1="84" y1="84" x2="116" y2="84" stroke="#efe6d5" stroke-width="1.8"/>
+              <line x1="84" y1="84" x2="104" y2="72" stroke="#c89d4c" stroke-width="1" stroke-dasharray="2,2"/>
+              <text x="16" y="138" fill="#b6a893" font-size="8.2">1→2: Salida angular sin entrar de frente</text>
 
-              <text x="166" y="15" fill="#f3a49f" font-size="9.2" font-weight="bold">2. ATAJO (FUERTE SOBRE DÉBIL)</text>
-              <line x1="172" y1="106" x2="342" y2="42" stroke="#cfd8e0" stroke-width="2.4"/>
-              <text x="296" y="36" fill="#cfd8e0" font-size="8.2">Hoja rival</text>
+              <!-- 2 & 3. Atajo y resultado en vista cenital -->
+              <text x="158" y="14" fill="#f3a49f" font-size="8.6" font-weight="bold">2→3. ATAJO Y CONTROL</text>
+              <!-- Rival B -->
+              <circle cx="318" cy="64" r="5" fill="#c2423b"/>
+              <line x1="318" y1="64" x2="226" y2="96" stroke="#cfd8e0" stroke-width="2.2"/>
+              <text x="292" y="54" fill="#f3a49f" font-size="8">Rival (B)</text>
+              <!-- Tú A desplazándote y sujetando -->
               <g class="anim-step-diag">
-                <line x1="196" y1="36" x2="294" y2="104" stroke="#e7c67d" stroke-width="2.5"/>
-                <circle cx="242" cy="68" r="5" fill="#c2423b"/>
+                <ellipse cx="182" cy="48" rx="4" ry="2.2" fill="#e7c67d"/>
+                <ellipse cx="192" cy="60" rx="4" ry="2.2" fill="#e7c67d"/>
+                <circle cx="188" cy="54" r="5" fill="#c89d4c"/>
+                <line x1="188" y1="54" x2="274" y2="79" stroke="#e7c67d" stroke-width="2.4"/>
               </g>
-              <text x="186" y="28" fill="#e7c67d" font-size="8.2">Tu hoja (fuerte)</text>
-              <text x="172" y="135" fill="#f3a49f" font-size="8.6">Sujeta el débil rival y controla su línea</text>
+              <circle cx="268" cy="77" r="4.5" fill="#c2423b" class="anim-pulse"/>
+              <text x="160" y="34" fill="#e7c67d" font-size="8">Tú (fuerte)</text>
+              <text x="158" y="138" fill="#f3a49f" font-size="8.2">3: Fuerte sobre débil frena su punta</text>
             </svg>
-            <div class="diagram-caption">Salida por compás para ganar ángulo y toma de contacto con grados fuertes sobre la hoja rival antes de herir.</div>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Medida</strong>Perfilas hombros y pies en el círculo común.</div>
+              <div class="step-chip s2"><strong>2. Atajo</strong>Avanzas en ángulo tomando su débil con tu fuerte.</div>
+              <div class="step-chip s3"><strong>3. Resultado</strong>Su punta queda desviada y tu línea apunta libre.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Al meter tu fuerte sobre su débil, sientes que la punta rival pierde peso y dirección mientras tu centro permanece estable.</div>
           </div>
           <ul class="meta-list">
             <li><strong>Mecánica clave:</strong> Evitar entrar a ciegas por la línea recta sin control previo; emplear el <em>atajo</em> y la <em>oposición/desvío/diversión</em> y resolver con estocada, tajo, revés o <em>conclusión</em>.</li>
@@ -909,18 +1023,35 @@
           </div>
           <p>En <strong>Pons</strong> y <strong>Torre</strong> (1474), <strong>Román</strong> (1532), <strong>Godinho</strong> (1599), <strong>Figueiredo</strong> (1628, 1651) y <strong>Cruzado y Peralta</strong> (1702), el saber técnico se organiza mediante reglas prácticas de posturas, cortes, estocadas, armas de acompañamiento y las reglas del <strong>montante</strong>.</p>
           <div class="diagram-box">
-            <svg width="360" height="148" viewBox="0 0 360 148">
-              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">BARRIDO ALTO Y CORTE BAJO DEL MONTANTE</text>
-              <path d="M40,94 Q180,22 320,94" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/>
-              <text x="126" y="34" fill="#e7c67d" font-size="8.4">Recorrido amplio de dos manos</text>
-              <line x1="40" y1="94" x2="320" y2="94" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="4,3"/>
-              <text x="134" y="108" fill="#f3a49f" font-size="8.4">Línea baja / corte bajo</text>
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital · Desde arriba</span>
+              <span class="body-legend"><strong>●</strong> Centro/Hombros · <strong>◡</strong> Pies · <strong>→</strong> Mirada/Punta</span>
+            </div>
+            <svg width="360" height="156" viewBox="0 0 360 156">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. CENTRO → 2. BARRIDO → 3. CORTE BAJO</text>
+              <!-- Arco de barrido cenital -->
+              <path d="M52,96 Q180,26 308,96" fill="none" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/>
+              <text x="116" y="34" fill="#e7c67d" font-size="8.2">2. Barrido amplio de dos manos</text>
+              <!-- Línea de corte bajo -->
+              <line x1="52" y1="96" x2="308" y2="96" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <text x="122" y="110" fill="#f3a49f" font-size="8.2">3. Corte bajo / cierre de espacio</text>
+              <!-- Pies y centro en movimiento -->
               <g class="anim-step-lat">
-                <circle cx="180" cy="80" r="6.5" fill="#c89d4c"/>
+                <ellipse cx="173" cy="76" rx="4" ry="2.2" fill="#e7c67d"/>
+                <ellipse cx="187" cy="76" rx="4" ry="2.2" fill="#e7c67d"/>
+                <circle cx="180" cy="82" r="6" fill="#c89d4c"/>
+                <line x1="180" y1="82" x2="180" y2="104" stroke="#c89d4c" stroke-width="1.2" stroke-dasharray="2,2"/>
               </g>
-              <text x="52" y="135" fill="#b6a893" font-size="8.6">Encadena cortes y desplazamientos para mantener espacio</text>
+              <circle cx="72" cy="54" r="4" fill="#cfd8e0"/>
+              <circle cx="288" cy="54" r="4" fill="#c2423b"/>
+              <text x="20" y="138" fill="#b6a893" font-size="8.2">1: Eje firme entre rivales → 2: Barrido → 3: Corte bajo</text>
             </svg>
-            <div class="diagram-caption">Barrido del montante y desplazamiento continuo del cuerpo para controlar líneas y espacios.</div>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Posición</strong>Pies firmes y centro equilibrado entre amenazas.</div>
+              <div class="step-chip s2"><strong>2. Desplazamiento</strong>Giras el tronco barriendo con ambas manos.</div>
+              <div class="step-chip s3"><strong>3. Resultado</strong>Cierras la línea baja y obligas a retroceder.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Sientes que el peso nace desde los pies y recorre todo el tronco hasta la hoja, creando un muro continuo que aleja la presión.</div>
           </div>
           <ul class="meta-list">
             <li><strong>Mecánica clave:</strong> Aplicación directa de reglas por arma y situación, con especial atención en la tradición portuguesa al manejo del montante y en los tratados de destreza a las tretas vulgares.</li>
@@ -934,19 +1065,33 @@
           </div>
           <p>Desde el <em>MS I.33</em> (c. 1300–1320) y la glosa de <strong>Döbringer</strong> (1389) sobre <strong>Liechtenauer</strong> hasta <strong>Talhoffer</strong> (1459) y <strong>Meyer</strong> (1570), el arte alemán articula el combate según el tiempo (<em>Vor, Nach, Indes</em>), los cinco golpes maestros y el tacto en el hierro (<em>Fühlen</em>).</p>
           <div class="diagram-box">
-            <svg width="360" height="148" viewBox="0 0 360 148">
-              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">DINÁMICA DE TIEMPOS: VOR → INDES → NACH</text>
-              <line x1="22" y1="38" x2="185" y2="38" stroke="#e7c67d" stroke-width="2.3" class="anim-dash"/>
-              <text x="22" y="30" fill="#e7c67d" font-size="8.5">VOR (iniciativa / golpe maestro)</text>
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital · Desde arriba</span>
+              <span class="body-legend"><strong>●</strong> Centro/Hombros · <strong>◡</strong> Pies · <strong>→</strong> Mirada/Punta</span>
+            </div>
+            <svg width="360" height="156" viewBox="0 0 360 156">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. VOR (INICIATIVA) → 2. INDES (FÜHLEN) → 3. NACH</text>
+              <!-- 1. Vor -->
+              <ellipse cx="44" cy="40" rx="4" ry="2.2" fill="#e7c67d"/>
+              <circle cx="48" cy="46" r="5" fill="#c89d4c"/>
+              <line x1="22" y1="46" x2="178" y2="46" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/>
+              <text x="22" y="30" fill="#e7c67d" font-size="8.2">1. VOR: tomas la iniciativa</text>
 
-              <circle cx="185" cy="66" r="5.5" fill="#c2423b" class="anim-pulse"/>
-              <text x="128" y="60" fill="#f3a49f" font-size="8.5">INDES (cruce y tacto Fühlen)</text>
+              <!-- 2. Indes -->
+              <circle cx="182" cy="74" r="5.5" fill="#c2423b" class="anim-pulse"/>
+              <text x="114" y="68" fill="#f3a49f" font-size="8.2">2. INDES: cruce y tacto (Fühlen)</text>
 
-              <line x1="120" y1="96" x2="330" y2="96" stroke="#cfd8e0" stroke-width="2.1" class="anim-dash"/>
-              <text x="206" y="110" fill="#cfd8e0" font-size="8.5">NACH (respuesta / continuación)</text>
-              <text x="22" y="135" fill="#b6a893" font-size="8.6">En Indes se siente la presión de la hoja rival para decidir</text>
+              <!-- 3. Nach -->
+              <line x1="120" y1="104" x2="328" y2="104" stroke="#cfd8e0" stroke-width="2" class="anim-dash"/>
+              <text x="196" y="118" fill="#cfd8e0" font-size="8.2">3. NACH: respuesta / continuación</text>
+              <text x="22" y="138" fill="#b6a893" font-size="8.2">Lees en el hierro si el rival cede o resiste para decidir</text>
             </svg>
-            <div class="diagram-caption">Flujo entre Vor (tomar la iniciativa), Indes (actuar en el cruce sintiendo la hoja) y Nach (responder).</div>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Vor</strong>Entras con paso y golpe maestro antes que el rival.</div>
+              <div class="step-chip s2"><strong>2. Indes</strong>En el cruce sientes la presión de su hoja (Fühlen).</div>
+              <div class="step-chip s3"><strong>3. Nach</strong>Si cede, avanzas; si resiste, giras o respondes.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> En el cruce percibes a través de las manos si el hierro rival empuja duro o se vacía, guiando el giro sin mirar solo a la espada.</div>
           </div>
           <ul class="meta-list">
             <li><strong>Mecánica clave:</strong> Disputar el <em>Vor</em> con golpes maestros (<em>Zornhau, Krumphau, Zwerchhau, Schielhau, Scheitelhau</em>) y resolver en <em>Indes</em> o <em>Nach</em>.</li>
@@ -960,19 +1105,34 @@
           </div>
           <p>En Italia, de <strong>Fiore</strong> (c. 1409–1410) y <strong>Vadi</strong> (c. 1482–1487) a <strong>Monte</strong> (1509), <strong>Marozzo</strong> (1536), <strong>Agrippa</strong> (1553), <strong>Di Grassi</strong> (1570) y <strong>Capoferro</strong> (1610) se combinan guardias, asaltos y análisis de puntos, líneas, tiempos y medidas; en Inglaterra, <strong>Silver</strong> (1599) y <strong>Swetnam</strong> (1617) centran la atención en proporciones, guardia, equilibrio y medida.</p>
           <div class="diagram-box">
-            <svg width="360" height="148" viewBox="0 0 360 148">
-              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">PUNTOS, LÍNEA DE ESTOCADA Y ARCO DE CORTE</text>
-              <circle cx="46" cy="76" r="6" fill="#c89d4c"/>
-              <text x="20" y="96" fill="#e7c67d" font-size="8.5">Guardia / inicio</text>
-              <circle cx="312" cy="76" r="6" fill="#c2423b" class="anim-pulse"/>
-              <text x="274" y="96" fill="#f3a49f" font-size="8.5">Blanco rival</text>
-              <line x1="46" y1="76" x2="312" y2="76" stroke="#e7c67d" stroke-width="2" class="anim-dash"/>
-              <text x="114" y="70" fill="#e7c67d" font-size="8.3">Línea directa (menos tiempo)</text>
-              <path d="M46,76 Q179,22 312,76" fill="none" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="4,3"/>
-              <text x="116" y="34" fill="#cfd8e0" font-size="8.3">Trayectoria curva / medida</text>
-              <text x="20" y="135" fill="#b6a893" font-size="8.6">La medida indica si alcanzas; el tiempo indica quién llega antes</text>
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital · Desde arriba</span>
+              <span class="body-legend"><strong>●</strong> Centro/Hombros · <strong>◡</strong> Pies · <strong>→</strong> Mirada/Punta</span>
+            </div>
+            <svg width="360" height="156" viewBox="0 0 360 156">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. PUNTO DE GUARDIA → 2. LÍNEA/MEDIDA → 3. BLANCO</text>
+              <ellipse cx="42" cy="78" rx="4" ry="2.2" fill="#e7c67d"/>
+              <ellipse cx="52" cy="92" rx="4" ry="2.2" fill="#e7c67d"/>
+              <circle cx="48" cy="84" r="6" fill="#c89d4c"/>
+              <line x1="48" y1="84" x2="74" y2="84" stroke="#e7c67d" stroke-width="1.2" stroke-dasharray="2,2"/>
+              <text x="18" y="112" fill="#e7c67d" font-size="8">1. Guardia (A)</text>
+
+              <circle cx="312" cy="84" r="6" fill="#c2423b" class="anim-pulse"/>
+              <text x="276" y="112" fill="#f3a49f" font-size="8">3. Blanco (B)</text>
+
+              <line x1="48" y1="84" x2="312" y2="84" stroke="#e7c67d" stroke-width="2" class="anim-dash"/>
+              <text x="114" y="76" fill="#e7c67d" font-size="8">2. Línea recta (menor tiempo)</text>
+
+              <path d="M48,84 Q180,26 312,84" fill="none" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <text x="116" y="38" fill="#cfd8e0" font-size="8">Trayectoria curva (más tiempo)</text>
+              <text x="18" y="138" fill="#b6a893" font-size="8.2">Medida = ¿llegas? · Tiempo = ¿llegas antes? · Proporción = ¿equilibrado?</text>
             </svg>
-            <div class="diagram-caption">Recorrido de línea y medida entre puntos, ajustado al tiempo y a la proporción del arma.</div>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Guardia</strong>Fijas mirada, pies equilibrados y distancia inicial.</div>
+              <div class="step-chip s2"><strong>2. Línea/Medida</strong>Evalúas alcance y eliges recta o arco según el tiempo.</div>
+              <div class="step-chip s3"><strong>3. Resultado</strong>Llegas al blanco sin perder el equilibrio corporal.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Sientes la diferencia entre lanzarte estirado sin medida y avanzar con paso medido llegando justo cuando la línea se abre.</div>
           </div>
           <ul class="meta-list">
             <li><strong>Mecánica clave:</strong> Coordinar distancia (medida), oportunidad (tiempo), trayectoria (línea) y proporción del arma propia frente a la contraria.</li>
@@ -1129,13 +1289,13 @@
     <section id="principios" class="section">
       <div class="folio-heading">
         <h2 class="section-title">Geometría Aplicada, Paradas y Tretas Visuales</h2>
-        <p class="section-desc">Esquemas explicativos en movimiento con etiquetas claras para comprender los compases, la geometría, las paradas y las tretas.</p>
+        <p class="section-desc">Esquemas explicativos en vista cenital (desde arriba) con secuencia 1 → 2 → 3 y conexión física para comprender los compases, la geometría, las paradas y las tretas.</p>
       </div>
 
       <h3 class="sub-heading">
         <span>1. Geometría Aplicada en los Tratados</span>
         <span class="motion-toolbar">
-          <span class="motion-pill">Esquemas animados</span>
+          <span class="motion-pill">Vista cenital · 1 → 2 → 3</span>
           <button class="motion-toggle" id="btn-toggle-motions-3">Pausar / Reanudar</button>
         </span>
       </h3>
@@ -1147,26 +1307,55 @@
             <h3>Círculo Común, Diámetro y Líneas Infinitas/Transversales</h3>
           </div>
           <div class="diagram-box">
-            <svg width="350" height="196" viewBox="0 0 350 196">
-              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">CÍRCULO COMÚN, DIÁMETRO Y LÍNEAS TRANSVERSALES</text>
-              <circle cx="175" cy="102" r="56" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="5,3"/>
-              <line x1="119" y1="102" x2="231" y2="102" stroke="#e7c67d" stroke-width="2"/>
-              <text x="148" y="115" fill="#e7c67d" font-size="8.2">Diámetro común</text>
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital · Suelo desde arriba</span>
+              <span class="body-legend"><strong>●</strong> Centro/Hombros · <strong>◡</strong> Pies · <strong>→</strong> Mirada/Punta</span>
+            </div>
+            <svg width="360" height="202" viewBox="0 0 360 202">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">VISTA CENITAL: CÍRCULO COMÚN, DIÁMETRO Y TRANSVERSAL</text>
+              <!-- Círculo común -->
+              <circle cx="176" cy="102" r="54" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <!-- Diámetro común -->
+              <line x1="122" y1="102" x2="230" y2="102" stroke="#e7c67d" stroke-width="2"/>
+              <text x="148" y="115" fill="#e7c67d" font-size="8">Diámetro común</text>
 
-              <line x1="119" y1="26" x2="119" y2="164" stroke="#9ca7b0" stroke-width="1.4" stroke-dasharray="3,3"/>
-              <line x1="231" y1="26" x2="231" y2="164" stroke="#9ca7b0" stroke-width="1.4" stroke-dasharray="3,3"/>
-              <line x1="119" y1="102" x2="210" y2="48" stroke="#c2423b" stroke-width="2" class="anim-dash"/>
+              <!-- Líneas infinitas laterales -->
+              <line x1="122" y1="26" x2="122" y2="164" stroke="#9ca7b0" stroke-width="1.3" stroke-dasharray="3,3"/>
+              <line x1="230" y1="26" x2="230" y2="164" stroke="#9ca7b0" stroke-width="1.3" stroke-dasharray="3,3"/>
+              <text x="86" y="34" fill="#cfd8e0" font-size="7.8">Línea infinita</text>
 
+              <!-- Línea transversal (2. Desplazamiento) -->
+              <line x1="122" y1="102" x2="212" y2="48" stroke="#c2423b" stroke-width="2" class="anim-dash"/>
+              <text x="152" y="44" fill="#f3a49f" font-size="8">2. Transversal</text>
+
+              <!-- 1. Diestro A en diámetro con pies, hombros y punta -->
+              <ellipse cx="116" cy="94" rx="4" ry="2.2" fill="#e7c67d"/>
+              <ellipse cx="126" cy="110" rx="4" ry="2.2" fill="#e7c67d"/>
+              <line x1="115" y1="102" x2="129" y2="102" stroke="#e7c67d" stroke-width="1.8"/>
+              <line x1="122" y1="102" x2="152" y2="102" stroke="#efe6d5" stroke-width="1.8"/>
+
+              <!-- 2→3. Avance diagonal / abertura -->
               <g class="anim-step-diag">
-                <circle cx="119" cy="102" r="5.5" fill="#c89d4c"/>
+                <circle cx="122" cy="102" r="5.5" fill="#c89d4c"/>
+                <line x1="122" y1="102" x2="154" y2="84" stroke="#e7c67d" stroke-width="2"/>
               </g>
-              <circle cx="231" cy="102" r="5.5" fill="#c2423b"/>
 
-              <text x="20" y="96" fill="#e7c67d" font-size="8.6">Diestro A</text>
-              <text x="239" y="96" fill="#f3a49f" font-size="8.6">Diestro B</text>
-              <text x="156" y="36" fill="#f3a49f" font-size="8.4">Línea transversal</text>
-              <text x="72" y="182" fill="#cfd8e0" font-size="8.6">Líneas infinitas (desplazamiento lateral fuera del eje recto)</text>
+              <!-- Rival B -->
+              <ellipse cx="226" cy="94" rx="4" ry="2.2" fill="#f3a49f"/>
+              <ellipse cx="236" cy="110" rx="4" ry="2.2" fill="#f3a49f"/>
+              <circle cx="230" cy="102" r="5.5" fill="#c2423b"/>
+              <line x1="230" y1="102" x2="198" y2="102" stroke="#cfd8e0" stroke-width="1.8"/>
+
+              <text x="16" y="96" fill="#e7c67d" font-size="8.2">1. Tú (A)</text>
+              <text x="239" y="96" fill="#f3a49f" font-size="8.2">Rival (B)</text>
+              <text x="54" y="184" fill="#cfd8e0" font-size="8.2">3. Resultado: rompes el eje frontal sin entrar directo a su punta</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Posición</strong>Pies y hombros alineados sobre el diámetro común.</div>
+              <div class="step-chip s2"><strong>2. Desplazamiento</strong>Sales en línea transversal o infinita ganando ángulo.</div>
+              <div class="step-chip s3"><strong>3. Resultado</strong>Quedas fuera de su eje recto con ángulo favorable.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Al salir hacia la transversal sientes que el peligro frontal se desliza a un lado y que tu cadera y hombro giran sin forzar el torso.</div>
             <div class="diagram-caption">El diámetro común une el espacio recto entre ambos; salir hacia líneas infinitas o transversales cambia el ángulo sin entrar de frente.</div>
           </div>
         </div>
@@ -1177,28 +1366,44 @@
             <h3>Medio de Proporción vs. Medio Proporcionado</h3>
           </div>
           <div class="diagram-box">
-            <svg width="350" height="196" viewBox="0 0 350 196">
-              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">DISTANCIA SEGURA VS. DISTANCIA DE ALCANCE</text>
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital · Suelo desde arriba</span>
+              <span class="body-legend"><strong>●</strong> Centro/Hombros · <strong>◡</strong> Pies · <strong>→</strong> Mirada/Punta</span>
+            </div>
+            <svg width="360" height="202" viewBox="0 0 360 202">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. MEDIO DE PROPORCIÓN → 2→3. MEDIO PROPORCIONADO</text>
+              <!-- 1. Medio de Proporción -->
+              <ellipse cx="42" cy="48" rx="4" ry="2.2" fill="#e7c67d"/>
+              <ellipse cx="52" cy="60" rx="4" ry="2.2" fill="#e7c67d"/>
               <circle cx="46" cy="54" r="5.5" fill="#c89d4c"/>
               <line x1="46" y1="54" x2="108" y2="54" stroke="#efe6d5" stroke-width="2.2"/>
-              <text x="46" y="44" fill="#e7c67d" font-size="8.2">Espada A</text>
-              <line x1="108" y1="54" x2="196" y2="54" stroke="#c89d4c" stroke-width="1.4" stroke-dasharray="3,3"/>
-              <text x="122" y="44" fill="#b6a893" font-size="8.2">Sin alcance directo</text>
+              <text x="38" y="38" fill="#e7c67d" font-size="7.8">1. Tú</text>
+              <line x1="108" y1="54" x2="218" y2="54" stroke="#c89d4c" stroke-width="1.3" stroke-dasharray="3,3"/>
+              <text x="122" y="45" fill="#b6a893" font-size="7.8">Distancia segura (sin alcance)</text>
               <circle cx="282" cy="54" r="5.5" fill="#c2423b"/>
               <line x1="282" y1="54" x2="220" y2="54" stroke="#9ca7b0" stroke-width="2.2"/>
-              <text x="256" y="44" fill="#f3a49f" font-size="8.2">Espada B</text>
-              <text x="16" y="76" fill="#b6a893" font-size="8.6">1. Medio de Proporción: distancia de observación y preparación.</text>
+              <text x="262" y="38" fill="#f3a49f" font-size="7.8">Rival</text>
+              <text x="16" y="76" fill="#b6a893" font-size="8.2">1. Medio de Proporción: observas, perfilas y mides sin riesgo.</text>
 
+              <!-- 2→3. Medio Proporcionado -->
               <g class="anim-step-fwd">
-                <circle cx="80" cy="126" r="5.5" fill="#c89d4c"/>
-                <line x1="80" y1="126" x2="142" y2="126" stroke="#efe6d5" stroke-width="2.2"/>
+                <ellipse cx="76" cy="118" rx="4" ry="2.2" fill="#e7c67d"/>
+                <ellipse cx="86" cy="130" rx="4" ry="2.2" fill="#e7c67d"/>
+                <circle cx="80" cy="124" r="5.5" fill="#c89d4c"/>
+                <line x1="80" y1="124" x2="144" y2="124" stroke="#efe6d5" stroke-width="2.2"/>
               </g>
-              <line x1="142" y1="126" x2="202" y2="126" stroke="#c2423b" stroke-width="2.2" class="anim-dash"/>
-              <circle cx="280" cy="126" r="5.5" fill="#c2423b"/>
-              <line x1="280" y1="126" x2="218" y2="126" stroke="#9ca7b0" stroke-width="2.2"/>
-              <text x="16" y="156" fill="#f3a49f" font-size="8.6">2. Medio Proporcionado: al dar compás, la punta entra en medida.</text>
-              <text x="16" y="174" fill="#b6a893" font-size="8.4">Solo aquí la distancia permite alcanzar al contrario con seguridad.</text>
+              <line x1="144" y1="124" x2="216" y2="124" stroke="#c2423b" stroke-width="2.2" class="anim-dash"/>
+              <circle cx="280" cy="124" r="5.5" fill="#c2423b" class="anim-pulse"/>
+              <line x1="280" y1="124" x2="218" y2="124" stroke="#9ca7b0" stroke-width="2.2"/>
+              <text x="16" y="156" fill="#f3a49f" font-size="8.2">2→3. Medio Proporcionado: das compás y tu punta entra en medida.</text>
+              <text x="16" y="174" fill="#b6a893" font-size="8">Solo aquí la distancia permite alcanzar al rival con control.</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Proporción</strong>Mantienes distancia de lectura y ajuste corporal.</div>
+              <div class="step-chip s2"><strong>2. Compás</strong>Avanzas con los pies cerrando el hueco medido.</div>
+              <div class="step-chip s3"><strong>3. Proporcionado</strong>Entras en alcance útil para herir o atajar.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Al pasar del Medio de Proporción al Medio Proporcionado sientes que la distancia "encaja": pasas de mirar en calma a sentir la punta cerca del blanco sin precipitarte.</div>
             <div class="diagram-caption">En el Medio de Proporción se observa y prepara; al dar compás hacia el Medio Proporcionado, la distancia permite alcanzar al contrario.</div>
           </div>
         </div>
@@ -1209,25 +1414,36 @@
             <h3>Grados de Fuerza y Palanca en la Hoja</h3>
           </div>
           <div class="diagram-box">
-            <svg width="350" height="196" viewBox="0 0 350 196">
-              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">PALANCA DE LA HOJA: FUERTE (GUARDA) VS. DÉBIL (PUNTA)</text>
-              <text x="20" y="42" fill="#e7c67d" font-size="8.5">Fuerte (cerca mano)</text>
-              <text x="150" y="42" fill="#cfd8e0" font-size="8.5">Medio</text>
-              <text x="256" y="42" fill="#f3a49f" font-size="8.5">Débil (punta)</text>
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital · Plano de hojas</span>
+              <span class="body-legend"><strong>●</strong> Centro/Hombros · <strong>◡</strong> Pies · <strong>→</strong> Mirada/Punta</span>
+            </div>
+            <svg width="360" height="202" viewBox="0 0 360 202">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. TERCIOS DE HOJA → 2. ENCUENTRO → 3. PALANCA</text>
+              <text x="20" y="38" fill="#e7c67d" font-size="8.2">Fuerte (cerca mano)</text>
+              <text x="150" y="38" fill="#cfd8e0" font-size="8.2">Medio</text>
+              <text x="254" y="38" fill="#f3a49f" font-size="8.2">Débil (punta)</text>
 
-              <circle cx="30" cy="64" r="6.5" fill="#c89d4c"/>
-              <line x1="30" y1="64" x2="318" y2="64" stroke="#efe6d5" stroke-width="2.8"/>
-              <line x1="126" y1="53" x2="126" y2="75" stroke="#c89d4c" stroke-width="1.4"/>
-              <line x1="222" y1="53" x2="222" y2="75" stroke="#c89d4c" stroke-width="1.4"/>
+              <ellipse cx="26" cy="54" rx="4" ry="2.2" fill="#e7c67d"/>
+              <circle cx="30" cy="60" r="6" fill="#c89d4c"/>
+              <line x1="30" y1="60" x2="320" y2="60" stroke="#efe6d5" stroke-width="2.8"/>
+              <line x1="126" y1="50" x2="126" y2="70" stroke="#c89d4c" stroke-width="1.4"/>
+              <line x1="222" y1="50" x2="222" y2="70" stroke="#c89d4c" stroke-width="1.4"/>
 
               <g class="anim-fulcrum">
-                <line x1="80" y1="124" x2="162" y2="34" stroke="#c2423b" stroke-width="2.2"/>
-                <circle cx="122" cy="64" r="5" fill="#c2423b"/>
+                <line x1="80" y1="124" x2="162" y2="38" stroke="#c2423b" stroke-width="2.2"/>
+                <circle cx="122" cy="60" r="5" fill="#c2423b" class="anim-pulse"/>
               </g>
 
-              <text x="16" y="156" fill="#b6a893" font-size="8.6">Cuanto más cerca de tu guarnición toma contacto tu hoja</text>
-              <text x="16" y="174" fill="#b6a893" font-size="8.6">(y más cerca de la punta rival), mayor es tu ventaja de palanca.</text>
+              <text x="16" y="156" fill="#b6a893" font-size="8.2">1→2: Contactas con tu fuerte cerca de la guarnición.</text>
+              <text x="16" y="174" fill="#e7c67d" font-size="8.2">3: Tu brazo corto de palanca domina el brazo largo de su punta.</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Grados</strong>Identificas fuerte (guarda), medio y débil (punta).</div>
+              <div class="step-chip s2"><strong>2. Contacto</strong>Cargas con tu fuerte cerca del débil rival.</div>
+              <div class="step-chip s3"><strong>3. Palanca</strong>Diriges su punta sin esfuerzo excesivo de muñeca.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> El "fuerte" manda sobre el "débil" porque tu punto de apoyo está cerca de tu mano y lejos de su punta: sientes firmeza y control sin pelear a pulso.</div>
             <div class="diagram-caption">Cuanto más cerca de la guarnición toma contacto tu hoja (y más cerca de la punta rival), mayor es tu ventaja mecánica.</div>
           </div>
         </div>
@@ -1238,42 +1454,72 @@
             <h3>Puntos, Líneas, Tiempos y Medidas (Agrippa)</h3>
           </div>
           <div class="diagram-box">
-            <svg width="350" height="196" viewBox="0 0 350 196">
-              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">PUNTOS, LÍNEAS, TIEMPOS Y MEDIDAS</text>
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital · Suelo desde arriba</span>
+              <span class="body-legend"><strong>●</strong> Centro/Hombros · <strong>◡</strong> Pies · <strong>→</strong> Mirada/Punta</span>
+            </div>
+            <svg width="360" height="202" viewBox="0 0 360 202">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. PUNTO A → 2. LÍNEA / TIEMPO → 3. PUNTO B</text>
+              <ellipse cx="40" cy="96" rx="4" ry="2.2" fill="#e7c67d"/>
+              <ellipse cx="50" cy="108" rx="4" ry="2.2" fill="#e7c67d"/>
               <circle cx="46" cy="102" r="5.5" fill="#c89d4c"/>
-              <text x="18" y="122" fill="#e7c67d" font-size="8.5">Punto A (guardia)</text>
-              <circle cx="302" cy="102" r="5.5" fill="#c2423b" class="anim-pulse"/>
-              <text x="260" y="122" fill="#f3a49f" font-size="8.5">Punto B (blanco)</text>
+              <line x1="46" y1="102" x2="72" y2="102" stroke="#e7c67d" stroke-width="1.2" stroke-dasharray="2,2"/>
+              <text x="18" y="124" fill="#e7c67d" font-size="8">1. Punto A</text>
 
-              <line x1="46" y1="102" x2="302" y2="102" stroke="#e7c67d" stroke-width="2.1" class="anim-dash"/>
-              <text x="114" y="94" fill="#e7c67d" font-size="8.4">Línea recta (menor tiempo)</text>
+              <circle cx="304" cy="102" r="5.5" fill="#c2423b" class="anim-pulse"/>
+              <text x="264" y="124" fill="#f3a49f" font-size="8">3. Punto B</text>
 
-              <path d="M46,102 Q174,26 302,102" fill="none" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="4,3"/>
-              <text x="108" y="42" fill="#cfd8e0" font-size="8.4">Arco amplio (mayor tiempo)</text>
+              <line x1="46" y1="102" x2="304" y2="102" stroke="#e7c67d" stroke-width="2.1" class="anim-dash"/>
+              <text x="114" y="94" fill="#e7c67d" font-size="8">2. Línea recta (menor tiempo)</text>
 
-              <text x="18" y="158" fill="#b6a893" font-size="8.6">La medida define si alcanzas; el tiempo define quién llega primero.</text>
-              <text x="18" y="176" fill="#b6a893" font-size="8.4">A igual distancia, la línea más directa exige menos tiempo.</text>
+              <path d="M46,102 Q175,28 304,102" fill="none" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <text x="108" y="42" fill="#cfd8e0" font-size="8">Arco amplio (mayor tiempo)</text>
+
+              <text x="18" y="158" fill="#b6a893" font-size="8.2">Medida = distancia entre A y B · Tiempo = duración del trayecto.</text>
+              <text x="18" y="176" fill="#b6a893" font-size="8">A igual distancia, la línea directa llega antes que el rodeo.</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Punto A</strong>Tomas guardia y miras el punto abierto del rival.</div>
+              <div class="step-chip s2"><strong>2. Trayectoria</strong>Avanzas por línea recta en el tiempo oportuno.</div>
+              <div class="step-chip s3"><strong>3. Punto B</strong>Alcanzas el blanco antes de que cierre la línea.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Sientes que el tiempo se gana ahorrando recorridos inútiles: un movimiento directo y coordinado con el paso llega más rápido y con menos tensión.</div>
             <div class="diagram-caption">Agrippa relaciona la geometría (puntos y líneas) con la dinámica (tiempo empleado en recorrer la distancia o medida).</div>
           </div>
         </div>
       </div>
 
-      <h3 class="sub-heading"><span>2. Los Cinco Compases y Compases Mixtos (Con Esquema Explicativo de Cada Uno)</span></h3>
+      <h3 class="sub-heading"><span>2. Los Cinco Compases y Compases Mixtos (Vista Cenital · 1 → 2 → 3 y Sensación)</span></h3>
       <div class="grid-3">
         <div class="card">
           <div class="card-header"><div class="card-header-top"><span class="badge">Sobre el Diámetro</span></div><h3>1. Compás Recto</h3></div>
           <div class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital</span>
+              <span class="body-legend"><strong>●</strong> Centro · <strong>◡</strong> Pies · <strong>→</strong> Punta</span>
+            </div>
             <svg width="260" height="114" viewBox="0 0 260 114">
-              <text x="10" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">AVANCE DIRECTO POR EL DIÁMETRO</text>
-              <circle cx="130" cy="60" r="34" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
-              <line x1="20" y1="60" x2="240" y2="60" stroke="#e7c67d" stroke-width="1.6" stroke-dasharray="4,3"/>
-              <g class="anim-step-fwd"><circle cx="80" cy="60" r="5.5" fill="#c89d4c"/><line x1="80" y1="60" x2="106" y2="60" stroke="#e7c67d" stroke-width="2.2"/></g>
-              <circle cx="182" cy="60" r="5.5" fill="#c2423b"/>
-              <text x="56" y="78" fill="#e7c67d" font-size="8">Avanza (A)</text>
-              <text x="168" y="78" fill="#f3a49f" font-size="8">Rival (B)</text>
-              <text x="10" y="104" fill="#b6a893" font-size="8.2">Acorta distancia en línea recta hacia el rival</text>
+              <text x="8" y="13" fill="#e7c67d" font-size="8" font-weight="bold">1. MEDIDA → 2. PASO RECTO → 3. ALCANCE</text>
+              <circle cx="130" cy="58" r="32" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="20" y1="58" x2="240" y2="58" stroke="#e7c67d" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <g class="anim-step-fwd">
+                <ellipse cx="76" cy="51" rx="3.5" ry="2" fill="#e7c67d"/>
+                <ellipse cx="84" cy="65" rx="3.5" ry="2" fill="#e7c67d"/>
+                <circle cx="80" cy="58" r="5" fill="#c89d4c"/>
+                <line x1="80" y1="58" x2="108" y2="58" stroke="#e7c67d" stroke-width="2"/>
+              </g>
+              <circle cx="182" cy="58" r="5" fill="#c2423b"/>
+              <line x1="182" y1="58" x2="156" y2="58" stroke="#cfd8e0" stroke-width="1.6"/>
+              <text x="54" y="80" fill="#e7c67d" font-size="7.6">1→2. Avanza (A)</text>
+              <text x="166" y="80" fill="#f3a49f" font-size="7.6">3. Rival (B)</text>
+              <text x="8" y="104" fill="#b6a893" font-size="7.8">Acorta distancia en línea recta sobre el diámetro</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Inicio</strong>Alineado en el diámetro.</div>
+              <div class="step-chip s2"><strong>2. Paso</strong>Avanza pie y cuerpo recto.</div>
+              <div class="step-chip s3"><strong>3. Efecto</strong>Entra en distancia de alcance.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Sientes un empuje limpio hacia delante con el peso repartido, acortando espacio sin cruzar las piernas.</div>
             <div class="diagram-caption">Paso directo sobre el diámetro común para acortar distancia en línea recta.</div>
           </div>
         </div>
@@ -1281,16 +1527,32 @@
         <div class="card">
           <div class="card-header"><div class="card-header-top"><span class="badge steel">Retroceso en Diámetro</span></div><h3>2. Compás Extraño</h3></div>
           <div class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital</span>
+              <span class="body-legend"><strong>●</strong> Centro · <strong>◡</strong> Pies · <strong>→</strong> Punta</span>
+            </div>
             <svg width="260" height="114" viewBox="0 0 260 114">
-              <text x="10" y="14" fill="#cfd8e0" font-size="8.6" font-weight="bold">RETROCESO POR EL DIÁMETRO</text>
-              <circle cx="130" cy="60" r="34" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
-              <line x1="20" y1="60" x2="240" y2="60" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="4,3"/>
-              <g class="anim-step-back"><circle cx="96" cy="60" r="5.5" fill="#c89d4c"/><line x1="96" y1="60" x2="122" y2="60" stroke="#cfd8e0" stroke-width="2"/></g>
-              <circle cx="182" cy="60" r="5.5" fill="#c2423b"/>
-              <text x="64" y="78" fill="#cfd8e0" font-size="8">Retrocede (A)</text>
-              <text x="168" y="78" fill="#f3a49f" font-size="8">Rival (B)</text>
-              <text x="10" y="104" fill="#b6a893" font-size="8.2">Sale del alcance rival y gana margen defensivo</text>
+              <text x="8" y="13" fill="#cfd8e0" font-size="8" font-weight="bold">1. PRESIÓN → 2. RETROCESO → 3. MARGEN</text>
+              <circle cx="130" cy="58" r="32" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="20" y1="58" x2="240" y2="58" stroke="#cfd8e0" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <g class="anim-step-back">
+                <ellipse cx="92" cy="51" rx="3.5" ry="2" fill="#e7c67d"/>
+                <ellipse cx="100" cy="65" rx="3.5" ry="2" fill="#e7c67d"/>
+                <circle cx="96" cy="58" r="5" fill="#c89d4c"/>
+                <line x1="96" y1="58" x2="124" y2="58" stroke="#cfd8e0" stroke-width="2"/>
+              </g>
+              <circle cx="182" cy="58" r="5" fill="#c2423b"/>
+              <line x1="182" y1="58" x2="152" y2="58" stroke="#c2423b" stroke-width="1.8" class="anim-dash"/>
+              <text x="62" y="80" fill="#cfd8e0" font-size="7.6">1→2. Sale atrás (A)</text>
+              <text x="166" y="80" fill="#f3a49f" font-size="7.6">3. Rival (B)</text>
+              <text x="8" y="104" fill="#b6a893" font-size="7.8">Sale del alcance rival y recupera margen defensivo</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Presión</strong>Rival amenaza o avanza.</div>
+              <div class="step-chip s2"><strong>2. Retroceso</strong>Desplazas atrás con equilibrio.</div>
+              <div class="step-chip s3"><strong>3. Efecto</strong>Sales de su punta a salvo.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Sientes cómo se "abre aire" entre la punta rival y tu pecho sin caer hacia atrás ni perder la mirada al frente.</div>
             <div class="diagram-caption">Retroceso recto para salir del medio proporcionado y recuperar margen defensivo.</div>
           </div>
         </div>
@@ -1298,16 +1560,32 @@
         <div class="card">
           <div class="card-header"><div class="card-header-top"><span class="badge crimson">Línea Infinita Lateral</span></div><h3>3. Compás de Trepidación</h3></div>
           <div class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital</span>
+              <span class="body-legend"><strong>●</strong> Centro · <strong>◡</strong> Pies · <strong>→</strong> Punta</span>
+            </div>
             <svg width="260" height="114" viewBox="0 0 260 114">
-              <text x="10" y="14" fill="#f3a49f" font-size="8.6" font-weight="bold">DESPLAZAMIENTO LATERAL (LÍNEA INFINITA)</text>
-              <line x1="86" y1="22" x2="86" y2="92" stroke="#c89d4c" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <text x="8" y="13" fill="#f3a49f" font-size="8" font-weight="bold">1. EJE RECTO → 2. PASO LADO → 3. LIBRE</text>
+              <line x1="86" y1="22" x2="86" y2="90" stroke="#c89d4c" stroke-width="1.5" stroke-dasharray="3,3"/>
               <line x1="86" y1="58" x2="184" y2="58" stroke="#9ca7b0" stroke-width="1.4" stroke-dasharray="3,3"/>
-              <g class="anim-step-lat"><circle cx="86" cy="64" r="5.5" fill="#c89d4c"/></g>
-              <circle cx="184" cy="58" r="5.5" fill="#c2423b"/>
-              <text x="98" y="34" fill="#e7c67d" font-size="8">Línea lateral</text>
-              <text x="170" y="76" fill="#f3a49f" font-size="8">Rival (B)</text>
-              <text x="10" y="104" fill="#b6a893" font-size="8.2">Despeja la línea recta del rival moviéndose a un lado</text>
+              <g class="anim-step-lat">
+                <ellipse cx="81" cy="60" rx="3.5" ry="2" fill="#e7c67d"/>
+                <ellipse cx="91" cy="68" rx="3.5" ry="2" fill="#e7c67d"/>
+                <circle cx="86" cy="64" r="5" fill="#c89d4c"/>
+                <line x1="86" y1="64" x2="116" y2="60" stroke="#e7c67d" stroke-width="1.8"/>
+              </g>
+              <circle cx="184" cy="58" r="5" fill="#c2423b"/>
+              <line x1="184" y1="58" x2="146" y2="58" stroke="#c2423b" stroke-width="1.8" class="anim-dash"/>
+              <text x="98" y="34" fill="#e7c67d" font-size="7.6">1→2. Línea lateral</text>
+              <text x="166" y="76" fill="#f3a49f" font-size="7.6">3. Rival (B)</text>
+              <text x="8" y="104" fill="#b6a893" font-size="7.8">Despeja la línea recta del rival moviéndose a un lado</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Eje</strong>Rival apunta en línea recta.</div>
+              <div class="step-chip s2"><strong>2. Salida</strong>Das paso lateral sin girar espalda.</div>
+              <div class="step-chip s3"><strong>3. Efecto</strong>Su estocada pasa en vacío.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Percibes un alivio inmediato al apartar el tronco del carril de la estocada manteniendo los ojos fijos en el oponente.</div>
             <div class="diagram-caption">Salida lateral sobre la línea infinita para esquivar la línea recta de estocada.</div>
           </div>
         </div>
@@ -1315,16 +1593,31 @@
         <div class="card">
           <div class="card-header"><div class="card-header-top"><span class="badge">Línea Transversal</span></div><h3>4. Compás Transversal</h3></div>
           <div class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital</span>
+              <span class="body-legend"><strong>●</strong> Centro · <strong>◡</strong> Pies · <strong>→</strong> Punta</span>
+            </div>
             <svg width="260" height="114" viewBox="0 0 260 114">
-              <text x="10" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">AVANCE DIAGONAL (ÁNGULO + MEDIDA)</text>
-              <circle cx="130" cy="62" r="34" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
-              <line x1="76" y1="80" x2="180" y2="28" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="4,3"/>
-              <g class="anim-step-diag"><circle cx="80" cy="76" r="5.5" fill="#c89d4c"/></g>
-              <circle cx="182" cy="54" r="5.5" fill="#c2423b"/>
-              <text x="102" y="34" fill="#f3a49f" font-size="8">Diagonal</text>
-              <text x="170" y="72" fill="#f3a49f" font-size="8">Rival (B)</text>
-              <text x="10" y="104" fill="#b6a893" font-size="8.2">Combina acercamiento con cambio de ángulo</text>
+              <text x="8" y="13" fill="#e7c67d" font-size="8" font-weight="bold">1. PERFIL → 2. DIAGONAL → 3. ÁNGULO</text>
+              <circle cx="130" cy="60" r="32" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="76" y1="78" x2="180" y2="28" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <g class="anim-step-diag">
+                <ellipse cx="76" cy="72" rx="3.5" ry="2" fill="#e7c67d"/>
+                <ellipse cx="84" cy="82" rx="3.5" ry="2" fill="#e7c67d"/>
+                <circle cx="80" cy="76" r="5" fill="#c89d4c"/>
+                <line x1="80" y1="76" x2="112" y2="62" stroke="#e7c67d" stroke-width="2"/>
+              </g>
+              <circle cx="182" cy="54" r="5" fill="#c2423b"/>
+              <text x="102" y="34" fill="#f3a49f" font-size="7.6">1→2. Diagonal</text>
+              <text x="166" y="72" fill="#f3a49f" font-size="7.6">3. Rival (B)</text>
+              <text x="8" y="104" fill="#b6a893" font-size="7.8">Combina acercamiento con cambio de ángulo lateral</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Perfil</strong>Colocas hombro y pies en ángulo.</div>
+              <div class="step-chip s2"><strong>2. Diagonal</strong>Avanzas cruzando hacia su flanco.</div>
+              <div class="step-chip s3"><strong>3. Efecto</strong>Ganas ángulo y reduces distancia.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Sientes que "cortas el ángulo" en diagonal: te acercas a su flanco mientras tu propio centro queda más difícil de alcanzar.</div>
             <div class="diagram-caption">Avance diagonal que combina cambio de ángulo con ajuste de distancia.</div>
           </div>
         </div>
@@ -1332,14 +1625,29 @@
         <div class="card">
           <div class="card-header"><div class="card-header-top"><span class="badge crimson">Circunferencia</span></div><h3>5. Compás Curvo</h3></div>
           <div class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital</span>
+              <span class="body-legend"><strong>●</strong> Centro · <strong>◡</strong> Pies · <strong>→</strong> Punta</span>
+            </div>
             <svg width="260" height="114" viewBox="0 0 260 114">
-              <text x="10" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">GIRO CIRCULAR ALREDEDOR DEL RIVAL</text>
-              <circle cx="144" cy="58" r="30" fill="none" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="4,3"/>
-              <circle cx="144" cy="58" r="5.5" fill="#c2423b"/>
-              <g class="anim-orbit"><circle cx="114" cy="58" r="5" fill="#e7c67d"/></g>
-              <text x="154" y="61" fill="#f3a49f" font-size="8">Rival (B)</text>
-              <text x="10" y="104" fill="#b6a893" font-size="8.2">Rodea parcialmente para ganar ángulo lateral</text>
+              <text x="8" y="13" fill="#e7c67d" font-size="8" font-weight="bold">1. RADIO → 2. ARCO CURVO → 3. FLANCO</text>
+              <circle cx="144" cy="58" r="28" fill="none" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <circle cx="144" cy="58" r="5" fill="#c2423b"/>
+              <g class="anim-orbit">
+                <ellipse cx="112" cy="54" rx="3.5" ry="2" fill="#e7c67d"/>
+                <ellipse cx="116" cy="63" rx="3.5" ry="2" fill="#e7c67d"/>
+                <circle cx="116" cy="58" r="4.8" fill="#e7c67d"/>
+                <line x1="116" y1="58" x2="134" y2="58" stroke="#efe6d5" stroke-width="1.7"/>
+              </g>
+              <text x="154" y="61" fill="#f3a49f" font-size="7.6">1. Centro rival</text>
+              <text x="8" y="104" fill="#b6a893" font-size="7.8">Rodea parcialmente para ganar ángulo lateral</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Distancia</strong>Mantienes radio estable del rival.</div>
+              <div class="step-chip s2"><strong>2. Arco</strong>Caminas en curva alrededor del eje.</div>
+              <div class="step-chip s3"><strong>3. Efecto</strong>Asomas a su costado sin perder medida.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Sientes como si orbitaras sobre un compás trazado en el suelo: los pies giran con fluidez y la punta sigue apuntando a su centro.</div>
             <div class="diagram-caption">Desplazamiento circular sobre el círculo común para ganar ángulo lateral.</div>
           </div>
         </div>
@@ -1347,15 +1655,27 @@
         <div class="card">
           <div class="card-header"><div class="card-header-top"><span class="badge steel">Encadenamiento</span></div><h3>Compases Mixtos</h3></div>
           <div class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Vista cenital</span>
+              <span class="body-legend"><strong>●</strong> Centro · <strong>◡</strong> Pies · <strong>→</strong> Punta</span>
+            </div>
             <svg width="260" height="114" viewBox="0 0 260 114">
-              <text x="10" y="14" fill="#cfd8e0" font-size="8.6" font-weight="bold">COMBINACIÓN DE DOS COMPASES</text>
-              <path d="M56,78 L56,42 L132,42" fill="none" stroke="#e7c67d" stroke-width="1.9" class="anim-dash"/>
+              <text x="8" y="13" fill="#cfd8e0" font-size="8" font-weight="bold">1. LADO → 2. ENLACE → 3. ENTRADA</text>
+              <path d="M56,78 L56,42 L134,42" fill="none" stroke="#e7c67d" stroke-width="1.9" class="anim-dash"/>
+              <ellipse cx="52" cy="74" rx="3.5" ry="2" fill="#e7c67d"/>
+              <ellipse cx="60" cy="82" rx="3.5" ry="2" fill="#e7c67d"/>
               <circle cx="56" cy="78" r="5" fill="#c89d4c"/>
-              <circle cx="184" cy="54" r="5.5" fill="#c2423b"/>
-              <text x="64" y="36" fill="#e7c67d" font-size="8">1.º lateral → 2.º entrada</text>
-              <text x="170" y="72" fill="#f3a49f" font-size="8">Rival (B)</text>
-              <text x="10" y="104" fill="#b6a893" font-size="8.2">Encadena dos trayectorias según la reacción rival</text>
+              <circle cx="184" cy="54" r="5" fill="#c2423b"/>
+              <text x="64" y="35" fill="#e7c67d" font-size="7.6">1→2. Lateral → entra</text>
+              <text x="166" y="72" fill="#f3a49f" font-size="7.6">3. Rival (B)</text>
+              <text x="8" y="104" fill="#b6a893" font-size="7.8">Encadena dos trayectorias según la reacción rival</text>
             </svg>
+            <div class="step-sequence">
+              <div class="step-chip"><strong>1. Tramo 1</strong>Sales a un lado para leer su reacción.</div>
+              <div class="step-chip s2"><strong>2. Tramo 2</strong>Enlazas avance o giro hacia el hueco.</div>
+              <div class="step-chip s3"><strong>3. Efecto</strong>Llegas con ventaja de ángulo y tiempo.</div>
+            </div>
+            <div class="sensation-box"><strong>Sensación física:</strong> Sientes el paso en dos tiempos encadenados —como una bisagra— adaptándote en vivo a lo que hace el contrario sin frenarte en seco.</div>
             <div class="diagram-caption">Enlaza dos compases simples (por ejemplo, desplazamiento lateral/circular y entrada en línea).</div>
           </div>
         </div>
@@ -1546,7 +1866,7 @@
           { k: "Golpes / Tretas", v: "4 tretas generales y 3 particulares (estocada, tajo, revés)." }
         ],
         anchors: "Carranza (1582) · Pacheco (1600, 1608, 1612, 1632/1672) · Thibault (1628) · Etenhard (1675, 1697) · Rada (1695–1705)",
-        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">CÍRCULO COMÚN + ATAJO GEOMÉTRICO</text><circle cx="82" cy="76" r="38" fill="none" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="4,3"/><line x1="44" y1="76" x2="120" y2="76" stroke="#e7c67d" stroke-width="1.4"/><text x="48" y="126" fill="#b6a893" font-size="8.2">Compás y diámetro</text><line x1="160" y1="104" x2="314" y2="42" stroke="#cfd8e0" stroke-width="2.2"/><g class="anim-step-diag"><line x1="184" y1="38" x2="274" y2="102" stroke="#e7c67d" stroke-width="2.4"/><circle cx="226" cy="70" r="4.5" fill="#c2423b"/></g><text x="176" y="126" fill="#f3a49f" font-size="8.2">Fuerte sobre débil rival</text></svg>`
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="8.6" font-weight="bold">VISTA CENITAL: 1. COMPÁS → 2. ATAJO → 3. CONTROL</text><circle cx="82" cy="76" r="36" fill="none" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="4,3"/><line x1="46" y1="76" x2="118" y2="76" stroke="#e7c67d" stroke-width="1.3"/><ellipse cx="78" cy="70" rx="3.5" ry="2" fill="#e7c67d"/><ellipse cx="86" cy="82" rx="3.5" ry="2" fill="#e7c67d"/><text x="40" y="126" fill="#b6a893" font-size="8">1→2. Compás y salida angular</text><line x1="160" y1="104" x2="314" y2="42" stroke="#cfd8e0" stroke-width="2.2"/><g class="anim-step-diag"><ellipse cx="180" cy="34" rx="3.5" ry="2" fill="#e7c67d"/><ellipse cx="188" cy="44" rx="3.5" ry="2" fill="#e7c67d"/><line x1="184" y1="38" x2="274" y2="102" stroke="#e7c67d" stroke-width="2.4"/><circle cx="226" cy="70" r="4.5" fill="#c2423b"/></g><text x="172" y="126" fill="#f3a49f" font-size="8">3. Fuerte sobre débil rival</text></svg>`
       },
       "Portuguesa": {
         badge: "Siglos XVI–XVII · Práctica Ibérica y Montante",
@@ -1558,7 +1878,7 @@
           { k: "Multitud / Entorno", v: "Manejo orientado a mantener espacio frente a varios rivales." }
         ],
         anchors: "Godinho, Arte de Esgrima (1599) · Figueiredo, Oplosophia (1628) y Memorial da Prattica do Montante (1651)",
-        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">MONTANTE: BARRIDO AMPLIO Y CORTES BAJOS</text><path d="M32,96 Q165,24 298,96" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><line x1="32" y1="96" x2="298" y2="96" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/><g class="anim-step-lat"><circle cx="165" cy="80" r="6" fill="#c89d4c"/></g><text x="48" y="126" fill="#b6a893" font-size="8.2">Reglas prácticas para controlar espacio y múltiples líneas</text></svg>`
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="8.6" font-weight="bold">VISTA CENITAL: 1. CENTRO → 2. BARRIDO → 3. BAJO</text><path d="M32,96 Q165,24 298,96" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><line x1="32" y1="96" x2="298" y2="96" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/><g class="anim-step-lat"><ellipse cx="159" cy="74" rx="3.5" ry="2" fill="#e7c67d"/><ellipse cx="171" cy="74" rx="3.5" ry="2" fill="#e7c67d"/><circle cx="165" cy="80" r="6" fill="#c89d4c"/></g><text x="42" y="126" fill="#b6a893" font-size="8">Reglas prácticas para controlar espacio y múltiples líneas</text></svg>`
       },
       "Italiana": {
         badge: "Siglos XIV–XVII · Armizare, Boloñesa y Ropera",
@@ -1570,7 +1890,7 @@
           { k: "Acciones típicas", v: "Stoccata, imbroccata, cavazione y abrazare." }
         ],
         anchors: "Fiore (c. 1409–1410) · Vadi (c. 1482–1487) · Marozzo (1536) · Agrippa (1553) · Di Grassi (1570) · Capoferro (1610)",
-        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">PUNTOS, LÍNEAS, TIEMPOS Y MEDIDAS</text><circle cx="48" cy="76" r="5.5" fill="#c89d4c"/><circle cx="282" cy="76" r="5.5" fill="#c2423b" class="anim-pulse"/><line x1="48" y1="76" x2="282" y2="76" stroke="#e7c67d" stroke-width="2" class="anim-dash"/><path d="M48,76 Q165,24 282,76" fill="none" stroke="#cfd8e0" stroke-width="1.5" stroke-dasharray="3,3"/><text x="48" y="126" fill="#b6a893" font-size="8.2">Medida (alcance) · Tiempo (oportunidad) · Línea (trayectoria)</text></svg>`
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="8.6" font-weight="bold">VISTA CENITAL: 1. PUNTO A → 2. LÍNEA → 3. BLANCO</text><ellipse cx="44" cy="70" rx="3.5" ry="2" fill="#e7c67d"/><ellipse cx="52" cy="82" rx="3.5" ry="2" fill="#e7c67d"/><circle cx="48" cy="76" r="5.5" fill="#c89d4c"/><circle cx="282" cy="76" r="5.5" fill="#c2423b" class="anim-pulse"/><line x1="48" y1="76" x2="282" y2="76" stroke="#e7c67d" stroke-width="2" class="anim-dash"/><path d="M48,76 Q165,24 282,76" fill="none" stroke="#cfd8e0" stroke-width="1.5" stroke-dasharray="3,3"/><text x="42" y="126" fill="#b6a893" font-size="8">Medida (alcance) · Tiempo (oportunidad) · Línea (trayectoria)</text></svg>`
       },
       "Alemana": {
         badge: "Siglos XIV–XVI · Kunst des Fechtens",
@@ -1582,7 +1902,7 @@
           { k: "Sensibilidad", v: "Fühlen (tacto) y acciones como Absetzen y Winden." }
         ],
         anchors: "MS I.33 (c. 1300–1320) · Döbringer / Liechtenauer (1389) · Talhoffer (1459) · Meyer (1570)",
-        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">VOR (INICIATIVA) → INDES (FÜHLEN) → NACH</text><line x1="24" y1="38" x2="176" y2="38" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/><circle cx="176" cy="64" r="5" fill="#c2423b" class="anim-pulse"/><line x1="116" y1="90" x2="300" y2="90" stroke="#cfd8e0" stroke-width="2" class="anim-dash"/><text x="24" y="126" fill="#b6a893" font-size="8.2">Tacto en el hierro (Fühlen) para elegir giro, avance o respuesta</text></svg>`
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="8.6" font-weight="bold">VISTA CENITAL: 1. VOR → 2. INDES (FÜHLEN) → 3. NACH</text><ellipse cx="22" cy="34" rx="3.5" ry="2" fill="#e7c67d"/><line x1="24" y1="38" x2="176" y2="38" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/><circle cx="176" cy="64" r="5" fill="#c2423b" class="anim-pulse"/><line x1="116" y1="90" x2="300" y2="90" stroke="#cfd8e0" stroke-width="2" class="anim-dash"/><text x="24" y="126" fill="#b6a893" font-size="8">Tacto en el hierro (Fühlen) para elegir giro, avance o respuesta</text></svg>`
       },
       "Inglesa": {
         badge: "Finales S. XVI–XVII · Defensa, Proporción y Medida",
@@ -1594,7 +1914,7 @@
           { k: "Criterio táctico", v: "Juicio de distancia y oportunidad al golpear." }
         ],
         anchors: "Di Grassi trad. inglesa (1594) · Silver (1599) · Swetnam (1617)",
-        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">PROPORCIÓN DE ARMAS, MEDIDA Y EQUILIBRIO</text><line x1="24" y1="46" x2="148" y2="46" stroke="#cfd8e0" stroke-width="2.2"/><text x="24" y="38" fill="#cfd8e0" font-size="8">Arma corta / referencia</text><g class="anim-thrust"><line x1="24" y1="78" x2="266" y2="78" stroke="#e7c67d" stroke-width="2.4"/><polygon points="266,78 256,73 256,83" fill="#e7c67d"/></g><text x="24" y="126" fill="#b6a893" font-size="8.2">Evalúa alcance, cobertura defensiva y equilibrio antes de entrar</text></svg>`
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="8.6" font-weight="bold">VISTA CENITAL: 1. PROPORCIÓN → 2. MEDIDA → 3. GOLPE</text><ellipse cx="22" cy="42" rx="3.5" ry="2" fill="#e7c67d"/><line x1="24" y1="46" x2="148" y2="46" stroke="#cfd8e0" stroke-width="2.2"/><text x="24" y="37" fill="#cfd8e0" font-size="7.8">Arma corta / referencia</text><g class="anim-thrust"><line x1="24" y1="78" x2="266" y2="78" stroke="#e7c67d" stroke-width="2.4"/><polygon points="266,78 256,73 256,83" fill="#e7c67d"/></g><text x="24" y="126" fill="#b6a893" font-size="8">Evalúa alcance, cobertura defensiva y equilibrio antes de entrar</text></svg>`
       }
     };
 
@@ -1859,6 +2179,10 @@
           <p style="font-size:0.84rem; color:var(--gold); margin-top:0.85rem;"><strong>Tratados clave:</strong> ${d.anchors}</p>
         </div>
         <div class="diagram-box" style="margin:0;">
+          <div class="diagram-meta-bar">
+            <span class="view-tag">Vista cenital · Desde arriba</span>
+            <span class="body-legend"><strong>●</strong> Centro · <strong>◡</strong> Pies · <strong>→</strong> Punta</span>
+          </div>
           ${d.svg}
           <div class="diagram-caption">Esquema explicativo animado de la tradición ${schoolKey}.</div>
         </div>
