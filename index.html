@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex Armorum — Escuelas, Maestros, Tratados, Guardias, Paradas, Tretas y Fuentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --vellum-dark: #14100c;
+      --vellum-mid: #1c1611;
+      --vellum-card: #241c15;
+      --vellum-elevated: #2c2219;
+      --ink-border: #4a3b2c;
+      --ink-rule: rgba(201, 162, 85, 0.28);
+      --gold: #c89d4c;
+      --gold-bright: #e7c67d;
+      --vermilion: #8e2924;
+      --vermilion-bright: #c2423b;
+      --parchment-text: #efe6d5;
+      --parchment-muted: #b6a893;
+      --iron-muted: #9ca7b0;
+      --font-dec: 'Cinzel Decorative', Georgia, serif;
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--vellum-dark);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(200, 157, 76, 0.06), transparent 42%),
+        radial-gradient(circle at 85% 8%, rgba(142, 41, 36, 0.07), transparent 40%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 28px);
+      color: var(--parchment-text);
+      font-family: var(--font-sans);
+      line-height: 1.62;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(180deg, #221a13 0%, #16110d 100%);
+      border-bottom: 1px solid var(--ink-border);
+      box-shadow: inset 0 -1px 0 var(--ink-rule);
+      padding: 1.6rem 2rem;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .folio-seal {
+      width: 52px;
+      height: 52px;
+      border: 1.5px solid var(--gold);
+      outline: 2px solid rgba(200, 157, 76, 0.2);
+      outline-offset: 3px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(142, 41, 36, 0.25), rgba(20, 16, 12, 0.9));
+      color: var(--gold-bright);
+      font-family: var(--font-dec);
+      font-weight: 900;
+      font-size: 1.35rem;
+    }
+
+    .brand h1 {
+      font-family: var(--font-dec);
+      font-size: 1.45rem;
+      letter-spacing: 0.05em;
+      color: var(--gold-bright);
+    }
+
+    .brand p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--parchment-muted);
+    }
+
+    .folio-meta {
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--parchment-muted);
+    }
+
+    .folio-meta strong {
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      display: block;
+    }
+
+    nav {
+      background: var(--vellum-mid);
+      border-bottom: 1px solid var(--ink-border);
+      padding: 0 2rem;
+      overflow-x: auto;
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--parchment-muted);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--parchment-text); }
+
+    .tab-btn.active {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold);
+      background: linear-gradient(180deg, rgba(200, 157, 76, 0.08), rgba(200, 157, 76, 0.02));
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .folio-heading {
+      border-bottom: 1px solid var(--ink-border);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .folio-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 120px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h2.section-title {
+      font-family: var(--font-display);
+      color: var(--gold-bright);
+      font-size: 1.42rem;
+      letter-spacing: 0.04em;
+    }
+
+    p.section-desc {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--parchment-muted);
+      margin-top: 0.25rem;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-display);
+      color: var(--gold-bright);
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+      margin: 2.1rem 0 0.85rem;
+      border-left: 3px solid var(--gold);
+      padding-left: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .motion-toolbar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+    }
+
+    .motion-toggle {
+      background: var(--vellum-card);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .motion-toggle:hover {
+      background: rgba(200, 157, 76, 0.18);
+    }
+
+    .motion-pill {
+      font-size: 0.7rem;
+      font-family: var(--font-display);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.48rem;
+      border-radius: 3px;
+      background: rgba(194, 66, 59, 0.22);
+      color: #f6b2ad;
+      border: 1px solid rgba(194, 66, 59, 0.45);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: var(--vellum-card);
+      border: 1px solid var(--ink-border);
+      border-top: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .kpi-card span {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+    }
+
+    .kpi-card strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.15;
+      margin: 0.2rem 0;
+    }
+
+    .school-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .school-tab-btn {
+      background: var(--vellum-card);
+      border: 1px solid var(--ink-border);
+      color: var(--parchment-muted);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .school-tab-btn:hover {
+      color: var(--parchment-text);
+      border-color: var(--gold);
+    }
+
+    .school-tab-btn.active {
+      background: linear-gradient(180deg, rgba(200, 157, 76, 0.2), rgba(142, 41, 36, 0.16));
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .school-showcase {
+      background: var(--vellum-card);
+      border: 1px solid var(--ink-border);
+      border-top: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 1.4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .pillar-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    .pillar-chip {
+      background: var(--vellum-mid);
+      border: 1px solid var(--ink-border);
+      border-radius: 4px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .pillar-chip strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.2rem;
+    }
+
+    .pillar-chip span {
+      font-size: 0.82rem;
+      color: var(--parchment-muted);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--vellum-card);
+      border: 1px solid var(--ink-border);
+      border-radius: 4px;
+      padding: 1.35rem;
+      position: relative;
+      transition: border-color 0.2s, background-color 0.2s;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--gold);
+      background: var(--vellum-elevated);
+    }
+
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      line-height: 1.32;
+      color: var(--gold-bright);
+      word-break: break-word;
+    }
+
+    .card p {
+      font-size: 0.91rem;
+      color: var(--parchment-muted);
+    }
+
+    .card p strong { color: var(--parchment-text); }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .badge {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.52rem;
+      border-radius: 3px;
+      background: rgba(200, 157, 76, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid rgba(200, 157, 76, 0.35);
+      white-space: nowrap;
+    }
+
+    .badge.crimson {
+      background: rgba(142, 41, 36, 0.25);
+      color: #f3a49f;
+      border-color: rgba(194, 66, 59, 0.45);
+    }
+
+    .badge.steel {
+      background: rgba(156, 167, 176, 0.14);
+      color: #cfd8e0;
+      border-color: rgba(156, 167, 176, 0.32);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0 1.4rem;
+      align-items: center;
+    }
+
+    input[type="text"], select {
+      background: var(--vellum-mid);
+      border: 1px solid var(--ink-border);
+      color: var(--parchment-text);
+      padding: 0.58rem 0.9rem;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus { border-color: var(--gold); }
+
+    .sim-box {
+      background: var(--vellum-mid);
+      border: 1px solid var(--ink-border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 0.9rem 0;
+    }
+
+    .sim-btn {
+      background: var(--vellum-card);
+      border: 1px solid var(--ink-border);
+      color: var(--parchment-text);
+      padding: 0.5rem 0.9rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .sim-btn.active, .sim-btn:hover {
+      border-color: var(--gold);
+      background: rgba(200, 157, 76, 0.16);
+      color: var(--gold-bright);
+    }
+
+    .diagram-box {
+      background: #15100c;
+      border: 1px solid var(--ink-border);
+      border-radius: 4px;
+      padding: 0.85rem;
+      margin: 0.75rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--parchment-muted);
+      margin-top: 0.55rem;
+      text-align: center;
+      line-height: 1.42;
+    }
+
+    .treta-visual-banner {
+      background: #15100c;
+      border: 1px solid var(--ink-border);
+      border-radius: 4px;
+      padding: 0.8rem;
+      margin: 0.75rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .treta-visual-banner svg {
+      width: 210px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .treta-caption {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--parchment-muted);
+      line-height: 1.38;
+      flex: 1;
+      min-width: 165px;
+    }
+
+    .treta-caption strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-bottom: 0.22rem;
+    }
+
+    @keyframes pulseMarker {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.38); opacity: 0.55; }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -30; }
+    }
+
+    @keyframes thrustRight {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(16px); }
+    }
+
+    @keyframes stepForward {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(14px, -2px); }
+    }
+
+    @keyframes stepBack {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-14px, 2px); }
+    }
+
+    @keyframes stepLateral {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes stepDiagonal {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(12px, -10px); }
+    }
+
+    @keyframes orbitDot {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes parryStrike {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.45; }
+      50% { transform: translate(-12px, 4px); opacity: 1; }
+    }
+
+    @keyframes parryBlock {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-5deg); }
+    }
+
+    @keyframes fulcrumShift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(28px); }
+    }
+
+    .anim-pulse { transform-box: fill-box; transform-origin: center; animation: pulseMarker 1.6s ease-in-out infinite; }
+    .anim-dash { stroke-dasharray: 6, 4; animation: dashFlow 1.2s linear infinite; }
+    .anim-thrust { transform-box: fill-box; transform-origin: center; animation: thrustRight 1.8s ease-in-out infinite; }
+    .anim-step-fwd { transform-box: fill-box; transform-origin: center; animation: stepForward 2s ease-in-out infinite; }
+    .anim-step-back { transform-box: fill-box; transform-origin: center; animation: stepBack 2s ease-in-out infinite; }
+    .anim-step-lat { transform-box: fill-box; transform-origin: center; animation: stepLateral 2s ease-in-out infinite; }
+    .anim-step-diag { transform-box: fill-box; transform-origin: center; animation: stepDiagonal 2s ease-in-out infinite; }
+    .anim-orbit { transform-box: fill-box; transform-origin: center; animation: orbitDot 3.8s linear infinite; }
+    .anim-attack-in { transform-box: fill-box; transform-origin: center; animation: parryStrike 1.8s ease-in-out infinite; }
+    .anim-parry-hold { transform-box: fill-box; transform-origin: left center; animation: parryBlock 1.8s ease-in-out infinite; }
+    .anim-fulcrum { transform-box: fill-box; transform-origin: center; animation: fulcrumShift 2.6s ease-in-out infinite; }
+
+    .motions-paused .anim-pulse,
+    .motions-paused .anim-dash,
+    .motions-paused .anim-thrust,
+    .motions-paused .anim-step-fwd,
+    .motions-paused .anim-step-back,
+    .motions-paused .anim-step-lat,
+    .motions-paused .anim-step-diag,
+    .motions-paused .anim-orbit,
+    .motions-paused .anim-attack-in,
+    .motions-paused .anim-parry-hold,
+    .motions-paused .anim-fulcrum {
+      animation-play-state: paused !important;
+    }
+
+    .meta-list {
+      list-style: none;
+      font-size: 0.88rem;
+      margin-top: 0.65rem;
+    }
+
+    .meta-list li {
+      margin-bottom: 0.42rem;
+      color: var(--parchment-muted);
+    }
+
+    .meta-list strong { color: var(--parchment-text); }
+
+    blockquote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--gold-bright);
+      border-left: 2px solid var(--gold);
+      padding: 0.45rem 0.9rem;
+      margin-top: 0.65rem;
+      background: rgba(200, 157, 76, 0.05);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--vellum-mid);
+      border: 1px solid var(--ink-border);
+      border-radius: 4px;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--ink-border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-display);
+      color: var(--gold-bright);
+      background: var(--vellum-card);
+      font-size: 0.77rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    td { color: var(--parchment-muted); }
+    td strong { color: var(--parchment-text); }
+
+    a.ref-link {
+      color: var(--gold-bright);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    a.ref-link:hover {
+      color: var(--parchment-text);
+    }
+
+    .evo-timeline {
+      position: relative;
+      border-left: 2px solid var(--gold);
+      margin: 1rem 0 1.5rem 0.85rem;
+      padding-left: 1.5rem;
+    }
+
+    .evo-step {
+      position: relative;
+      background: var(--vellum-card);
+      border: 1px solid var(--ink-border);
+      border-radius: 4px;
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .evo-step::before {
+      content: "";
+      position: absolute;
+      left: -1.96rem;
+      top: 1.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 2px solid var(--vellum-dark);
+    }
+
+    .evo-period {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .evo-step h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.45rem;
+    }
+
+    .note-banner {
+      background: rgba(200, 157, 76, 0.08);
+      border: 1px solid rgba(200, 157, 76, 0.35);
+      border-radius: 4px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.88rem;
+      color: var(--parchment-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .note-banner strong { color: var(--gold-bright); }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--parchment-muted);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      border-top: 1px solid var(--ink-border);
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="folio-seal">✦</div>
+        <div>
+          <h1>CODEX ARMORUM</h1>
+          <p>Escuelas, Maestros, Tratados, Guardias, Paradas, Tretas y Fuentes</p>
+        </div>
+      </div>
+      <div class="folio-meta">
+        <strong>TRAZABILIDAD DE FUENTES</strong>
+        Tradiciones europeas e ibéricas · AMHE / HEMA
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <button class="tab-btn active" data-tab="escuelas-tratados">Folio I · Escuelas y Tratados</button>
+      <button class="tab-btn" data-tab="guardias">Folio II · Guardias y Movimientos</button>
+      <button class="tab-btn" data-tab="principios">Folio III · Geometría y Tretas</button>
+      <button class="tab-btn" data-tab="referencias">Folio IV · Fuentes</button>
+    </div>
+  </nav>
+
+  <main id="codex-main">
+    <!-- FOLIO I -->
+    <section id="escuelas-tratados" class="section active">
+      <div class="folio-heading">
+        <h2 class="section-title">Escuelas, Maestros, Relaciones y Tratados</h2>
+        <p class="section-desc">Explorador interactivo de escuelas, simulador táctico, análisis técnico animado, filiación de maestros, evolución cronológica y catálogo de tratados.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Escuelas y Tradiciones</span>
+          <strong>5</strong>
+          <small style="color:var(--parchment-muted)">Española, Portuguesa/Ibérica, Italiana, Alemana e Inglesa</small>
+        </div>
+        <div class="kpi-card">
+          <span>Guardias, Paradas y Acciones</span>
+          <strong>25</strong>
+          <small style="color:var(--parchment-muted)">Repertorio con esquema animado explicativo</small>
+        </div>
+        <div class="kpi-card">
+          <span>Tretas, Reglas y Máximas</span>
+          <strong>20</strong>
+          <small style="color:var(--parchment-muted)">De todas las escuelas con esquema animado</small>
+        </div>
+        <div class="kpi-card">
+          <span>Tratados y Ediciones</span>
+          <strong>39</strong>
+          <small style="color:var(--parchment-muted)">Fuentes históricas y ediciones catalogadas</small>
+        </div>
+      </div>
+
+      <h3 class="sub-heading"><span>1. Escuelas y Tradiciones Documentadas (Explorador Interactivo)</span></h3>
+      <div class="school-tabs" id="school-tabs">
+        <button class="school-tab-btn active" data-school="Española">Española (Destreza)</button>
+        <button class="school-tab-btn" data-school="Portuguesa">Portuguesa e Ibérica</button>
+        <button class="school-tab-btn" data-school="Italiana">Italiana (Armizare / Scherma)</button>
+        <button class="school-tab-btn" data-school="Alemana">Alemana (Kunst des Fechtens)</button>
+        <button class="school-tab-btn" data-school="Inglesa">Inglesa (Silver / Swetnam)</button>
+      </div>
+      <div id="school-showcase" class="school-showcase"></div>
+
+      <div class="sim-box">
+        <h3 style="font-family:var(--font-display); color:var(--gold-bright);">2. Simulador Táctico por Situación de Combate</h3>
+        <p style="font-size:0.9rem; color:var(--parchment-muted);">Selecciona una situación en combate para revisar cómo responde cada tradición según sus fuentes documentadas:</p>
+        <div class="sim-controls" id="sim-buttons">
+          <button class="sim-btn active" data-scenario="alto">Rival en guardia alta (Vom Tag / Posta di Donna)</button>
+          <button class="sim-btn" data-scenario="estocada">Rival lanza estocada directa</button>
+          <button class="sim-btn" data-scenario="enlace">Hojas en contacto / enlace</button>
+          <button class="sim-btn" data-scenario="corta">Distancia corta / cuerpo a cuerpo</button>
+          <button class="sim-btn" data-scenario="montante">Montante o defensa contra varios</button>
+          <button class="sim-btn" data-scenario="medida">Cambio de distancia y proporción de armas</button>
+        </div>
+        <div id="sim-output" class="grid-2" style="margin-top:1rem;"></div>
+      </div>
+
+      <h3 class="sub-heading">
+        <span>3. Análisis Técnico Completo y Animado de los Tratados</span>
+        <span class="motion-toolbar">
+          <span class="motion-pill">Animación continua</span>
+          <button class="motion-toggle" id="btn-toggle-motions">Pausar / Reanudar</button>
+        </span>
+      </h3>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge crimson">Carranza · Pacheco · Etenhard · Rada</span></div>
+            <h3>Verdadera Destreza Hispana: Geometría, Compases y Palanca</h3>
+          </div>
+          <p>En <strong>Carranza</strong> (1582), <strong>Pacheco de Narváez</strong> (1600, 1608, 1612, 1632/1672), <strong>Thibault</strong> (1628), <strong>Díaz de Viedma</strong> (1639), <strong>Cala</strong> (1642), <strong>Pérez de Mendoza</strong> (1672, 1675), <strong>Etenhard</strong> (1675, 1697), <strong>Tamariz</strong> (1696) y <strong>Lorenz de Rada</strong> (1695–1705), el combate se analiza como relación de ángulos, distancias y grados de fuerza en la espada.</p>
+          <div class="diagram-box">
+            <svg width="360" height="148" viewBox="0 0 360 148">
+              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">1. COMPÁS Y CÍRCULO COMÚN</text>
+              <circle cx="82" cy="82" r="38" fill="none" stroke="#c89d4c" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="44" y1="82" x2="120" y2="82" stroke="#e7c67d" stroke-width="1.3"/>
+              <circle cx="82" cy="82" r="4.5" fill="#e7c67d" class="anim-pulse"/>
+              <text x="20" y="135" fill="#b6a893" font-size="8.6">Salida angular sin entrar de frente</text>
+
+              <text x="166" y="15" fill="#f3a49f" font-size="9.2" font-weight="bold">2. ATAJO (FUERTE SOBRE DÉBIL)</text>
+              <line x1="172" y1="106" x2="342" y2="42" stroke="#cfd8e0" stroke-width="2.4"/>
+              <text x="296" y="36" fill="#cfd8e0" font-size="8.2">Hoja rival</text>
+              <g class="anim-step-diag">
+                <line x1="196" y1="36" x2="294" y2="104" stroke="#e7c67d" stroke-width="2.5"/>
+                <circle cx="242" cy="68" r="5" fill="#c2423b"/>
+              </g>
+              <text x="186" y="28" fill="#e7c67d" font-size="8.2">Tu hoja (fuerte)</text>
+              <text x="172" y="135" fill="#f3a49f" font-size="8.6">Sujeta el débil rival y controla su línea</text>
+            </svg>
+            <div class="diagram-caption">Salida por compás para ganar ángulo y toma de contacto con grados fuertes sobre la hoja rival antes de herir.</div>
+          </div>
+          <ul class="meta-list">
+            <li><strong>Mecánica clave:</strong> Evitar entrar a ciegas por la línea recta sin control previo; emplear el <em>atajo</em> y la <em>oposición/desvío/diversión</em> y resolver con estocada, tajo, revés o <em>conclusión</em>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge">Godinho · Figueiredo · Cruzado</span></div>
+            <h3>Destreza Común y Práctica Portuguesa del Montante</h3>
+          </div>
+          <p>En <strong>Pons</strong> y <strong>Torre</strong> (1474), <strong>Román</strong> (1532), <strong>Godinho</strong> (1599), <strong>Figueiredo</strong> (1628, 1651) y <strong>Cruzado y Peralta</strong> (1702), el saber técnico se organiza mediante reglas prácticas de posturas, cortes, estocadas, armas de acompañamiento y las reglas del <strong>montante</strong>.</p>
+          <div class="diagram-box">
+            <svg width="360" height="148" viewBox="0 0 360 148">
+              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">BARRIDO ALTO Y CORTE BAJO DEL MONTANTE</text>
+              <path d="M40,94 Q180,22 320,94" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/>
+              <text x="126" y="34" fill="#e7c67d" font-size="8.4">Recorrido amplio de dos manos</text>
+              <line x1="40" y1="94" x2="320" y2="94" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <text x="134" y="108" fill="#f3a49f" font-size="8.4">Línea baja / corte bajo</text>
+              <g class="anim-step-lat">
+                <circle cx="180" cy="80" r="6.5" fill="#c89d4c"/>
+              </g>
+              <text x="52" y="135" fill="#b6a893" font-size="8.6">Encadena cortes y desplazamientos para mantener espacio</text>
+            </svg>
+            <div class="diagram-caption">Barrido del montante y desplazamiento continuo del cuerpo para controlar líneas y espacios.</div>
+          </div>
+          <ul class="meta-list">
+            <li><strong>Mecánica clave:</strong> Aplicación directa de reglas por arma y situación, con especial atención en la tradición portuguesa al manejo del montante y en los tratados de destreza a las tretas vulgares.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge steel">Liechtenauer · Döbringer · Meyer</span></div>
+            <h3>Tradición Alemana: Vor/Nach/Indes, Golpes Maestros y Tacto</h3>
+          </div>
+          <p>Desde el <em>MS I.33</em> (c. 1300–1320) y la glosa de <strong>Döbringer</strong> (1389) sobre <strong>Liechtenauer</strong> hasta <strong>Talhoffer</strong> (1459) y <strong>Meyer</strong> (1570), el arte alemán articula el combate según el tiempo (<em>Vor, Nach, Indes</em>), los cinco golpes maestros y el tacto en el hierro (<em>Fühlen</em>).</p>
+          <div class="diagram-box">
+            <svg width="360" height="148" viewBox="0 0 360 148">
+              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">DINÁMICA DE TIEMPOS: VOR → INDES → NACH</text>
+              <line x1="22" y1="38" x2="185" y2="38" stroke="#e7c67d" stroke-width="2.3" class="anim-dash"/>
+              <text x="22" y="30" fill="#e7c67d" font-size="8.5">VOR (iniciativa / golpe maestro)</text>
+
+              <circle cx="185" cy="66" r="5.5" fill="#c2423b" class="anim-pulse"/>
+              <text x="128" y="60" fill="#f3a49f" font-size="8.5">INDES (cruce y tacto Fühlen)</text>
+
+              <line x1="120" y1="96" x2="330" y2="96" stroke="#cfd8e0" stroke-width="2.1" class="anim-dash"/>
+              <text x="206" y="110" fill="#cfd8e0" font-size="8.5">NACH (respuesta / continuación)</text>
+              <text x="22" y="135" fill="#b6a893" font-size="8.6">En Indes se siente la presión de la hoja rival para decidir</text>
+            </svg>
+            <div class="diagram-caption">Flujo entre Vor (tomar la iniciativa), Indes (actuar en el cruce sintiendo la hoja) y Nach (responder).</div>
+          </div>
+          <ul class="meta-list">
+            <li><strong>Mecánica clave:</strong> Disputar el <em>Vor</em> con golpes maestros (<em>Zornhau, Krumphau, Zwerchhau, Schielhau, Scheitelhau</em>) y resolver en <em>Indes</em> o <em>Nach</em>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge">Agrippa · Di Grassi · Capoferro · Silver</span></div>
+            <h3>Tradición Italiana e Inglesa: Puntos/Líneas, Asaltos y Proporción</h3>
+          </div>
+          <p>En Italia, de <strong>Fiore</strong> (c. 1409–1410) y <strong>Vadi</strong> (c. 1482–1487) a <strong>Monte</strong> (1509), <strong>Marozzo</strong> (1536), <strong>Agrippa</strong> (1553), <strong>Di Grassi</strong> (1570) y <strong>Capoferro</strong> (1610) se combinan guardias, asaltos y análisis de puntos, líneas, tiempos y medidas; en Inglaterra, <strong>Silver</strong> (1599) y <strong>Swetnam</strong> (1617) centran la atención en proporciones, guardia, equilibrio y medida.</p>
+          <div class="diagram-box">
+            <svg width="360" height="148" viewBox="0 0 360 148">
+              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">PUNTOS, LÍNEA DE ESTOCADA Y ARCO DE CORTE</text>
+              <circle cx="46" cy="76" r="6" fill="#c89d4c"/>
+              <text x="20" y="96" fill="#e7c67d" font-size="8.5">Guardia / inicio</text>
+              <circle cx="312" cy="76" r="6" fill="#c2423b" class="anim-pulse"/>
+              <text x="274" y="96" fill="#f3a49f" font-size="8.5">Blanco rival</text>
+              <line x1="46" y1="76" x2="312" y2="76" stroke="#e7c67d" stroke-width="2" class="anim-dash"/>
+              <text x="114" y="70" fill="#e7c67d" font-size="8.3">Línea directa (menos tiempo)</text>
+              <path d="M46,76 Q179,22 312,76" fill="none" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <text x="116" y="34" fill="#cfd8e0" font-size="8.3">Trayectoria curva / medida</text>
+              <text x="20" y="135" fill="#b6a893" font-size="8.6">La medida indica si alcanzas; el tiempo indica quién llega antes</text>
+            </svg>
+            <div class="diagram-caption">Recorrido de línea y medida entre puntos, ajustado al tiempo y a la proporción del arma.</div>
+          </div>
+          <ul class="meta-list">
+            <li><strong>Mecánica clave:</strong> Coordinar distancia (medida), oportunidad (tiempo), trayectoria (línea) y proporción del arma propia frente a la contraria.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-heading"><span>4. Maestros y Relaciones Documentadas entre Tratados</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Relación / Línea</th>
+              <th>Maestros</th>
+              <th>Tratados Involucrados</th>
+              <th>Vínculo Documentado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fundación y Sistematización de la Verdadera Destreza</strong></td>
+              <td><strong>Jerónimo Sánchez de Carranza</strong> → <strong>Luis Pacheco de Narváez</strong></td>
+              <td><em>Filosofía de las Armas</em> (1582) → <em>Grandezas de la Espada</em> (1600), <em>Cien conclusiones</em> (1608), <em>Compendio</em> (1612) y <em>Nueva Ciencia</em> (1632/1672)</td>
+              <td>Carranza sienta las bases filosóficas y geométricas; Pacheco sistematiza, amplía y codifica la doctrina como cuerpo teórico.</td>
+            </tr>
+            <tr>
+              <td><strong>Continuación y Desarrollo de la Destreza</strong></td>
+              <td><strong>Pacheco</strong> → <strong>Thibault</strong>, <strong>Díaz de Viedma</strong>, <strong>Cala</strong>, <strong>Pérez de Mendoza</strong>, <strong>Etenhard</strong>, <strong>Tamariz</strong>, <strong>Lorenz de Rada</strong></td>
+              <td><em>Académie de l'Espée</em> (1628), <em>Método</em> (1639), <em>Desengaño</em> (1642), <em>Principios</em> (1672), <em>Compendio</em> y <em>Resumen</em> (1675), <em>Diestro italiano y español</em> (1697), <em>Cartilla</em> (1696), <em>Crisol</em> / <em>Nobleza</em> (1695–1705)</td>
+              <td>Desarrollan y comentan el corpus de la Verdadera Destreza en láminas geométricas, métodos pedagógicos, atajos, aserciones y demostraciones matemáticas.</td>
+            </tr>
+            <tr>
+              <td><strong>Destreza Común, Práctica Portuguesa y Polémica</strong></td>
+              <td><strong>Pons</strong>, <strong>Torre</strong>, <strong>Román</strong>, <strong>Godinho</strong>, <strong>Figueiredo</strong> y <strong>Cruzado y Peralta</strong></td>
+              <td>Obras de 1474 y 1532, <em>Arte de Esgrima</em> (1599), <em>Oplosophia</em> (1628), <em>Memorial da Prattica do Montante</em> (1651), <em>Tretas de la vulgar y común esgrima</em> (1702)</td>
+              <td>Testimonian la práctica común y del montante en la península ibérica y su relación o polémica con la Verdadera Destreza.</td>
+            </tr>
+            <tr>
+              <td><strong>Glosa y Expansión de la Tradición Alemana</strong></td>
+              <td><strong>Johannes Liechtenauer</strong> → <strong>Hank Döbringer</strong> → <strong>Talhoffer</strong> / <strong>Meyer</strong></td>
+              <td><em>Codex Döbringer</em> (1389) → <em>Fechtbuch</em> (1459) → <em>Kunst des Fechtens</em> (1570)</td>
+              <td>Döbringer glosa los versos de Liechtenauer; autores posteriores como Talhoffer y Meyer desarrollan y publican el sistema con ilustraciones.</td>
+            </tr>
+            <tr>
+              <td><strong>Tradición Italiana y Recepción Inglesa</strong></td>
+              <td><strong>Fiore</strong> → <strong>Vadi</strong> → <strong>Marozzo</strong> / <strong>Agrippa</strong> / <strong>Di Grassi</strong> / <strong>Capoferro</strong> → <strong>Silver</strong> / <strong>Swetnam</strong></td>
+              <td><em>Fior di Battaglia</em> (c. 1409–1410), <em>De Arte Gladiatoria</em> (c. 1482–1487), <em>Opera Nova</em> (1536), <em>Scientia d'Arme</em> (1553), <em>Ragione</em> (1570 / trad. 1594), <em>Paradoxes</em> (1599), <em>Gran Simulacro</em> (1610), <em>Schoole</em> (1617)</td>
+              <td>Vadi reelabora el legado de Fiore; Marozzo y Agrippa marcan hitos en boloñesa y geometría; Di Grassi se traduce al inglés en 1594 y Silver discute proporciones.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading"><span>5. Evolución Cronológica de las Escuelas y Tratados (c. 1300 – 1705)</span></h3>
+      <div class="evo-timeline">
+        <div class="evo-step">
+          <div class="evo-period">c. 1300 – 1389 · Siglo XIV</div>
+          <h4>Manuscritos Tempranos, Guardias y Tiempos Fundamentales</h4>
+          <p><strong>Fuentes:</strong> <em>MS I.33</em> (c. 1300–1320) y <strong>Codex Döbringer</strong> (1389, glosa de <strong>Liechtenauer</strong>).</p>
+          <p><strong>Cambio técnico:</strong> Se fijan las primeras guardias (<em>custodiae</em>) con espada y broquel y la estructura de <em>Vor</em>, <em>Nach</em> e <em>Indes</em> junto a los golpes maestros de espada larga.</p>
+        </div>
+
+        <div class="evo-step">
+          <div class="evo-period">c. 1409 – 1487 · Siglo XV</div>
+          <h4>Combate Integral, Proporción Corporal y Primeros Impresos Ibéricos</h4>
+          <p><strong>Fuentes:</strong> <strong>Fiore dei Liberi</strong> (c. 1409–1410), <strong>Hans Talhoffer</strong> (1459), <strong>Jaime Pons</strong> y <strong>Pedro de la Torre</strong> (1474) y <strong>Filippo Vadi</strong> (c. 1482–1487).</p>
+          <p><strong>Cambio técnico:</strong> Se articulan lucha, daga, espada larga y armadura (Fiore y Vadi), aparecen los primeros tratados impresos atribuidos a maestros ibéricos (1474) y se subraya la relación entre proporción, medida y ritmo.</p>
+        </div>
+
+        <div class="evo-step">
+          <div class="evo-period">1509 – 1570 · Primera Mitad y Mediados del Siglo XVI</div>
+          <h4>Asaltos Impresos, Enfoque Geométrico y Síntesis Germana</h4>
+          <p><strong>Fuentes:</strong> <strong>Pietro Monte</strong> (1509), <strong>Francisco Román</strong> (1532), <strong>Achille Marozzo</strong> (1536), <strong>Camillo Agrippa</strong> (1553), <strong>Giacomo di Grassi</strong> (1570) y <strong>Joachim Meyer</strong> (1570).</p>
+          <p><strong>Cambio técnico:</strong> Marozzo codifica guardias y asaltos; Agrippa introduce explícitamente el análisis geométrico de puntos, líneas, tiempos y medidas; Meyer imprime una síntesis ilustrada del arte alemán.</p>
+        </div>
+
+        <div class="evo-step">
+          <div class="evo-period">1582 – 1599 · Finales del Siglo XVI</div>
+          <h4>Nacimiento de la Verdadera Destreza, Práctica Portuguesa y Proporción Inglesa</h4>
+          <p><strong>Fuentes:</strong> <strong>Carranza</strong> (1582), traducción inglesa de <strong>Di Grassi</strong> (1594), <strong>George Silver</strong> (1599) y <strong>Domingo Luis Godinho</strong> (1599).</p>
+          <p><strong>Cambio técnico:</strong> Carranza formula la Verdadera Destreza; Godinho recoge la práctica común y del montante en Lisboa; Silver plantea su crítica sobre proporciones, equilibrio y medida.</p>
+        </div>
+
+        <div class="evo-step">
+          <div class="evo-period">1600 – 1705 · Siglos XVII y Comienzos del XVIII</div>
+          <h4>Codificación de la Verdadera Destreza, Ropera y Montante Portugués</h4>
+          <p><strong>Fuentes:</strong> <strong>Pacheco de Narváez</strong> (1600, 1608, 1612, 1632/1672), <strong>Capoferro</strong> (1610), <strong>Swetnam</strong> (1617), <strong>Thibault</strong> (1628), <strong>Figueiredo</strong> (1628, 1651), <strong>Díaz de Viedma</strong> (1639), <strong>Cala</strong> (1642), <strong>Pérez de Mendoza</strong> (1672, 1675), <strong>Etenhard</strong> (1675, 1697), <strong>Tamariz</strong> (1696), <strong>Cruzado y Peralta</strong> (1702) y <strong>Lorenz de Rada</strong> (1695–1705).</p>
+          <p><strong>Cambio técnico:</strong> Se desarrolla el juego de ropera, la geometría de círculos y compases de la Verdadera Destreza, la práctica del montante en Figueiredo y la formulación matemática final de Lorenz de Rada.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading"><span>6. Catálogo de Tratados Documentados</span></h3>
+      <div class="filters">
+        <input type="text" id="search-treatise" placeholder="Buscar autor, título, arma o tradición..." style="min-width:260px;">
+        <select id="filter-treatise-school">
+          <option value="all">Todas las escuelas</option>
+          <option value="Española">Española</option>
+          <option value="Portuguesa">Portuguesa / Ibérica</option>
+          <option value="Italiana">Italiana</option>
+          <option value="Alemana">Alemana</option>
+          <option value="Inglesa">Inglesa</option>
+        </select>
+        <select id="filter-treatise-century">
+          <option value="all">Todos los siglos</option>
+          <option value="XIV">Siglo XIV (c. 1300–1399)</option>
+          <option value="XV">Siglo XV (1400–1499)</option>
+          <option value="XVI">Siglo XVI (1500–1599)</option>
+          <option value="XVII">Siglo XVII (1600–1699)</option>
+          <option value="XVIII">Siglo XVIII (1700–1799)</option>
+        </select>
+      </div>
+
+      <div class="grid-2" id="treatises-grid"></div>
+    </section>
+
+    <!-- FOLIO II -->
+    <section id="guardias" class="section">
+      <div class="folio-heading">
+        <h2 class="section-title">Guardias, Paradas y Movimientos Técnicos</h2>
+        <p class="section-desc">Repertorio con animaciones explicativas de las guardias, paradas y trayectorias técnicas de todas las escuelas.</p>
+      </div>
+
+      <div class="filters">
+        <select id="filter-item-type">
+          <option value="all">Guardias, Paradas y Movimientos (Todos)</option>
+          <option value="Guardia">Solo Guardias y Posturas</option>
+          <option value="Parada">Solo Paradas y Reparos</option>
+          <option value="Movimiento">Solo Movimientos Técnicos</option>
+        </select>
+        <select id="filter-guard-school">
+          <option value="all">Todas las escuelas</option>
+          <option value="Española">Escuela Española</option>
+          <option value="Portuguesa">Escuela Portuguesa / Ibérica</option>
+          <option value="Alemana">Escuela Alemana</option>
+          <option value="Italiana">Escuela Italiana</option>
+          <option value="Inglesa">Escuela Inglesa</option>
+        </select>
+        <select id="filter-guard-weapon">
+          <option value="all">Todas las armas</option>
+          <option value="Ropera">Espada ropera</option>
+          <option value="Espada larga">Espada larga</option>
+          <option value="Espada y broquel">Espada y broquel</option>
+          <option value="Montante">Montante</option>
+          <option value="Espada de una mano / Arma corta">Espada de una mano / Arma corta</option>
+        </select>
+        <input type="text" id="search-item" placeholder="Buscar zwerchhau, schielhau, imbroccata, quinta, atajo..." style="min-width:270px;">
+        <button class="motion-toggle" id="btn-toggle-motions-2">Pausar / Reanudar Movimientos</button>
+      </div>
+
+      <div class="grid-3" id="guards-grid"></div>
+    </section>
+
+    <!-- FOLIO III -->
+    <section id="principios" class="section">
+      <div class="folio-heading">
+        <h2 class="section-title">Geometría Aplicada, Paradas y Tretas Visuales</h2>
+        <p class="section-desc">Esquemas explicativos en movimiento con etiquetas claras para comprender los compases, la geometría, las paradas y las tretas.</p>
+      </div>
+
+      <h3 class="sub-heading">
+        <span>1. Geometría Aplicada en los Tratados</span>
+        <span class="motion-toolbar">
+          <span class="motion-pill">Esquemas animados</span>
+          <button class="motion-toggle" id="btn-toggle-motions-3">Pausar / Reanudar</button>
+        </span>
+      </h3>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge crimson">Verdadera Destreza</span></div>
+            <h3>Círculo Común, Diámetro y Líneas Infinitas/Transversales</h3>
+          </div>
+          <div class="diagram-box">
+            <svg width="350" height="196" viewBox="0 0 350 196">
+              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">CÍRCULO COMÚN, DIÁMETRO Y LÍNEAS TRANSVERSALES</text>
+              <circle cx="175" cy="102" r="56" fill="none" stroke="#c89d4c" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <line x1="119" y1="102" x2="231" y2="102" stroke="#e7c67d" stroke-width="2"/>
+              <text x="148" y="115" fill="#e7c67d" font-size="8.2">Diámetro común</text>
+
+              <line x1="119" y1="26" x2="119" y2="164" stroke="#9ca7b0" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="231" y1="26" x2="231" y2="164" stroke="#9ca7b0" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="119" y1="102" x2="210" y2="48" stroke="#c2423b" stroke-width="2" class="anim-dash"/>
+
+              <g class="anim-step-diag">
+                <circle cx="119" cy="102" r="5.5" fill="#c89d4c"/>
+              </g>
+              <circle cx="231" cy="102" r="5.5" fill="#c2423b"/>
+
+              <text x="20" y="96" fill="#e7c67d" font-size="8.6">Diestro A</text>
+              <text x="239" y="96" fill="#f3a49f" font-size="8.6">Diestro B</text>
+              <text x="156" y="36" fill="#f3a49f" font-size="8.4">Línea transversal</text>
+              <text x="72" y="182" fill="#cfd8e0" font-size="8.6">Líneas infinitas (desplazamiento lateral fuera del eje recto)</text>
+            </svg>
+            <div class="diagram-caption">El diámetro común une el espacio recto entre ambos; salir hacia líneas infinitas o transversales cambia el ángulo sin entrar de frente.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge">Distancia y Medida</span></div>
+            <h3>Medio de Proporción vs. Medio Proporcionado</h3>
+          </div>
+          <div class="diagram-box">
+            <svg width="350" height="196" viewBox="0 0 350 196">
+              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">DISTANCIA SEGURA VS. DISTANCIA DE ALCANCE</text>
+              <circle cx="46" cy="54" r="5.5" fill="#c89d4c"/>
+              <line x1="46" y1="54" x2="108" y2="54" stroke="#efe6d5" stroke-width="2.2"/>
+              <text x="46" y="44" fill="#e7c67d" font-size="8.2">Espada A</text>
+              <line x1="108" y1="54" x2="196" y2="54" stroke="#c89d4c" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <text x="122" y="44" fill="#b6a893" font-size="8.2">Sin alcance directo</text>
+              <circle cx="282" cy="54" r="5.5" fill="#c2423b"/>
+              <line x1="282" y1="54" x2="220" y2="54" stroke="#9ca7b0" stroke-width="2.2"/>
+              <text x="256" y="44" fill="#f3a49f" font-size="8.2">Espada B</text>
+              <text x="16" y="76" fill="#b6a893" font-size="8.6">1. Medio de Proporción: distancia de observación y preparación.</text>
+
+              <g class="anim-step-fwd">
+                <circle cx="80" cy="126" r="5.5" fill="#c89d4c"/>
+                <line x1="80" y1="126" x2="142" y2="126" stroke="#efe6d5" stroke-width="2.2"/>
+              </g>
+              <line x1="142" y1="126" x2="202" y2="126" stroke="#c2423b" stroke-width="2.2" class="anim-dash"/>
+              <circle cx="280" cy="126" r="5.5" fill="#c2423b"/>
+              <line x1="280" y1="126" x2="218" y2="126" stroke="#9ca7b0" stroke-width="2.2"/>
+              <text x="16" y="156" fill="#f3a49f" font-size="8.6">2. Medio Proporcionado: al dar compás, la punta entra en medida.</text>
+              <text x="16" y="174" fill="#b6a893" font-size="8.4">Solo aquí la distancia permite alcanzar al contrario con seguridad.</text>
+            </svg>
+            <div class="diagram-caption">En el Medio de Proporción se observa y prepara; al dar compás hacia el Medio Proporcionado, la distancia permite alcanzar al contrario.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge steel">Mecánica de Espada</span></div>
+            <h3>Grados de Fuerza y Palanca en la Hoja</h3>
+          </div>
+          <div class="diagram-box">
+            <svg width="350" height="196" viewBox="0 0 350 196">
+              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">PALANCA DE LA HOJA: FUERTE (GUARDA) VS. DÉBIL (PUNTA)</text>
+              <text x="20" y="42" fill="#e7c67d" font-size="8.5">Fuerte (cerca mano)</text>
+              <text x="150" y="42" fill="#cfd8e0" font-size="8.5">Medio</text>
+              <text x="256" y="42" fill="#f3a49f" font-size="8.5">Débil (punta)</text>
+
+              <circle cx="30" cy="64" r="6.5" fill="#c89d4c"/>
+              <line x1="30" y1="64" x2="318" y2="64" stroke="#efe6d5" stroke-width="2.8"/>
+              <line x1="126" y1="53" x2="126" y2="75" stroke="#c89d4c" stroke-width="1.4"/>
+              <line x1="222" y1="53" x2="222" y2="75" stroke="#c89d4c" stroke-width="1.4"/>
+
+              <g class="anim-fulcrum">
+                <line x1="80" y1="124" x2="162" y2="34" stroke="#c2423b" stroke-width="2.2"/>
+                <circle cx="122" cy="64" r="5" fill="#c2423b"/>
+              </g>
+
+              <text x="16" y="156" fill="#b6a893" font-size="8.6">Cuanto más cerca de tu guarnición toma contacto tu hoja</text>
+              <text x="16" y="174" fill="#b6a893" font-size="8.6">(y más cerca de la punta rival), mayor es tu ventaja de palanca.</text>
+            </svg>
+            <div class="diagram-caption">Cuanto más cerca de la guarnición toma contacto tu hoja (y más cerca de la punta rival), mayor es tu ventaja mecánica.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge">Tradición Italiana</span></div>
+            <h3>Puntos, Líneas, Tiempos y Medidas (Agrippa)</h3>
+          </div>
+          <div class="diagram-box">
+            <svg width="350" height="196" viewBox="0 0 350 196">
+              <text x="14" y="15" fill="#e7c67d" font-size="9.2" font-weight="bold">PUNTOS, LÍNEAS, TIEMPOS Y MEDIDAS</text>
+              <circle cx="46" cy="102" r="5.5" fill="#c89d4c"/>
+              <text x="18" y="122" fill="#e7c67d" font-size="8.5">Punto A (guardia)</text>
+              <circle cx="302" cy="102" r="5.5" fill="#c2423b" class="anim-pulse"/>
+              <text x="260" y="122" fill="#f3a49f" font-size="8.5">Punto B (blanco)</text>
+
+              <line x1="46" y1="102" x2="302" y2="102" stroke="#e7c67d" stroke-width="2.1" class="anim-dash"/>
+              <text x="114" y="94" fill="#e7c67d" font-size="8.4">Línea recta (menor tiempo)</text>
+
+              <path d="M46,102 Q174,26 302,102" fill="none" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <text x="108" y="42" fill="#cfd8e0" font-size="8.4">Arco amplio (mayor tiempo)</text>
+
+              <text x="18" y="158" fill="#b6a893" font-size="8.6">La medida define si alcanzas; el tiempo define quién llega primero.</text>
+              <text x="18" y="176" fill="#b6a893" font-size="8.4">A igual distancia, la línea más directa exige menos tiempo.</text>
+            </svg>
+            <div class="diagram-caption">Agrippa relaciona la geometría (puntos y líneas) con la dinámica (tiempo empleado en recorrer la distancia o medida).</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading"><span>2. Los Cinco Compases y Compases Mixtos (Con Esquema Explicativo de Cada Uno)</span></h3>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge">Sobre el Diámetro</span></div><h3>1. Compás Recto</h3></div>
+          <div class="diagram-box">
+            <svg width="260" height="114" viewBox="0 0 260 114">
+              <text x="10" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">AVANCE DIRECTO POR EL DIÁMETRO</text>
+              <circle cx="130" cy="60" r="34" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="20" y1="60" x2="240" y2="60" stroke="#e7c67d" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <g class="anim-step-fwd"><circle cx="80" cy="60" r="5.5" fill="#c89d4c"/><line x1="80" y1="60" x2="106" y2="60" stroke="#e7c67d" stroke-width="2.2"/></g>
+              <circle cx="182" cy="60" r="5.5" fill="#c2423b"/>
+              <text x="56" y="78" fill="#e7c67d" font-size="8">Avanza (A)</text>
+              <text x="168" y="78" fill="#f3a49f" font-size="8">Rival (B)</text>
+              <text x="10" y="104" fill="#b6a893" font-size="8.2">Acorta distancia en línea recta hacia el rival</text>
+            </svg>
+            <div class="diagram-caption">Paso directo sobre el diámetro común para acortar distancia en línea recta.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge steel">Retroceso en Diámetro</span></div><h3>2. Compás Extraño</h3></div>
+          <div class="diagram-box">
+            <svg width="260" height="114" viewBox="0 0 260 114">
+              <text x="10" y="14" fill="#cfd8e0" font-size="8.6" font-weight="bold">RETROCESO POR EL DIÁMETRO</text>
+              <circle cx="130" cy="60" r="34" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="20" y1="60" x2="240" y2="60" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <g class="anim-step-back"><circle cx="96" cy="60" r="5.5" fill="#c89d4c"/><line x1="96" y1="60" x2="122" y2="60" stroke="#cfd8e0" stroke-width="2"/></g>
+              <circle cx="182" cy="60" r="5.5" fill="#c2423b"/>
+              <text x="64" y="78" fill="#cfd8e0" font-size="8">Retrocede (A)</text>
+              <text x="168" y="78" fill="#f3a49f" font-size="8">Rival (B)</text>
+              <text x="10" y="104" fill="#b6a893" font-size="8.2">Sale del alcance rival y gana margen defensivo</text>
+            </svg>
+            <div class="diagram-caption">Retroceso recto para salir del medio proporcionado y recuperar margen defensivo.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge crimson">Línea Infinita Lateral</span></div><h3>3. Compás de Trepidación</h3></div>
+          <div class="diagram-box">
+            <svg width="260" height="114" viewBox="0 0 260 114">
+              <text x="10" y="14" fill="#f3a49f" font-size="8.6" font-weight="bold">DESPLAZAMIENTO LATERAL (LÍNEA INFINITA)</text>
+              <line x1="86" y1="22" x2="86" y2="92" stroke="#c89d4c" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <line x1="86" y1="58" x2="184" y2="58" stroke="#9ca7b0" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <g class="anim-step-lat"><circle cx="86" cy="64" r="5.5" fill="#c89d4c"/></g>
+              <circle cx="184" cy="58" r="5.5" fill="#c2423b"/>
+              <text x="98" y="34" fill="#e7c67d" font-size="8">Línea lateral</text>
+              <text x="170" y="76" fill="#f3a49f" font-size="8">Rival (B)</text>
+              <text x="10" y="104" fill="#b6a893" font-size="8.2">Despeja la línea recta del rival moviéndose a un lado</text>
+            </svg>
+            <div class="diagram-caption">Salida lateral sobre la línea infinita para esquivar la línea recta de estocada.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge">Línea Transversal</span></div><h3>4. Compás Transversal</h3></div>
+          <div class="diagram-box">
+            <svg width="260" height="114" viewBox="0 0 260 114">
+              <text x="10" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">AVANCE DIAGONAL (ÁNGULO + MEDIDA)</text>
+              <circle cx="130" cy="62" r="34" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
+              <line x1="76" y1="80" x2="180" y2="28" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <g class="anim-step-diag"><circle cx="80" cy="76" r="5.5" fill="#c89d4c"/></g>
+              <circle cx="182" cy="54" r="5.5" fill="#c2423b"/>
+              <text x="102" y="34" fill="#f3a49f" font-size="8">Diagonal</text>
+              <text x="170" y="72" fill="#f3a49f" font-size="8">Rival (B)</text>
+              <text x="10" y="104" fill="#b6a893" font-size="8.2">Combina acercamiento con cambio de ángulo</text>
+            </svg>
+            <div class="diagram-caption">Avance diagonal que combina cambio de ángulo con ajuste de distancia.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge crimson">Circunferencia</span></div><h3>5. Compás Curvo</h3></div>
+          <div class="diagram-box">
+            <svg width="260" height="114" viewBox="0 0 260 114">
+              <text x="10" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">GIRO CIRCULAR ALREDEDOR DEL RIVAL</text>
+              <circle cx="144" cy="58" r="30" fill="none" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <circle cx="144" cy="58" r="5.5" fill="#c2423b"/>
+              <g class="anim-orbit"><circle cx="114" cy="58" r="5" fill="#e7c67d"/></g>
+              <text x="154" y="61" fill="#f3a49f" font-size="8">Rival (B)</text>
+              <text x="10" y="104" fill="#b6a893" font-size="8.2">Rodea parcialmente para ganar ángulo lateral</text>
+            </svg>
+            <div class="diagram-caption">Desplazamiento circular sobre el círculo común para ganar ángulo lateral.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge steel">Encadenamiento</span></div><h3>Compases Mixtos</h3></div>
+          <div class="diagram-box">
+            <svg width="260" height="114" viewBox="0 0 260 114">
+              <text x="10" y="14" fill="#cfd8e0" font-size="8.6" font-weight="bold">COMBINACIÓN DE DOS COMPASES</text>
+              <path d="M56,78 L56,42 L132,42" fill="none" stroke="#e7c67d" stroke-width="1.9" class="anim-dash"/>
+              <circle cx="56" cy="78" r="5" fill="#c89d4c"/>
+              <circle cx="184" cy="54" r="5.5" fill="#c2423b"/>
+              <text x="64" y="36" fill="#e7c67d" font-size="8">1.º lateral → 2.º entrada</text>
+              <text x="170" y="72" fill="#f3a49f" font-size="8">Rival (B)</text>
+              <text x="10" y="104" fill="#b6a893" font-size="8.2">Encadena dos trayectorias según la reacción rival</text>
+            </svg>
+            <div class="diagram-caption">Enlaza dos compases simples (por ejemplo, desplazamiento lateral/circular y entrada en línea).</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading"><span>3. Paradas por Líneas (Con Esquema Explicativo de Intercepción)</span></h3>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge crimson">Alta Interior</span></div><h3>Parada de Prima</h3></div>
+          <div class="diagram-box">
+            <svg width="250" height="122" viewBox="0 0 250 122">
+              <text x="10" y="14" fill="#e7c67d" font-size="8.4" font-weight="bold">PRIMA: MANO ALTA · PUNTA BAJA/IZQ.</text>
+              <circle cx="54" cy="40" r="7.5" fill="#c89d4c"/><line x1="54" y1="47.5" x2="54" y2="94" stroke="#efe6d5" stroke-width="2"/>
+              <g class="anim-parry-hold"><line x1="54" y1="53" x2="74" y2="28" stroke="#efe6d5" stroke-width="2"/><line x1="74" y1="28" x2="128" y2="82" stroke="#e7c67d" stroke-width="2.8"/></g>
+              <line x1="226" y1="24" x2="112" y2="56" stroke="#c2423b" stroke-width="1.9" class="anim-attack-in"/><text x="148" y="22" fill="#f3a49f" font-size="8">Corte alto rival</text>
+              <text x="10" y="112" fill="#b6a893" font-size="8.2">Bloquea en línea alta interior con el fuerte</text>
+            </svg>
+            <div class="diagram-caption">Cubre la línea alta interior ante cortes descendentes o estocadas altas por dentro.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge">Baja Exterior</span></div><h3>Parada de Segunda</h3></div>
+          <div class="diagram-box">
+            <svg width="250" height="122" viewBox="0 0 250 122">
+              <text x="10" y="14" fill="#e7c67d" font-size="8.4" font-weight="bold">SEGUNDA: MANO BAJA · PUNTA BAJA/FUERA</text>
+              <circle cx="54" cy="40" r="7.5" fill="#c89d4c"/><line x1="54" y1="47.5" x2="54" y2="94" stroke="#efe6d5" stroke-width="2"/>
+              <g class="anim-parry-hold"><line x1="54" y1="58" x2="78" y2="66" stroke="#efe6d5" stroke-width="2"/><line x1="78" y1="66" x2="146" y2="92" stroke="#e7c67d" stroke-width="2.8"/></g>
+              <line x1="226" y1="90" x2="120" y2="78" stroke="#c2423b" stroke-width="1.9" class="anim-attack-in"/><text x="148" y="72" fill="#f3a49f" font-size="8">Ataque bajo rival</text>
+              <text x="10" y="112" fill="#b6a893" font-size="8.2">Cierra la línea baja exterior hacia fuera</text>
+            </svg>
+            <div class="diagram-caption">Cubre la línea baja exterior y ataques dirigidos por debajo de la línea media.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge">Alta Exterior</span></div><h3>Parada de Tercera</h3></div>
+          <div class="diagram-box">
+            <svg width="250" height="122" viewBox="0 0 250 122">
+              <text x="10" y="14" fill="#e7c67d" font-size="8.4" font-weight="bold">TERCERA: LADO EXTERIOR · PUNTA ALTA</text>
+              <circle cx="54" cy="40" r="7.5" fill="#c89d4c"/><line x1="54" y1="47.5" x2="54" y2="94" stroke="#efe6d5" stroke-width="2"/>
+              <g class="anim-parry-hold"><line x1="54" y1="55" x2="78" y2="55" stroke="#efe6d5" stroke-width="2"/><line x1="78" y1="55" x2="148" y2="28" stroke="#e7c67d" stroke-width="2.8"/></g>
+              <line x1="226" y1="48" x2="118" y2="40" stroke="#c2423b" stroke-width="1.9" class="anim-attack-in"/><text x="148" y="22" fill="#f3a49f" font-size="8">Línea alta exterior</text>
+              <text x="10" y="112" fill="#b6a893" font-size="8.2">Desvía hacia el exterior manteniendo punta alta</text>
+            </svg>
+            <div class="diagram-caption">Cierra la línea alta exterior y desvía hacia fuera facilitando la respuesta directa.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge crimson">Alta Interior</span></div><h3>Parada de Cuarta</h3></div>
+          <div class="diagram-box">
+            <svg width="250" height="122" viewBox="0 0 250 122">
+              <text x="10" y="14" fill="#f3a49f" font-size="8.4" font-weight="bold">CUARTA: LADO INTERIOR · PUNTA ALTA</text>
+              <circle cx="54" cy="40" r="7.5" fill="#c89d4c"/><line x1="54" y1="47.5" x2="54" y2="94" stroke="#efe6d5" stroke-width="2"/>
+              <g class="anim-parry-hold"><line x1="54" y1="55" x2="70" y2="51" stroke="#efe6d5" stroke-width="2"/><line x1="70" y1="51" x2="148" y2="24" stroke="#c2423b" stroke-width="2.8"/></g>
+              <line x1="226" y1="42" x2="114" y2="36" stroke="#cfd8e0" stroke-width="1.9" class="anim-attack-in"/><text x="148" y="22" fill="#e7c67d" font-size="8">Línea alta interior</text>
+              <text x="10" y="112" fill="#b6a893" font-size="8.2">Cubre pecho/interior y deja línea de respuesta</text>
+            </svg>
+            <div class="diagram-caption">Cubre el pecho y la línea alta interior con oposición firme y salida directa.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge steel">Superior / Cabeza</span></div><h3>Parada de Quinta y Sexta</h3></div>
+          <div class="diagram-box">
+            <svg width="250" height="122" viewBox="0 0 250 122">
+              <text x="10" y="14" fill="#e7c67d" font-size="8.4" font-weight="bold">QUINTA: TECHO SOBRE CABEZA · SEXTA: ALTA EXT.</text>
+              <circle cx="72" cy="48" r="7.5" fill="#c89d4c"/><line x1="72" y1="55.5" x2="72" y2="96" stroke="#efe6d5" stroke-width="2"/>
+              <g class="anim-parry-hold"><line x1="72" y1="58" x2="96" y2="28" stroke="#efe6d5" stroke-width="2"/><line x1="96" y1="28" x2="36" y2="22" stroke="#e7c67d" stroke-width="2.8"/></g>
+              <line x1="168" y1="16" x2="66" y2="25" stroke="#c2423b" stroke-width="1.9" class="anim-attack-in"/><text x="118" y="36" fill="#f3a49f" font-size="8">Tajo a cabeza</text>
+              <text x="10" y="112" fill="#b6a893" font-size="8.2">Quinta frena golpes arriba; sexta cubre alta ext.</text>
+            </svg>
+            <div class="diagram-caption">Quinta intercepta cortes dirigidos a la cabeza; sexta cubre la línea alta exterior con mano elevada.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-header-top"><span class="badge">Coordinación</span></div><h3>Parada con Desplazamiento</h3></div>
+          <div class="diagram-box">
+            <svg width="250" height="122" viewBox="0 0 250 122">
+              <text x="10" y="14" fill="#cfd8e0" font-size="8.4" font-weight="bold">OPOSICIÓN + PASO FUERA DE LÍNEA</text>
+              <g class="anim-step-diag"><circle cx="56" cy="48" r="7.5" fill="#c89d4c"/><line x1="56" y1="55.5" x2="56" y2="94" stroke="#efe6d5" stroke-width="2"/><line x1="56" y1="60" x2="112" y2="34" stroke="#e7c67d" stroke-width="2.6"/></g>
+              <line x1="226" y1="58" x2="112" y2="44" stroke="#c2423b" stroke-width="1.9" class="anim-attack-in"/><text x="148" y="34" fill="#f3a49f" font-size="8">Ataque rival</text>
+              <text x="10" y="112" fill="#b6a893" font-size="8.2">Desvía la hoja y mueve el cuerpo a la vez</text>
+            </svg>
+            <div class="diagram-caption">Combinar oposición de la hoja con desplazamiento reduce la fuerza del impacto y abre ángulo.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading"><span>4. Tretas, Reglas y Máximas Animadas de Todas las Escuelas</span></h3>
+      <div class="filters">
+        <select id="filter-treta-cat">
+          <option value="all">Todas las categorías (20 tretas, reglas y máximas)</option>
+          <option value="Tretas Generales (Destreza)">Las 4 Tretas Generales (Verdadera Destreza)</option>
+          <option value="Tretas Particulares (Destreza)">Las 3 Tretas Particulares (Estocada, Tajo, Revés)</option>
+          <option value="Sujeción y conclusión">Atajo, Oposición y Conclusión</option>
+          <option value="Destreza Común y Montante">Destreza Común y Reglas de Montante (Ibérica / Portuguesa)</option>
+          <option value="Escuela Alemana">Golpes Maestros y Principios Alemanes</option>
+          <option value="Escuela Italiana">Puntos, Líneas, Tiempos y Pases Italianos</option>
+          <option value="Escuela Inglesa">Proporción, Medida y Defensa Inglesa</option>
+        </select>
+        <select id="filter-treta-school">
+          <option value="all">Todas las escuelas</option>
+          <option value="Española">Española</option>
+          <option value="Portuguesa">Portuguesa / Ibérica</option>
+          <option value="Alemana">Alemana</option>
+          <option value="Italiana">Italiana</option>
+          <option value="Inglesa">Inglesa</option>
+        </select>
+        <input type="text" id="search-treta" placeholder="Buscar treta, zornhau, montante, cavazione, silver..." style="min-width:270px;">
+      </div>
+
+      <div class="grid-2" id="tretas-grid"></div>
+    </section>
+
+    <!-- FOLIO IV: FUENTES -->
+    <section id="referencias" class="section">
+      <div class="folio-heading">
+        <h2 class="section-title">Fuentes y Referencias</h2>
+        <p class="section-desc">Relación de tratados y ediciones con filtros por país y escuela de esgrima, consignando autor, título, año de publicación, editorial y vínculo.</p>
+      </div>
+
+      <div class="note-banner">
+        <strong>Criterio de fuentes y vínculos:</strong> Se reúnen las obras históricas y las ediciones impresas con sus enlaces de consulta y referencia catalogados.
+      </div>
+
+      <div class="filters">
+        <input type="text" id="search-ref" placeholder="Buscar autor, título, año, país, escuela o editorial..." style="min-width:280px;">
+        <select id="filter-ref-country">
+          <option value="all">Todos los países</option>
+          <option value="España">España</option>
+          <option value="Portugal">Portugal</option>
+          <option value="Italia">Italia</option>
+          <option value="Sacro Imperio / Alemania">Sacro Imperio / Alemania</option>
+          <option value="Inglaterra">Inglaterra</option>
+          <option value="Países Bajos / España">Países Bajos / España</option>
+        </select>
+        <select id="filter-ref-school">
+          <option value="all">Todas las escuelas de esgrima</option>
+          <option value="Española">Española</option>
+          <option value="Portuguesa">Portuguesa / Ibérica</option>
+          <option value="Italiana">Italiana</option>
+          <option value="Alemana">Alemana</option>
+          <option value="Inglesa">Inglesa</option>
+        </select>
+        <select id="filter-ref-type">
+          <option value="all">Todos los tipos</option>
+          <option value="Tratado histórico">Tratado histórico</option>
+          <option value="Edición impresa">Edición impresa</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>País</th>
+              <th>Escuela</th>
+              <th>Autor</th>
+              <th>Título</th>
+              <th>Año de publicación</th>
+              <th>Editorial</th>
+              <th>Vínculo</th>
+            </tr>
+          </thead>
+          <tbody id="refs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Codex Armorum — Escuelas, Maestros, Tratados, Guardias, Paradas, Tretas y Fuentes.
+  </footer>
+
+  <script>
+    const schoolDetails = {
+      "Española": {
+        badge: "Siglos XV–XVIII · Verdadera Destreza y Destreza Común",
+        title: "Tradición Española: Geometría, Compases y Diálogo Doctrinal",
+        desc: "Abarca tanto la destreza común o vulgar (Jaime Pons y Pedro de la Torre en 1474, Francisco Román en 1532, Manuel Cruzado y Peralta en 1702) como la Verdadera Destreza fundada por Jerónimo Sánchez de Carranza (1582) y desarrollada por Luis Pacheco de Narváez, Girard Thibault, Luis Díaz de Viedma, Cristóbal de Cala, Miguel Pérez de Mendoza, Francisco Antonio de Etenhard, Nicolás Tamariz y Francisco Lorenz de Rada.",
+        pillars: [
+          { k: "Eje geométrico", v: "Círculo común, diámetro, líneas infinitas y transversales." },
+          { k: "Acción clave", v: "Atajo, oposición, desvío y movimiento de conclusión." },
+          { k: "Golpes / Tretas", v: "4 tretas generales y 3 particulares (estocada, tajo, revés)." }
+        ],
+        anchors: "Carranza (1582) · Pacheco (1600, 1608, 1612, 1632/1672) · Thibault (1628) · Etenhard (1675, 1697) · Rada (1695–1705)",
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">CÍRCULO COMÚN + ATAJO GEOMÉTRICO</text><circle cx="82" cy="76" r="38" fill="none" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="4,3"/><line x1="44" y1="76" x2="120" y2="76" stroke="#e7c67d" stroke-width="1.4"/><text x="48" y="126" fill="#b6a893" font-size="8.2">Compás y diámetro</text><line x1="160" y1="104" x2="314" y2="42" stroke="#cfd8e0" stroke-width="2.2"/><g class="anim-step-diag"><line x1="184" y1="38" x2="274" y2="102" stroke="#e7c67d" stroke-width="2.4"/><circle cx="226" cy="70" r="4.5" fill="#c2423b"/></g><text x="176" y="126" fill="#f3a49f" font-size="8.2">Fuerte sobre débil rival</text></svg>`
+      },
+      "Portuguesa": {
+        badge: "Siglos XVI–XVII · Práctica Ibérica y Montante",
+        title: "Tradición Portuguesa e Ibérica: Godinho y Figueiredo",
+        desc: "Documentada en el manuscrito Arte de Esgrima (1599) de Domingo Luis Godinho (redactado en castellano y conservado en Lisboa) y en las obras de Diogo Gomes de Figueiredo: Oplosophia e verdadeira destreza das armas (1628) y Memorial da Prattica do Montante (1651). Recoge reglas prácticas de espada, daga, capa y montante, incluyendo el juego frente a varios adversarios.",
+        pillars: [
+          { k: "Arma emblemática", v: "Montante a dos manos, además de espada, daga y capa." },
+          { k: "Reglas de montante", v: "Secuencias encadenadas, cortes bajos y control de espacio." },
+          { k: "Multitud / Entorno", v: "Manejo orientado a mantener espacio frente a varios rivales." }
+        ],
+        anchors: "Godinho, Arte de Esgrima (1599) · Figueiredo, Oplosophia (1628) y Memorial da Prattica do Montante (1651)",
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">MONTANTE: BARRIDO AMPLIO Y CORTES BAJOS</text><path d="M32,96 Q165,24 298,96" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><line x1="32" y1="96" x2="298" y2="96" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/><g class="anim-step-lat"><circle cx="165" cy="80" r="6" fill="#c89d4c"/></g><text x="48" y="126" fill="#b6a893" font-size="8.2">Reglas prácticas para controlar espacio y múltiples líneas</text></svg>`
+      },
+      "Italiana": {
+        badge: "Siglos XIV–XVII · Armizare, Boloñesa y Ropera",
+        title: "Tradición Italiana: De Fiore y Vadi a Agrippa, Di Grassi y Capoferro",
+        desc: "Desde Fiore dei Liberi (c. 1409–1410) y Filippo Vadi (c. 1482–1487) hasta Pietro Monte (1509), Achille Marozzo (1536), Camillo Agrippa (1553), Giacomo di Grassi (1570) y Ridolfo Capoferro (1610). Articula lucha, daga, espada larga, armas de asta, espada de lado/ropera, asaltos y el análisis de puntos, líneas, tiempos y medidas.",
+        pillars: [
+          { k: "Principio geométrico", v: "Puntos, líneas, tiempos y medidas (Agrippa)." },
+          { k: "Estructura", v: "Guardias (poste), asaltos boloñeses y juego de ropera." },
+          { k: "Acciones típicas", v: "Stoccata, imbroccata, cavazione y abrazare." }
+        ],
+        anchors: "Fiore (c. 1409–1410) · Vadi (c. 1482–1487) · Marozzo (1536) · Agrippa (1553) · Di Grassi (1570) · Capoferro (1610)",
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">PUNTOS, LÍNEAS, TIEMPOS Y MEDIDAS</text><circle cx="48" cy="76" r="5.5" fill="#c89d4c"/><circle cx="282" cy="76" r="5.5" fill="#c2423b" class="anim-pulse"/><line x1="48" y1="76" x2="282" y2="76" stroke="#e7c67d" stroke-width="2" class="anim-dash"/><path d="M48,76 Q165,24 282,76" fill="none" stroke="#cfd8e0" stroke-width="1.5" stroke-dasharray="3,3"/><text x="48" y="126" fill="#b6a893" font-size="8.2">Medida (alcance) · Tiempo (oportunidad) · Línea (trayectoria)</text></svg>`
+      },
+      "Alemana": {
+        badge: "Siglos XIV–XVI · Kunst des Fechtens",
+        title: "Tradición Alemana: Vor, Nach, Indes, Golpes Maestros y Fühlen",
+        desc: "Desde el MS I.33 (c. 1300–1320) y la glosa de Hank Döbringer (1389) sobre Johannes Liechtenauer hasta Hans Talhoffer (1459) y Joachim Meyer (1570). Organiza el combate en Vor, Nach e Indes, los cinco golpes maestros (Meisterhauen) y el tacto en el hierro (Fühlen).",
+        pillars: [
+          { k: "Tres tiempos", v: "Vor (iniciativa), Nach (respuesta) e Indes (en el acto)." },
+          { k: "Golpes maestros", v: "Zornhau, Krumphau, Zwerchhau, Schielhau y Scheitelhau." },
+          { k: "Sensibilidad", v: "Fühlen (tacto) y acciones como Absetzen y Winden." }
+        ],
+        anchors: "MS I.33 (c. 1300–1320) · Döbringer / Liechtenauer (1389) · Talhoffer (1459) · Meyer (1570)",
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">VOR (INICIATIVA) → INDES (FÜHLEN) → NACH</text><line x1="24" y1="38" x2="176" y2="38" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/><circle cx="176" cy="64" r="5" fill="#c2423b" class="anim-pulse"/><line x1="116" y1="90" x2="300" y2="90" stroke="#cfd8e0" stroke-width="2" class="anim-dash"/><text x="24" y="126" fill="#b6a893" font-size="8.2">Tacto en el hierro (Fühlen) para elegir giro, avance o respuesta</text></svg>`
+      },
+      "Inglesa": {
+        badge: "Finales S. XVI–XVII · Defensa, Proporción y Medida",
+        title: "Tradición Inglesa: George Silver, Joseph Swetnam y Di Grassi en Inglés",
+        desc: "Representada por George Silver (Paradoxes of Defence, 1599, y Brief Instructions), Joseph Swetnam (The Schoole of the Noble and Worthy Science of Defence, 1617) y la traducción inglesa de Giacomo di Grassi (His True Arte of Defence, 1594). Examina proporciones de armas, equilibrio, guardias/defensas y distancia.",
+        pillars: [
+          { k: "Proporción de armas", v: "Relación entre longitud, alcance y tipo de arma." },
+          { k: "Defensa y equilibrio", v: "Cubrir líneas defensivas sin perder estabilidad ni medida." },
+          { k: "Criterio táctico", v: "Juicio de distancia y oportunidad al golpear." }
+        ],
+        anchors: "Di Grassi trad. inglesa (1594) · Silver (1599) · Swetnam (1617)",
+        svg: `<svg width="330" height="142" viewBox="0 0 330 142"><text x="12" y="15" fill="#e7c67d" font-size="9" font-weight="bold">PROPORCIÓN DE ARMAS, MEDIDA Y EQUILIBRIO</text><line x1="24" y1="46" x2="148" y2="46" stroke="#cfd8e0" stroke-width="2.2"/><text x="24" y="38" fill="#cfd8e0" font-size="8">Arma corta / referencia</text><g class="anim-thrust"><line x1="24" y1="78" x2="266" y2="78" stroke="#e7c67d" stroke-width="2.4"/><polygon points="266,78 256,73 256,83" fill="#e7c67d"/></g><text x="24" y="126" fill="#b6a893" font-size="8.2">Evalúa alcance, cobertura defensiva y equilibrio antes de entrar</text></svg>`
+      }
+    };
+
+    const scenarios = {
+      alto: [
+        { school: "Española (Verdadera Destreza)", action: "Sostener el Ángulo Recto en el Medio de Proporción, tomar grados mediante compás transversal y aplicar atajo sobre la hoja rival antes de que descargue el corte." },
+        { school: "Portuguesa / Ibérica (Godinho / Figueiredo)", action: "Responder según la regla de arma y distancia con corte o paso firme, o aplicar el juego de montante si se emplea arma de dos manos." },
+        { school: "Alemana", action: "Disputar el Vor con un golpe maestro como Krumphau o Zornhau sobre la hoja o las manos del rival antes de que complete su corte descendente." },
+        { school: "Italiana", action: "Adoptar guardia o parada adecuada (como quinta/guardia alta) o buscar línea de punta si el oponente deja abiertas las líneas." },
+        { school: "Inglesa (Silver / Swetnam)", action: "Mantener una guardia equilibrada que cubra cabeza y líneas principales, juzgando la medida exacta antes de golpear." }
+      ],
+      estocada: [
+        { school: "Española (Verdadera Destreza)", action: "Dar compás de trepidación o transversal saliendo del diámetro común y aplicar atajo u oposición en cuarta/tercera según el lado." },
+        { school: "Alemana", action: "Aplicar Absetzen (desviar la estocada entrando con la punta propia en ángulo) o desplazar la línea con la hoja." },
+        { school: "Italiana", action: "Parar con oposición de cuarta o tercera o eludir por debajo (cavazione) entrando con punta en la línea abierta." },
+        { school: "Inglesa", action: "Desviar con el arma/guardia conservando el equilibrio y responder con corte o estocada según la medida." }
+      ],
+      enlace: [
+        { school: "Española (Verdadera Destreza)", action: "Aplicar las 4 Tretas Generales según la presión: Estrechar, Línea en Cruz, Flaqueza bajo la fuerza o Flaqueza sobre la fuerza." },
+        { school: "Alemana", action: "Leer la presión mediante Fühlen: si hay resistencia firme, girar (Winden) o cambiar de filo; si cede, avanzar sobre la abertura." },
+        { school: "Italiana", action: "Trabajar en distancia corta (gioco stretto): controlar la hoja o mano libre y buscar estocada, llave o desarme." },
+        { school: "Inglesa", action: "Mantener el control de la línea y la distancia, usando la mano libre o el movimiento de pies para conservar el equilibrio." }
+      ],
+      corta: [
+        { school: "Española (Verdadera Destreza)", action: "Ejecutar Movimiento de Conclusión sujetando la guarnición rival con la mano izquierda y presentando la punta." },
+        { school: "Alemana", action: "Transicionar a Ringen am Schwert o lucha cuerpo a cuerpo: trabar brazos, controlar la empuñadura o proyectar." },
+        { school: "Italiana", action: "Aplicar abrazare (lucha cuerpo a cuerpo), palancas al brazo o desarmes aprovechando la proximidad." },
+        { school: "Inglesa", action: "Proteger la propia guardia y el centro, evitando quedar desequilibrado a corta distancia." }
+      ],
+      montante: [
+        { school: "Portuguesa / Ibérica (Godinho 1599 / Figueiredo 1651)", action: "Emplear las reglas del montante (incluidos cortes bajos y movimientos amplios codificados por Godinho y Figueiredo) para barrer líneas y mantener espacio frente a varios oponentes." },
+        { school: "Alemana (Meyer 1570)", action: "Utilizar movimientos amplios y circulares con arma larga o de dos manos para mantener a raya a múltiples adversarios sin quedar fijado en un solo punto." },
+        { school: "Italiana (Marozzo / Fiore)", action: "Encadenar guardias, tajos y cambios de lado con desplazamientos continuos para no ser rodeado." },
+        { school: "Inglesa (Silver 1599)", action: "Aprovechar el alcance, la guardia y la movilidad del arma larga manteniendo la postura firme y el juicio de distancia." }
+      ],
+      medida: [
+        { school: "Española (Verdadera Destreza)", action: "Distinguir entre Medio de Proporción y Medio Proporcionado, usando los compases adecuados para entrar solo cuando se tenga ventaja geométrica y de grados." },
+        { school: "Italiana (Agrippa 1553 / Di Grassi 1570)", action: "Ajustar distancia y tiempo (misura y tempo) según la longitud del arma; preferir la estocada cuando la línea y la medida lo permitan." },
+        { school: "Inglesa (Silver 1599)", action: "Evaluar la proporción del arma propia frente a la del oponente (corta, media o larga) y entrar o retroceder en el tiempo justo." },
+        { school: "Alemana (Liechtenauer / Döbringer)", action: "Medir el alcance al avanzar en Vor y no precipitar un golpe fuera de distancia o sin cobertura en la hoja." }
+      ]
+    };
+
+    const items = [
+      { kind: "Guardia", name: "Ángulo Recto (Planta de Destreza)", school: "Española", weapon: "Ropera", posture: "Tronco erguido y perfilado, brazo armado extendido formando ángulo recto con el cuerpo.", mechanics: "Alinea hombro, brazo y hoja sobre la línea para medir distancia y amenazar.", strength: "Alcance lineal completo y control geométrico.", weakness: "Exige compases precisos para ganar grados sin ser batido.", source: "Carranza (1582) / Pacheco (1600) / Etenhard (1675)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">BRAZO + HOJA EN LÍNEA</text><circle cx="34" cy="28" r="7" fill="#c89d4c"/><line x1="34" y1="35" x2="34" y2="68" stroke="#efe6d5" stroke-width="2"/><line x1="34" y1="68" x2="26" y2="86" stroke="#efe6d5" stroke-width="2"/><line x1="34" y1="68" x2="44" y2="86" stroke="#efe6d5" stroke-width="2"/><g class="anim-thrust"><line x1="34" y1="42" x2="62" y2="42" stroke="#efe6d5" stroke-width="2"/><line x1="62" y1="42" x2="144" y2="42" stroke="#e7c67d" stroke-width="2.4"/><polygon points="144,42 136,38 136,46" fill="#e7c67d"/></g><text x="84" y="56" fill="#e7c67d" font-size="7.5">Punta amenaza</text></svg>` },
+      { kind: "Parada", name: "Parada de Prima", school: "Española", weapon: "Ropera", posture: "Empuñadura alta en la frente/hombro derecho, pulgar abajo y punta baja/izquierda.", mechanics: "Cierra la línea alta interior con el fuerte de la hoja.", strength: "Detiene cortes descendentes altos y ataques al rostro/pecho superior.", weakness: "Expone la línea baja si no se recupera rápido.", source: "Tratados de Destreza y Esgrima Española", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">PRIMA: ALTA INTERIOR</text><circle cx="42" cy="30" r="7" fill="#c89d4c"/><line x1="42" y1="37" x2="42" y2="70" stroke="#efe6d5" stroke-width="2"/><g class="anim-parry-hold"><line x1="42" y1="44" x2="64" y2="22" stroke="#efe6d5" stroke-width="2"/><line x1="64" y1="22" x2="112" y2="68" stroke="#e7c67d" stroke-width="2.6"/></g><line x1="152" y1="22" x2="86" y2="48" stroke="#c2423b" stroke-width="1.9" class="anim-attack-in"/><text x="98" y="24" fill="#f3a49f" font-size="7.5">Corte rival</text><text x="86" y="84" fill="#e7c67d" font-size="7.5">Punta baja/izq.</text></svg>` },
+      { kind: "Parada", name: "Parada de Segunda", school: "Española", weapon: "Ropera", posture: "Mano baja/media exterior, nudillos arriba y punta baja/fuera.", mechanics: "Cubre la línea baja exterior o por debajo del brazo armado.", strength: "Protege el flanco bajo exterior y permite respuesta por fuera.", weakness: "Deja abierta la línea alta ante fintas superiores.", source: "Tradición Española e Italiana de Ropera", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">SEGUNDA: BAJA EXTERIOR</text><circle cx="42" cy="28" r="7" fill="#c89d4c"/><line x1="42" y1="35" x2="42" y2="68" stroke="#efe6d5" stroke-width="2"/><g class="anim-parry-hold"><line x1="42" y1="46" x2="64" y2="54" stroke="#efe6d5" stroke-width="2"/><line x1="64" y1="54" x2="124" y2="82" stroke="#e7c67d" stroke-width="2.6"/></g><line x1="152" y1="80" x2="96" y2="68" stroke="#c2423b" stroke-width="1.9" class="anim-attack-in"/><text x="96" y="54" fill="#f3a49f" font-size="7.5">Ataque bajo</text></svg>` },
+      { kind: "Parada", name: "Parada de Tercera", school: "Española", weapon: "Ropera", posture: "Mano al costado exterior derecho, nudillos hacia fuera/abajo y punta alta.", mechanics: "Cubre la línea alta exterior mediante oposición de la hoja.", strength: "Cobertura exterior natural y desvío rápido.", weakness: "Exige giro a cuarta ante pases interiores.", source: "Tradición Española e Italiana de Ropera", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">TERCERA: ALTA EXTERIOR</text><circle cx="42" cy="28" r="7" fill="#c89d4c"/><line x1="42" y1="35" x2="42" y2="68" stroke="#efe6d5" stroke-width="2"/><g class="anim-parry-hold"><line x1="42" y1="45" x2="64" y2="45" stroke="#efe6d5" stroke-width="2"/><line x1="64" y1="45" x2="128" y2="24" stroke="#e7c67d" stroke-width="2.6"/></g><line x1="152" y1="42" x2="94" y2="34" stroke="#c2423b" stroke-width="1.9" class="anim-attack-in"/><text x="86" y="64" fill="#e7c67d" font-size="7.5">Desvío exterior</text></svg>` },
+      { kind: "Parada", name: "Parada de Cuarta", school: "Española", weapon: "Ropera", posture: "Mano desplazada hacia el lado interior, uñas arriba y punta alta.", mechanics: "Cierra la línea alta interior con oposición del fuerte.", strength: "Firme defensa interior y respuesta directa.", weakness: "Puede abrir el flanco exterior si se cruza en exceso.", source: "Tradición Española e Italiana de Ropera", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#f3a49f" font-size="7.6" font-weight="bold">CUARTA: ALTA INTERIOR</text><circle cx="42" cy="28" r="7" fill="#c89d4c"/><line x1="42" y1="35" x2="42" y2="68" stroke="#efe6d5" stroke-width="2"/><g class="anim-parry-hold"><line x1="42" y1="45" x2="58" y2="42" stroke="#efe6d5" stroke-width="2"/><line x1="58" y1="42" x2="128" y2="22" stroke="#c2423b" stroke-width="2.6"/></g><line x1="152" y1="38" x2="92" y2="32" stroke="#cfd8e0" stroke-width="1.9" class="anim-attack-in"/><text x="86" y="64" fill="#f3a49f" font-size="7.5">Cubre interior</text></svg>` },
+      { kind: "Parada", name: "Parada de Quinta y Sexta", school: "Española", weapon: "Ropera", posture: "Quinta en alto sobre la cabeza; sexta con mano alta exterior y punta elevada.", mechanics: "Quinta intercepta cortes superiores; sexta cubre la línea alta exterior elevada.", strength: "Cobertura superior y exterior alta.", weakness: "Dejan expuesta la línea baja si no se acompañan con paso.", source: "Tratados de Esgrima Española e Italiana", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">QUINTA / SEXTA: TECHO ALTO</text><circle cx="52" cy="36" r="7" fill="#c89d4c"/><line x1="52" y1="43" x2="52" y2="72" stroke="#efe6d5" stroke-width="2"/><g class="anim-parry-hold"><line x1="52" y1="48" x2="72" y2="24" stroke="#efe6d5" stroke-width="2"/><line x1="72" y1="24" x2="26" y2="20" stroke="#e7c67d" stroke-width="2.6"/></g><line x1="146" y1="18" x2="74" y2="23" stroke="#c2423b" stroke-width="1.9" class="anim-attack-in"/><text x="84" y="46" fill="#f3a49f" font-size="7.5">Corte a cabeza</text></svg>` },
+      { kind: "Movimiento", name: "Atajo, Desvío y Conclusión", school: "Española", weapon: "Ropera", posture: "Cuerpo perfilado con compás medido y mano izquierda dispuesta para la conclusión.", mechanics: "El atajo sujeta grados débiles con fuertes; el desvío aparta la hoja; la conclusión sujeta la guarnición rival.", strength: "Control geométrico y dominio del arma adversaria.", weakness: "Requiere medir distancia y grados de fuerza.", source: "Carranza (1582) / Pacheco (1600) / Cala (1642) / Etenhard (1675)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">ATAJO Y CONTROL DE HOJA</text><line x1="24" y1="68" x2="136" y2="30" stroke="#cfd8e0" stroke-width="2.3"/><text x="98" y="24" fill="#cfd8e0" font-size="7.5">Hoja rival</text><g class="anim-step-diag"><line x1="42" y1="26" x2="112" y2="74" stroke="#e7c67d" stroke-width="2.3"/></g><circle cx="78" cy="50" r="4.5" fill="#c2423b" class="anim-pulse"/><text x="20" y="88" fill="#f3a49f" font-size="7.5">Toma fuerte sobre débil</text></svg>` },
+      { kind: "Movimiento", name: "Regla de Montante (Cortes Bajos y Barrido)", school: "Portuguesa", weapon: "Montante", posture: "Empuñadura a dos manos con desplazamiento amplio del cuerpo y la hoja.", mechanics: "Encadena cortes (incluidos los cortes bajos descritos en las reglas del montante) y giros controlados.", strength: "Amplio dominio espacial y utilidad frente a varios oponentes.", weakness: "Exige espacio, control del equilibrio y amplitud de movimiento.", source: "Domingo Luis Godinho (1599) / Diogo Gomes de Figueiredo (1651)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">MONTANTE: BARRIDO Y BAJO</text><circle cx="64" cy="34" r="7" fill="#c89d4c"/><line x1="64" y1="41" x2="64" y2="70" stroke="#efe6d5" stroke-width="2"/><path d="M18,64 Q80,22 142,64" fill="none" stroke="#e7c67d" stroke-width="2.3" class="anim-dash"/><line x1="18" y1="64" x2="142" y2="64" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/><text x="28" y="88" fill="#b6a893" font-size="7.5">Cubre espacio amplio</text></svg>` },
+      { kind: "Guardia", name: "Postura de Espada y Daga / Capa (Práctica Ibérica)", school: "Portuguesa", weapon: "Ropera", posture: "Espada en la mano derecha y daga o capa en la izquierda en actitud defensiva/ofensiva.", mechanics: "Combina la acción de la espada con la protección o control de la mano izquierda.", strength: "Doble recurso defensivo y ofensivo a corta y media distancia.", weakness: "Requiere coordinación para no estorbar el propio recorrido.", source: "Domingo Luis Godinho, Arte de Esgrima (1599)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">ESPADA + DAGA / CAPA</text><circle cx="66" cy="30" r="7" fill="#c89d4c"/><line x1="66" y1="37" x2="66" y2="68" stroke="#efe6d5" stroke-width="2"/><g class="anim-thrust"><line x1="66" y1="44" x2="142" y2="36" stroke="#e7c67d" stroke-width="2.3"/></g><line x1="66" y1="46" x2="22" y2="62" stroke="#c2423b" stroke-width="2.2"/><text x="16" y="78" fill="#f3a49f" font-size="7.5">Daga/capa</text><text x="98" y="28" fill="#e7c67d" font-size="7.5">Espada</text></svg>` },
+      { kind: "Movimiento", name: "Juego en Círculo con Montante", school: "Portuguesa", weapon: "Montante", posture: "Desplazamiento circular manteniendo el montante activo alrededor del cuerpo.", mechanics: "Alterna cortes y cambios de dirección manteniendo el centro estable.", strength: "Mantiene distancia frente a múltiples ataques sucesivos.", weakness: "Si se pierde el centro o el ritmo, queda vendido al final del giro.", source: "Diogo Gomes de Figueiredo (1651) / Godinho (1599)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">GIRO CON CENTRO ESTABLE</text><circle cx="80" cy="52" r="24" fill="none" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="3,2"/><circle cx="80" cy="52" r="5" fill="#c2423b"/><g class="anim-orbit"><circle cx="56" cy="52" r="5" fill="#e7c67d"/></g><text x="20" y="88" fill="#b6a893" font-size="7.5">Desplazamiento circular</text></svg>` },
+      { kind: "Guardia", name: "Ochs (Guardia del Buey)", school: "Alemana", weapon: "Espada larga", posture: "Empuñadura alta junto a la cabeza, punta dirigida hacia rostro o pecho rival.", mechanics: "Cubre líneas superiores y amenaza de punta.", strength: "Defensa alta y amenaza directa de estocada.", weakness: "Requiere juego de pies para cubrir abajo.", source: "Liechtenauer / Codex Döbringer (1389) / Meyer (1570)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#cfd8e0" font-size="7.6" font-weight="bold">OCHS: ALTA CON PUNTA</text><circle cx="38" cy="30" r="7" fill="#c89d4c"/><line x1="38" y1="37" x2="38" y2="68" stroke="#efe6d5" stroke-width="2"/><line x1="38" y1="44" x2="50" y2="24" stroke="#efe6d5" stroke-width="2"/><g class="anim-thrust"><line x1="46" y1="22" x2="144" y2="36" stroke="#cfd8e0" stroke-width="2.4"/></g><text x="86" y="54" fill="#cfd8e0" font-size="7.5">Amenaza de punta</text></svg>` },
+      { kind: "Guardia", name: "Pflug (Guardia del Arado)", school: "Alemana", weapon: "Espada larga", posture: "Empuñadura baja a la cadera, punta diagonal hacia arriba.", mechanics: "Protege el tronco inferior y facilita estocadas o desvíos ascendentes.", strength: "Cobertura baja y salida rápida de punta.", weakness: "Exige elevación rápida ante cortes altos.", source: "Liechtenauer / Codex Döbringer (1389) / Meyer (1570)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#cfd8e0" font-size="7.6" font-weight="bold">PFLUG: BAJA CON PUNTA ALTA</text><circle cx="38" cy="30" r="7" fill="#c89d4c"/><line x1="38" y1="37" x2="38" y2="68" stroke="#efe6d5" stroke-width="2"/><line x1="38" y1="48" x2="54" y2="60" stroke="#efe6d5" stroke-width="2"/><g class="anim-thrust"><line x1="50" y1="62" x2="144" y2="34" stroke="#cfd8e0" stroke-width="2.4"/></g><text x="74" y="76" fill="#cfd8e0" font-size="7.5">Cubre abajo / estoca arriba</text></svg>` },
+      { kind: "Guardia", name: "Vom Tag (Desde el Tejado)", school: "Alemana", weapon: "Espada larga", posture: "Espada llevada atrás por encima de la cabeza o el hombro.", mechanics: "Prepara cortes descendentes con recorrido completo.", strength: "Potencia en cortes descendentes.", weakness: "No bloquea previamente la línea central.", source: "Liechtenauer / Meyer (1570)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#cfd8e0" font-size="7.6" font-weight="bold">VOM TAG: ARMADO ARRIBA</text><circle cx="62" cy="34" r="7" fill="#c89d4c"/><line x1="62" y1="41" x2="62" y2="70" stroke="#efe6d5" stroke-width="2"/><g class="anim-parry-hold"><line x1="62" y1="44" x2="48" y2="26" stroke="#efe6d5" stroke-width="2"/><line x1="50" y1="28" x2="22" y2="14" stroke="#cfd8e0" stroke-width="2.4"/></g><path d="M22,14 Q96,18 138,68" fill="none" stroke="#e7c67d" stroke-width="1.6" class="anim-dash"/><text x="76" y="84" fill="#e7c67d" font-size="7.5">Corte descendente</text></svg>` },
+      { kind: "Guardia", name: "Alber (Guardia del Necio)", school: "Alemana", weapon: "Espada larga", posture: "Espada baja con la punta dirigida hacia el suelo o hacia delante bajo.", mechanics: "Invita a un golpe superior para responder desde abajo con golpe ascendente o estocada.", strength: "Engaño táctico y facilidad para levantar cortes rivales.", weakness: "Si se mantiene estática sin lectura, expone la cabeza.", source: "Codex Döbringer (1389) / Meyer (1570)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#cfd8e0" font-size="7.6" font-weight="bold">ALBER: INVITACIÓN BAJA</text><circle cx="44" cy="30" r="7" fill="#c89d4c"/><line x1="44" y1="37" x2="44" y2="68" stroke="#efe6d5" stroke-width="2"/><line x1="44" y1="48" x2="60" y2="56" stroke="#efe6d5" stroke-width="2"/><line x1="60" y1="56" x2="112" y2="78" stroke="#cfd8e0" stroke-width="2.4"/><path d="M60,56 Q96,30 144,26" fill="none" stroke="#e7c67d" stroke-width="1.7" class="anim-dash"/><text x="76" y="44" fill="#e7c67d" font-size="7.5">Sube a responder</text></svg>` },
+      { kind: "Guardia", name: "Nebhut (Guardia de la Niebla)", school: "Alemana", weapon: "Espada larga", posture: "Espada baja llevada a un lado con la punta oculta hacia atrás/abajo.", mechanics: "Oculta la dirección del ataque hasta iniciar el golpe o estocada.", strength: "Ocultación de la intención y transición rápida.", weakness: "Requiere lectura rápida al pasar a la acción.", source: "Meyer (1570) / Tradición Alemana", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#cfd8e0" font-size="7.6" font-weight="bold">NEBHUT: PUNTA OCULTA</text><circle cx="68" cy="30" r="7" fill="#c89d4c"/><line x1="68" y1="37" x2="68" y2="68" stroke="#efe6d5" stroke-width="2"/><line x1="68" y1="50" x2="50" y2="58" stroke="#efe6d5" stroke-width="2"/><line x1="50" y1="58" x2="22" y2="76" stroke="#cfd8e0" stroke-width="2.4"/><circle cx="50" cy="58" r="4" fill="#e7c67d" class="anim-pulse"/><text x="78" y="84" fill="#b6a893" font-size="7.5">Oculta línea inicial</text></svg>` },
+      { kind: "Guardia", name: "Prima Custodia", school: "Alemana", weapon: "Espada y broquel", posture: "Espada y broquel cerca del costado izquierdo con punta atrás.", mechanics: "Coordina espada y broquel para iniciar cortes o estocadas cubiertas.", strength: "Ocultación inicial y coordinación estrecha.", weakness: "Requiere sincronía al desplegar el arma.", source: "MS I.33 (c. 1300–1320)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#cfd8e0" font-size="7.6" font-weight="bold">PRIMA CUSTODIA (MS I.33)</text><circle cx="56" cy="32" r="7" fill="#c89d4c"/><line x1="56" y1="39" x2="56" y2="70" stroke="#efe6d5" stroke-width="2"/><g class="anim-step-fwd"><circle cx="48" cy="52" r="8.5" fill="none" stroke="#c89d4c" stroke-width="2"/><line x1="50" y1="52" x2="20" y2="66" stroke="#cfd8e0" stroke-width="2.2"/></g><text x="68" y="84" fill="#e7c67d" font-size="7.5">Broquel + espada</text></svg>` },
+      { kind: "Movimiento", name: "Zornhau (Golpe de Ira)", school: "Alemana", weapon: "Espada larga", posture: "Corte diagonal descendente enérgico avanzando con paso.", mechanics: "Golpea o desvía la hoja rival mientras amenaza la línea superior.", strength: "Contundencia y disputa de la iniciativa (Vor).", weakness: "Expone si se lanza sin paso o sin control del centro.", source: "Codex Döbringer (1389) / Meyer (1570)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">ZORNHAU: DIAGONAL FUERTE</text><path d="M26,20 Q84,18 136,68" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><polygon points="136,68 126,64 132,58" fill="#e7c67d"/><text x="20" y="86" fill="#b6a893" font-size="7.5">Golpe maestro en Vor</text></svg>` },
+      { kind: "Movimiento", name: "Krumphau (Golpe Torcido)", school: "Alemana", weapon: "Espada larga", posture: "Paso diagonal con giro de manos para cruzar la línea del rival.", mechanics: "Golpea con el filo corto sobre las manos o la hoja contraria desplazándose fuera de línea.", strength: "Eficaz contra guardias altas sin chocar frontalmente.", weakness: "Requiere precisión en el giro de muñecas y el paso.", source: "Liechtenauer / Codex Döbringer (1389)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#f3a49f" font-size="7.6" font-weight="bold">KRUMPHAU: FILO CORTO CRUZADO</text><path d="M28,62 Q72,22 134,38" fill="none" stroke="#c2423b" stroke-width="2.4" class="anim-dash"/><text x="20" y="86" fill="#f3a49f" font-size="7.5">Cruza sobre manos/hoja alta</text></svg>` },
+      { kind: "Movimiento", name: "Zwerchhau (Golpe Transversal)", school: "Alemana", weapon: "Espada larga", posture: "Corte horizontal amplio ejecutado con giro de torso y brazos.", mechanics: "Barre la línea horizontal de lado a lado para romper guardias altas y laterales.", strength: "Amplio barrido horizontal y cambio de lado.", weakness: "Exige buen equilibrio para no perder el centro.", source: "Liechtenauer / Codex Döbringer (1389) / Meyer (1570)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">ZWERCHHAU: BARRIDO HORIZONTAL</text><line x1="18" y1="44" x2="142" y2="44" stroke="#e7c67d" stroke-width="2.6" class="anim-dash"/><polygon points="142,44 132,39 132,49" fill="#e7c67d"/><text x="20" y="76" fill="#b6a893" font-size="7.5">Giro horizontal amplio</text></svg>` },
+      { kind: "Guardia", name: "Posta di Donna", school: "Italiana", weapon: "Espada larga", posture: "Espada sostenida junto al hombro/cadera alta con paso correspondiente.", mechanics: "Prepara golpes descendentes o laterales.", strength: "Genera cortes enérgicos.", weakness: "El recorrido amplio puede dar tiempo de reacción.", source: "Fiore dei Liberi (c. 1409–1410) / Marozzo (1536)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">POSTA DI DONNA (FIORE)</text><circle cx="64" cy="32" r="7" fill="#c89d4c"/><line x1="64" y1="39" x2="64" y2="70" stroke="#efe6d5" stroke-width="2"/><g class="anim-parry-hold"><line x1="64" y1="44" x2="48" y2="30" stroke="#efe6d5" stroke-width="2"/><line x1="50" y1="32" x2="22" y2="18" stroke="#cfd8e0" stroke-width="2.4"/></g><text x="78" y="84" fill="#b6a893" font-size="7.5">Armada para corte/golpe</text></svg>` },
+      { kind: "Movimiento", name: "Cavazione (Pase por debajo)", school: "Italiana", weapon: "Ropera", posture: "Paso y movimiento ágil de mano para eludir la hoja rival.", mechanics: "Baja la punta por debajo de la hoja o guardia contraria para estocar por el lado opuesto.", strength: "Supera paradas o sujeciones con un movimiento compacto.", weakness: "Un arco demasiado amplio da tiempo a responder.", source: "Tradición italiana de ropera / Capoferro (1610)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">CAVAZIONE: ELUDE POR DEBAJO</text><path d="M36,42 Q76,78 134,38" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><line x1="70" y1="24" x2="92" y2="56" stroke="#c2423b" stroke-width="2.2"/><text x="86" y="26" fill="#f3a49f" font-size="7.5">Hoja rival</text></svg>` },
+      { kind: "Movimiento", name: "Stoccata e Imbroccata", school: "Italiana", weapon: "Ropera", posture: "Estocada directa (stoccata) o estocada descendente por encima (imbroccata).", mechanics: "Proyecta la punta en línea directa o descendente sobre la abertura rival.", strength: "Alcance y rapidez en línea.", weakness: "Exige medida y control de la hoja contraria.", source: "Agrippa (1553) / Di Grassi (1570) / Capoferro (1610)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">STOCCATA / IMBROCCATA</text><g class="anim-thrust"><line x1="22" y1="30" x2="138" y2="62" stroke="#e7c67d" stroke-width="2.4"/><polygon points="138,62 128,63 131,55" fill="#e7c67d"/></g><text x="20" y="84" fill="#b6a893" font-size="7.5">Punta sobre línea abierta</text></svg>` },
+      { kind: "Guardia", name: "True Guardant Ward y Guardias de Defensa", school: "Inglesa", weapon: "Espada de una mano / Arma corta", posture: "Postura equilibrada manteniendo la línea de defensa y el control de la distancia.", mechanics: "Cubre las líneas de ataque con el arma y el cuerpo antes de golpear.", strength: "Equilibrio y juicio de medida.", weakness: "Exige calcular la distancia frente a armas de mayor alcance.", source: "George Silver, Paradoxes of Defence (1599)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">GUARDIA Y EQUILIBRIO (SILVER)</text><circle cx="46" cy="32" r="7" fill="#c89d4c"/><line x1="46" y1="39" x2="46" y2="70" stroke="#efe6d5" stroke-width="2"/><g class="anim-parry-hold"><line x1="46" y1="44" x2="68" y2="30" stroke="#efe6d5" stroke-width="2"/><line x1="68" y1="30" x2="104" y2="18" stroke="#cfd8e0" stroke-width="2.4"/></g><text x="72" y="84" fill="#b6a893" font-size="7.5">Cubre línea y mide distancia</text></svg>` },
+      { kind: "Movimiento", name: "Juicio de Medida, Proporción y Golpe", school: "Inglesa", weapon: "Espada de una mano / Arma corta", posture: "Desplazamiento medido con el cuerpo equilibrado y guardia activa.", mechanics: "Adecua el paso y el golpe a la proporción del arma propia y a la distancia real.", strength: "Evita excesos de alcance sin cobertura o desequilibrio.", weakness: "Requiere precisión en la estimación de distancia y tiempo.", source: "George Silver (1599) / Joseph Swetnam (1617)", svg: `<svg width="160" height="96" viewBox="0 0 160 96"><text x="6" y="12" fill="#e7c67d" font-size="7.6" font-weight="bold">MEDIDA Y GOLPE PROPORCIONADO</text><circle cx="28" cy="48" r="5.5" fill="#c89d4c"/><g class="anim-thrust"><line x1="28" y1="48" x2="136" y2="48" stroke="#e7c67d" stroke-width="2.3"/><polygon points="136,48 126,43 126,53" fill="#e7c67d"/></g><text x="20" y="82" fill="#b6a893" font-size="7.5">Paso medido según alcance real</text></svg>` }
+    ];
+
+    const tretas = [
+      { title: "1.ª Treta General: Estrechar", category: "Tretas Generales (Destreza)", school: "Española", source: "Pacheco de Narváez / Etenhard / Tamariz", phrase: "Sujetar y estrechar la espada contraria ganando grados con compás.", visualDesc: "Tu hoja avanza hacia la espada rival y estrecha su línea ganando grados.", tactic: "Se aplica cuando el oponente sostiene su espada en línea; se busca sujetar su hoja y ganar grados hacia su guarnición.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><text x="8" y="12" fill="#cfd8e0" font-size="7.8">Hoja rival</text><line x1="24" y1="66" x2="174" y2="26" stroke="#cfd8e0" stroke-width="2.2"/><path d="M44,22 Q108,24 134,36 Q148,44 122,48" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="44" y="78" fill="#e7c67d" font-size="7.8">Estrecha y gana grados hacia guarnición</text></svg>` },
+      { title: "2.ª Treta General: Línea en Cruz", category: "Tretas Generales (Destreza)", school: "Española", source: "Pacheco de Narváez / Etenhard (1675)", phrase: "Formar cruz sobre la espada contraria para desviarla y abrir paso a la estocada.", visualDesc: "Cruza la hoja propia sobre la del rival en el punto de contacto para desviarla.", tactic: "Permite apartar la hoja rival cuando intenta avanzar o ganar grados y entrar en línea.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="26" y1="58" x2="176" y2="28" stroke="#cfd8e0" stroke-width="2.2"/><g class="anim-step-diag"><line x1="74" y1="16" x2="132" y2="68" stroke="#e7c67d" stroke-width="2.4"/></g><circle cx="102" cy="43" r="4.5" fill="#c2423b" class="anim-pulse"/><text x="26" y="79" fill="#f3a49f" font-size="7.8">Cruz desvía la línea rival</text></svg>` },
+      { title: "3.ª Treta General: Flaqueza bajo la Fuerza", category: "Tretas Generales (Destreza)", school: "Española", source: "Pacheco de Narváez / Tamariz (1696)", phrase: "Ceder por debajo cuando el contrario carga con fuerza sobre nuestra espada.", visualDesc: "Elude por debajo de la presión superior rival para buscar el hueco opuesto.", tactic: "Si el adversario presiona fuertemente por arriba, se elude por debajo para buscar el hueco opuesto.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="46" y1="28" x2="162" y2="28" stroke="#c2423b" stroke-width="2.1"/><text x="108" y="21" fill="#f3a49f" font-size="7.5">Presión arriba</text><path d="M46,34 Q104,70 174,34" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="46" y="79" fill="#e7c67d" font-size="7.8">Pasa por debajo sin chocar</text></svg>` },
+      { title: "4.ª Treta General: Flaqueza sobre la Fuerza", category: "Tretas Generales (Destreza)", school: "Española", source: "Pacheco de Narváez / Lorenz de Rada", phrase: "Elevar y pasar por encima cuando el rival baja o presiona por debajo.", visualDesc: "Eleva la hoja y pasa por encima cuando el contrario baja o presiona abajo.", tactic: "Cuando el contrario baja su punta o presiona por debajo, se pasa por encima buscando ángulo favorable.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="46" y1="58" x2="162" y2="58" stroke="#c2423b" stroke-width="2.1"/><text x="108" y="70" fill="#f3a49f" font-size="7.5">Presión abajo</text><path d="M46,52 Q104,14 174,52" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><text x="46" y="80" fill="#e7c67d" font-size="7.8">Pasa por encima</text></svg>` },
+      { title: "1.ª Treta Particular: La Estocada", category: "Tretas Particulares (Destreza)", school: "Española", source: "Carranza (1582) / Pacheco (1600)", phrase: "Herir de punta por la línea recta conservando la cobertura y el perfil.", visualDesc: "Trayectoria recta directa de punta hacia el objetivo.", tactic: "Emplea la línea recta tras asegurar el control o la distancia adecuada.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><g class="anim-thrust"><line x1="22" y1="42" x2="178" y2="42" stroke="#e7c67d" stroke-width="2.5"/><polygon points="178,42 167,37 167,47" fill="#e7c67d"/></g><text x="22" y="68" fill="#e7c67d" font-size="7.8">Línea recta directa de punta</text></svg>` },
+      { title: "2.ª Treta Particular: El Tajo", category: "Tretas Particulares (Destreza)", school: "Española", source: "Pacheco de Narváez / Etenhard", phrase: "Corte circular desde el lado derecho con el filo verdadero.", visualDesc: "Corte en arco descendente desde el lado derecho.", tactic: "Se descarga buscando el ángulo adecuado sin perder el control corporal.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><path d="M44,16 A56,56 0 0,1 156,60" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><polygon points="156,60 146,57 151,49" fill="#e7c67d"/><text x="24" y="78" fill="#e7c67d" font-size="7.8">Corte circular desde derecha</text></svg>` },
+      { title: "3.ª Treta Particular: El Revés", category: "Tretas Particulares (Destreza)", school: "Española", source: "Pacheco de Narváez / Tamariz", phrase: "Corte circular desde el lado izquierdo hacia el lado contrario.", visualDesc: "Corte en arco desde la izquierda hacia el lado opuesto.", tactic: "Útil cuando se abre línea por el lado izquierdo o tras liberar la hoja.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><path d="M156,16 A56,56 0 0,0 44,60" fill="none" stroke="#c2423b" stroke-width="2.4" class="anim-dash"/><polygon points="44,60 54,57 49,49" fill="#c2423b"/><text x="24" y="78" fill="#f3a49f" font-size="7.8">Corte circular desde izquierda</text></svg>` },
+      { title: "Movimiento de Conclusión", category: "Sujeción y conclusión", school: "Española", source: "Carranza / Pacheco / Thibault (1628)", phrase: "Llegar a la guarnición contraria, sujetarla con la mano izquierda y presentar la punta.", visualDesc: "Acercamiento a la guarnición rival para sujetarla y presentar punta.", tactic: "Neutraliza el arma adversaria a corta distancia.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><g class="anim-step-fwd"><circle cx="56" cy="42" r="8" fill="#c89d4c"/></g><circle cx="146" cy="42" r="8" fill="#c2423b" class="anim-pulse"/><line x1="64" y1="42" x2="138" y2="42" stroke="#e7c67d" stroke-width="2.2"/><text x="24" y="72" fill="#e7c67d" font-size="7.8">Sujeta guarnición y presenta punta</text></svg>` },
+      { title: "Herir sin ser herido", category: "Sujeción y conclusión", school: "Española", source: "Jerónimo Sánchez de Carranza (1582)", phrase: "La verdadera destreza es ciencia demostrativa que enseña a herir sin ser herido.", visualDesc: "Ataque en línea protegido manteniendo defensa y distancia.", tactic: "Evita el golpe simultáneo asegurando defensa y ataque.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><circle cx="44" cy="42" r="20" fill="none" stroke="#c89d4c" stroke-width="1.5"/><g class="anim-thrust"><line x1="44" y1="42" x2="176" y2="42" stroke="#e7c67d" stroke-width="2.2"/><polygon points="176,42 166,37 166,47" fill="#e7c67d"/></g><text x="24" y="76" fill="#b6a893" font-size="7.8">Control previo + ataque seguro</text></svg>` },
+      { title: "Reglas del Montante y Destreza Común", category: "Destreza Común y Montante", school: "Portuguesa", source: "Domingo Luis Godinho (1599) / Diogo Gomes de Figueiredo (1651)", phrase: "Reglas prácticas para el manejo de la espada y del montante en distintas situaciones.", visualDesc: "Barrido amplio del montante con cortes encadenados.", tactic: "Organiza cortes y pasos con arma de dos manos, incluyendo defensa frente a varios oponentes.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><path d="M24,56 Q105,14 186,56" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><line x1="24" y1="56" x2="186" y2="56" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/><text x="24" y="76" fill="#e7c67d" font-size="7.8">Secuencia amplia y cortes bajos</text></svg>` },
+      { title: "Zambullida y Tretas de la Esgrima Vulgar", category: "Destreza Común y Montante", school: "Española", source: "Godinho (1599) / Cruzado y Peralta (1702)", phrase: "Acciones y tretas de la esgrima vulgar y común analizadas en los tratados.", visualDesc: "Descenso por debajo de la línea alta rival.", tactic: "Documentadas en la tradición común y criticadas o contrarrestadas desde la Verdadera Destreza.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="30" y1="24" x2="176" y2="24" stroke="#cfd8e0" stroke-width="2"/><path d="M32,32 Q88,68 178,56" fill="none" stroke="#c2423b" stroke-width="2.4" class="anim-dash"/><text x="24" y="78" fill="#f3a49f" font-size="7.8">Entrada baja bajo línea alta</text></svg>` },
+      { title: "Vor y Nach (Iniciativa y Respuesta)", category: "Escuela Alemana", school: "Alemana", source: "Codex Döbringer (1389) / Meyer (1570)", phrase: "Vor und Nach, das sind zwei Ding, daraus entspringt aller Kunst Ursprung.", visualDesc: "Secuencia entre iniciativa (Vor) y respuesta (Nach).", tactic: "Ordena el tiempo táctico: tomar la iniciativa o responder con precisión.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="20" y1="28" x2="144" y2="28" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/><text x="20" y="19" fill="#e7c67d" font-size="8">VOR (iniciativa)</text><line x1="66" y1="54" x2="188" y2="54" stroke="#c2423b" stroke-width="2" class="anim-dash"/><text x="116" y="70" fill="#f3a49f" font-size="8">NACH (respuesta)</text></svg>` },
+      { title: "Los Cinco Golpes Maestros (Meisterhauen)", category: "Escuela Alemana", school: "Alemana", source: "Liechtenauer / Codex Döbringer (1389) / Meyer (1570)", phrase: "Zornhau, Krumphau, Zwerchhau, Schielhau y Scheitelhau.", visualDesc: "Ángulos cruzados y horizontales de los golpes maestros.", tactic: "Golpes de espada larga que combinan corte, desvío o cambio de ángulo para romper guardias.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="36" y1="18" x2="174" y2="62" stroke="#e7c67d" stroke-width="2" class="anim-dash"/><line x1="36" y1="62" x2="174" y2="18" stroke="#c2423b" stroke-width="2" class="anim-dash"/><line x1="28" y1="40" x2="182" y2="40" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="3,2"/><text x="28" y="78" fill="#b6a893" font-size="7.8">Diagonales y cruce horizontal</text></svg>` },
+      { title: "Fühlen (Tacto en el Hierro)", category: "Escuela Alemana", school: "Alemana", source: "Tradición Liechtenauer / Codex Döbringer (1389)", phrase: "Sentir y leer la presión en la espada del adversario al cruzarse las hojas.", visualDesc: "Contacto entre hojas con lectura de resistencia en el cruce.", tactic: "Permite decidir si girar, ceder o avanzar según la fuerza percibida en el hierro.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="32" y1="58" x2="176" y2="24" stroke="#e7c67d" stroke-width="2"/><line x1="32" y1="24" x2="176" y2="58" stroke="#cfd8e0" stroke-width="2"/><circle cx="104" cy="41" r="5" fill="#c2423b" class="anim-pulse"/><text x="24" y="78" fill="#f3a49f" font-size="7.8">Lee presión en el punto de contacto</text></svg>` },
+      { title: "Puntos, Líneas, Tiempos y Medidas", category: "Escuela Italiana", school: "Italiana", source: "Camillo Agrippa (1553)", phrase: "...questa Professione si governa solamente con punti, linee, tempi, misure...", visualDesc: "Conexión geométrica entre punto de partida y blanco.", tactic: "Analiza la esgrima a partir de puntos, líneas, tiempos y medidas.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><circle cx="34" cy="46" r="5" fill="#c89d4c"/><circle cx="174" cy="46" r="5" fill="#c2423b" class="anim-pulse"/><line x1="34" y1="46" x2="174" y2="46" stroke="#e7c67d" stroke-width="2" class="anim-dash"/><text x="24" y="72" fill="#e7c67d" font-size="7.8">Punto A → Línea/Medida → Punto B</text></svg>` },
+      { title: "Volta Stabile y Mezza Volta", category: "Escuela Italiana", school: "Italiana", source: "Fiore dei Liberi (c. 1409–1410)", phrase: "Distinción entre jugar sin desplazar los pies y pasar adelante o atrás cambiando de lado.", visualDesc: "Desplazamiento de paso cambiando de lado respecto a la guardia.", tactic: "Organiza cómo jugar desde las guardias según se mantenga o cambie el paso.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><circle cx="52" cy="54" r="5" fill="#c89d4c"/><path d="M52,54 Q108,18 160,54" fill="none" stroke="#e7c67d" stroke-width="2.2" class="anim-dash"/><text x="24" y="76" fill="#b6a893" font-size="7.8">Paso con cambio de lado</text></svg>` },
+      { title: "Preferencia de la Estocada y Uso del Engaño", category: "Escuela Italiana", school: "Italiana", source: "Giacomo di Grassi (1570)", phrase: "Relación entre longitud de armas, estocada, corte y engaño en ataque y defensa.", visualDesc: "Proyección directa de punta según longitud del arma.", tactic: "Relaciona la técnica con la longitud del arma y el engaño táctico.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><g class="anim-thrust"><line x1="24" y1="42" x2="178" y2="42" stroke="#e7c67d" stroke-width="2.3"/><polygon points="178,42 168,37 168,47" fill="#e7c67d"/></g><text x="24" y="70" fill="#e7c67d" font-size="7.8">Estocada directa según medida</text></svg>` },
+      { title: "Cavazione y Juego en Distancia Corta", category: "Escuela Italiana", school: "Italiana", source: "Capoferro (1610) / Tradición Italiana", phrase: "Eludir por debajo de la hoja rival y resolver en distancia corta.", visualDesc: "Pase por debajo de la hoja contraria hacia la abertura.", tactic: "Evita la oposición directa pasando por debajo hacia el blanco abierto.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><path d="M44,36 Q96,74 164,34" fill="none" stroke="#e7c67d" stroke-width="2.4" class="anim-dash"/><line x1="88" y1="22" x2="114" y2="56" stroke="#c2423b" stroke-width="2.2"/><text x="24" y="78" fill="#b6a893" font-size="7.8">Elude hoja rival por debajo</text></svg>` },
+      { title: "Proporción de Armas y Medida", category: "Escuela Inglesa", school: "Inglesa", source: "George Silver, Paradoxes of Defence (1599)", phrase: "Examen de las proporciones entre armas cortas, medias y largas y el juicio de distancia.", visualDesc: "Comparación de alcance y proyección según proporción de arma.", tactic: "Evalúa cómo influye la longitud y proporción del arma en la distancia y la defensa.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><line x1="24" y1="30" x2="118" y2="30" stroke="#cfd8e0" stroke-width="2"/><g class="anim-thrust"><line x1="24" y1="48" x2="178" y2="48" stroke="#e7c67d" stroke-width="2.2"/><polygon points="178,48 168,43 168,53" fill="#e7c67d"/></g><text x="24" y="74" fill="#b6a893" font-size="7.8">Ajusta paso a la proporción real</text></svg>` },
+      { title: "Defensa y Ofensa en la Ciencia de Defensa", category: "Escuela Inglesa", school: "Inglesa", source: "George Silver (1599) / Joseph Swetnam (1617)", phrase: "Equilibrio entre cubrir las líneas de defensa y golpear con oportunidad.", visualDesc: "Cobertura defensiva con salida ofensiva equilibrada.", tactic: "Prioriza no quedar descubierto al atacar y mantener equilibrio corporal.", svg: `<svg width="210" height="86" viewBox="0 0 210 86"><rect x="74" y="18" width="44" height="44" rx="4" fill="rgba(200,157,76,0.14)" stroke="#c89d4c" stroke-width="1.6"/><g class="anim-thrust"><line x1="118" y1="40" x2="184" y2="40" stroke="#e7c67d" stroke-width="2.2"/><polygon points="184,40 174,35 174,45" fill="#e7c67d"/></g><text x="24" y="78" fill="#e7c67d" font-size="7.8">Defensa firme + golpe oportuno</text></svg>` }
+    ];
+
+    const treatises = [
+      { title: "MS I.33 (Tower Fechtbuch)", author: "Anónimo (Monje Lutegerus)", year: "c. 1300–1320", century: "XIV", country: "Sacro Imperio / Alemania", school: "Alemana", weapons: "Espada y broquel", pedagogy: "Manuscrito iluminado en latín sobre guardias (custodiae) y respuestas encadenadas.", quote: "Nota quod omnis actus sive omne opus in arte dimicatoria septem custodiis continetur.", summary: "El manuscrito de esgrima europeo más antiguo conservado, centrado en espada y broquel." },
+      { title: "Codex Döbringer (MS 3227a)", author: "Hank Döbringer / Liechtenauer", year: "1389", century: "XIV", country: "Sacro Imperio / Alemania", school: "Alemana", weapons: "Espada larga, daga, lucha", pedagogy: "Glosa en alemán sobre los versos de Liechtenauer.", quote: "Vor und Nach, das sind zwei Ding, daraus entspringt aller Kunst Ursprung.", summary: "Testimonio central de la tradición liechtenaueriana, el Vor/Nach/Indes y los golpes maestros." },
+      { title: "Fior di Battaglia", author: "Fiore dei Liberi", year: "c. 1409–1410", century: "XV", country: "Italia", school: "Italiana", weapons: "Abrazare, daga, espada larga, lanza, armadura", pedagogy: "Manuscrito ilustrado en italiano ordenado por armas y secuencias.", quote: "Io sono Fiore, che non faccio mai fallo, e con la mia spada ogni guardia abbatto.", summary: "Obra fundamental del norte de Italia sobre armizare." },
+      { title: "Fechtbuch de 1459", author: "Hans Talhoffer", year: "1459", century: "XV", country: "Sacro Imperio / Alemania", school: "Alemana", weapons: "Espada larga, daga, lucha, armas diversas", pedagogy: "Manuscrito ilustrado de técnicas y duelos.", quote: "Repertorio ilustrado de combate con espada larga, daga y lucha.", summary: "Uno de los manuscritos alemanes ilustrados más conocidos del siglo XV." },
+      { title: "La verdadera esgrima y el arte de esgrimir", author: "Jaime Pons de Perpiñán", year: "1474", century: "XV", country: "España", school: "Española", weapons: "Espada, broquel, espada de dos manos", pedagogy: "Tratado impreso en Perpiñán (referenciado en la tratadística posterior).", quote: "Referenciado como obra impresa temprana de la tradición ibérica.", summary: "Testimonio temprano de la tratadística de esgrima en la península ibérica." },
+      { title: "Tratado de esgrima", author: "Pedro de la Torre", year: "1474", century: "XV", country: "España", school: "Española", weapons: "Espada y armas tradicionales", pedagogy: "Impreso en Sevilla; exponente de la destreza común.", quote: "Citado por Pacheco de Narváez como autor antiguo de esgrima en España.", summary: "Representa los orígenes impresos documentados de la esgrima castellana." },
+      { title: "De Arte Gladiatoria Dimicandi", author: "Filippo Vadi", year: "c. 1482–1487", century: "XV", country: "Italia", school: "Italiana", weapons: "Espada larga, daga, lucha, asta", pedagogy: "Manuscrito vinculado a Fiore con énfasis en proporción, medida y ritmo.", quote: "La geometria che divide e parte / Per infiniti numeri e misure...", summary: "Continúa y reelabora la tradición italiana del siglo XV." },
+      { title: "Exercitiorum atque artis militaris collectanea", author: "Pietro Monte", year: "1509", century: "XVI", country: "Italia", school: "Italiana", weapons: "Espada, lucha, armas militares y combate a caballo", pedagogy: "Tratado latino sobre ejercicios militares, combate y armas.", quote: "Obra renacentista sobre adiestramiento militar y combate con armas.", summary: "Aborda el adiestramiento físico y el uso de armas a comienzos del siglo XVI." },
+      { title: "Tratado de esgrima con figuras", author: "Francisco Román", year: "1532", century: "XVI", country: "España", school: "Española", weapons: "Espada", pedagogy: "Impreso ilustrado publicado en Sevilla.", quote: "Testimonio impreso de la destreza común española en el siglo XVI.", summary: "Documenta la enseñanza práctica de la esgrima en Sevilla en 1532." },
+      { title: "Opera Nova", author: "Achille Marozzo", year: "1536", century: "XVI", country: "Italia", school: "Italiana", weapons: "Espada de lado, broquel, rodela, dos manos, asta", pedagogy: "Libro impreso con repertorio de guardias y asaltos encadenados.", quote: "La guardia non è altro che un riposo del corpo e dell'arma per offendere e difendere.", summary: "Obra capital de la escuela boloñesa del siglo XVI." },
+      { title: "Trattato di Scientia d'Arme", author: "Camillo Agrippa", year: "1553", century: "XVI", country: "Italia", school: "Italiana", weapons: "Espada / Ropera", pedagogy: "Impreso con diagramas geométricos sobre puntos, líneas, tiempos y medidas.", quote: "...questa Professione si governa solamente con punti, linee, tempi, misure...", summary: "Introdujo un análisis geométrico explícito del combate con espada." },
+      { title: "Ragione di adoprar sicuramente l'Arme", author: "Giacomo di Grassi", year: "1570 (trad. ing. 1594)", century: "XVI", country: "Italia", school: "Italiana", weapons: "Espada, daga, ropera, armas de asta", pedagogy: "Tratado sobre el uso ofensivo y defensivo de las armas y el engaño.", quote: "Traducido al inglés en 1594 como His True Arte of Defence.", summary: "Influyente en la esgrima italiana y en su difusión en Inglaterra." },
+      { title: "Gründtliche Beschreibung der Kunst des Fechtens", author: "Joachim Meyer", year: "1570", century: "XVI", country: "Sacro Imperio / Alemania", school: "Alemana", weapons: "Espada larga, dussack, ropera, daga, asta", pedagogy: "Impreso ilustrado con ejercicios sistemáticos y golpes maestros.", quote: "Alles Fechten besteht in drei Dingen: Vor, Nach und Indes.", summary: "Gran síntesis impresa del arte de esgrima alemán renacentista." },
+      { title: "De la Filosofía de las Armas y de su Destreza", author: "Jerónimo Sánchez de Carranza", year: "1582", century: "XVI", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Diálogos filosóficos, éticos y geométricos.", quote: "La verdadera destreza es ciencia demostrativa que enseña a herir sin ser herido.", summary: "Fundación de la Verdadera Destreza en España." },
+      { title: "Paradoxes of Defence", author: "George Silver", year: "1599", century: "XVI", country: "Inglaterra", school: "Inglesa", weapons: "Espada corta, espada larga, daga, asta", pedagogy: "Tesis sobre proporciones de armas, equilibrio, guardia y medida.", quote: "True fight is to strike and not to be stricken, to defend and offend.", summary: "Obra fundamental de la tratadística inglesa de defensa." },
+      { title: "Arte de Esgrima", author: "Domingo Luis Godinho", year: "1599", century: "XVI", country: "Portugal", school: "Portuguesa", weapons: "Espada sola, daga, broquel, capa, montante", pedagogy: "Manuscrito en castellano conservado en Lisboa sobre destreza común y montante.", quote: "Incluye reglas prácticas del montante y de la esgrima común.", summary: "Fuente esencial para la destreza común ibérica y el montante portugués." },
+      { title: "Libro de las Grandezas de la Espada", author: "Luis Pacheco de Narváez", year: "1600", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Exposición geométrica y doctrinal sobre círculos, líneas, compases y grados.", quote: "El que supiere medir el tiempo y la proporción será señor de la vida de su contrario.", summary: "Sistematización clave de la Verdadera Destreza." },
+      { title: "Las cien conclusiones o formas de saber de la verdadera destreza...", author: "Luis Pacheco de Narváez", year: "1608", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Proposiciones doctrinales de la Verdadera Destreza y contradicciones a la destreza común.", quote: "Las cien conclusiones o formas de saber de la verdadera destreza fundada en ciencia.", summary: "Sintetiza tesis de la Verdadera Destreza frente a las tretas comunes." },
+      { title: "Gran Simulacro dell'Arte e dell'Uso della Scherma", author: "Ridolfo Capoferro", year: "1610", century: "XVII", country: "Italia", school: "Italiana", weapons: "Espada ropera (y daga/capa)", pedagogy: "Libro impreso con grabados de figuras en posturas y acciones.", quote: "Gran simulacro dell'arte e dell'uso della scherma.", summary: "Tratado destacado de la ropera italiana en el siglo XVII." },
+      { title: "Compendio de la Filosofía y destreza de las armas...", author: "Luis Pacheco de Narváez", year: "1612", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Compendio doctrinal sobre la filosofía y destreza de Carranza.", quote: "Compendio de la Filosofía y destreza de las armas.", summary: "Expone de forma sintética los principios de la destreza." },
+      { title: "The Schoole of the Noble and Worthy Science of Defence", author: "Joseph Swetnam", year: "1617", century: "XVII", country: "Inglaterra", school: "Inglesa", weapons: "Espada, daga, armas diversas", pedagogy: "Manual impreso en inglés sobre guardias, golpes y defensas.", quote: "The Schoole of the Noble and Worthy Science of Defence.", summary: "Testimonio impreso de la enseñanza de la esgrima en Inglaterra en 1617." },
+      { title: "Académie de l'Espée", author: "Girard Thibault d'Anvers", year: "1628", century: "XVII", country: "Países Bajos / España", school: "Española", weapons: "Espada ropera", pedagogy: "Gran tratado con láminas geométricas circulares aplicadas a la destreza.", quote: "La proportion du corps humain contient en soi les règles infaillibles de l'escrime.", summary: "Despliega la geometría circular de la destreza en grabados de gran formato." },
+      { title: "Oplosophia e verdadeira destreza das armas", author: "Diogo Gomes de Figueiredo", year: "1628", century: "XVII", country: "Portugal", school: "Portuguesa", weapons: "Espada y destreza de las armas", pedagogy: "Manuscrito portugués sobre la destreza de las armas.", quote: "Oplosophia e verdadeira destreza das armas.", summary: "Fuente portuguesa relevante para el estudio de la destreza de las armas." },
+      { title: "Nueva Ciencia y Filosofía de la Destreza de las Armas", author: "Luis Pacheco de Narváez", year: "1632 / 1672", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Desarrollo teórico maduro de Pacheco con demostraciones geométricas.", quote: "Reducción científica de todos los movimientos y tretas a principios universales.", summary: "Obra cumbre de madurez doctrinal de Pacheco de Narváez." },
+      { title: "Método de enseñanza de maestros...", author: "Luis Díaz de Viedma", year: "1639", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Tratado didáctico orientado a la enseñanza y examen de maestros.", quote: "Ciencia filosófica de la verdadera destreza matemática de las armas.", summary: "Aporta organización pedagógica a la Verdadera Destreza." },
+      { title: "Desengaño de la espada y norte de diestros", author: "Cristóbal de Cala", year: "1642", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Tratado centrado en el dominio del hierro y el atajo.", quote: "Desengaño de la espada y norte de diestros.", summary: "Profundiza en el atajo y el control del arma rival." },
+      { title: "Memorial da Prattica do Montante", author: "Diogo Gomes de Figueiredo", year: "1651", century: "XVII", country: "Portugal", school: "Portuguesa", weapons: "Montante", pedagogy: "Manuscrito portugués sobre la práctica y reglas del montante.", quote: "Memorial da Prattica do Montante.", summary: "Fuente fundamental para la práctica histórica del montante en Portugal." },
+      { title: "Principios de los cinco sujetos principales...", author: "Miguel Pérez de Mendoza y Quijada", year: "1672", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Principios teóricos y matemáticos de la destreza.", quote: "Principios de los cinco sujetos principales, de que se compone la philosophia, y mathemática de las armas.", summary: "Expone los sujetos principales de la filosofía y matemática de las armas." },
+      { title: "Compendio de los fundamentos de la verdadera destreza", author: "Francisco Antonio de Etenhard", year: "1675", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Tratado ilustrado con demostraciones geométricas de líneas, compases y tretas.", quote: "Compendio de los fundamentos de la verdadera destreza y filosofía de las armas.", summary: "Manual estructurado y claro de la geometría de la Verdadera Destreza." },
+      { title: "Resumen de la verdadera destreza de las armas", author: "Miguel Pérez de Mendoza y Quijada", year: "1675", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Síntesis doctrinal en 38 aserciones con demostraciones prácticas.", quote: "Treinta y ocho aserciones resumidas y advertidas con demostraciones prácticas.", summary: "Compendio doctrinal de finales del siglo XVII." },
+      { title: "Cartilla y luz en la verdadera destreza", author: "Nicolás Tamariz", year: "1696", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Manual didáctico en Sevilla sobre tretas generales y particulares.", quote: "Cartilla y luz en la verdadera destreza, sacada de los escritos de D. Luis Pacheco de Narváez.", summary: "Guía práctica de referencia para las tretas de la Destreza." },
+      { title: "Diestro italiano, y español, explican sus doctrinas con evidencias mathematicas...", author: "Francisco Antonio de Etenhard", year: "1697", century: "XVII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Confrontación doctrinal entre preceptos de la destreza y la práctica italiana.", quote: "Diestro italiano, y español, explican sus doctrinas con evidencias mathematicas.", summary: "Contrasta doctrinas y procedimientos desde la perspectiva de la Verdadera Destreza." },
+      { title: "Las tretas de la vulgar y común esgrima...", author: "Manuel Cruzado y Peralta", year: "1702", century: "XVIII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Catalogación y refutación desde la Destreza de las tretas vulgares.", quote: "Las tretas de la vulgar y común esgrima de espada sola y con armas dobles.", summary: "Fuente relevante sobre las tretas atribuidas a la esgrima vulgar." },
+      { title: "Crisol de la verdadera destreza / Nobleza de la espada", author: "Francisco Lorenz de Rada", year: "1695–1705", century: "XVII–XVIII", country: "España", school: "Española", weapons: "Espada ropera", pedagogy: "Tratados de fundamentación matemática, geométrica y filosófica.", quote: "Crisol de la verdadera destreza y filosofía matemática de las armas.", summary: "Culminación matemática de la Verdadera Destreza." }
+    ];
+
+    const linksByTitle = {
+      "Fior di Battaglia": "https://publicdomainreview.org/collection/the-flower-of-battle-italian-fighting-manual-ca-1410/",
+      "Trattato di Scientia d'Arme": "https://archive.org/details/trattatodiscient00agri/page/n3/mode/2up",
+      "Arte de Esgrima": "https://ageaeditora.com/es/producto/arte-de-esgrima-espanol-2a-edicion/",
+      "Oplosophia e verdadeira destreza das armas": "https://ageaeditora.com/es/producto/oplosophia-e-verdadeira-destreza-das-armas/",
+      "Gran Simulacro dell'Arte e dell'Uso della Scherma": "https://archive.org/details/gri_33125009485448",
+      "The Schoole of the Noble and Worthy Science of Defence": "https://archive.org/details/bim_early-english-books-1475-1640_the-schoole-of-the-noble_swetnam-joseph_1617",
+      "Memorial da Prattica do Montante": "https://ageaeditora.com/es/producto/la-espada-de-dos-manos-y-el-montante-2a-ed/",
+      "Ragione di adoprar sicuramente l'Arme": "https://archive.org/details/bub_gb_OYxqRF9Wj50C",
+      "Opera Nova": "https://archive.org/details/bub_gb_63s8AAAAcAAJ",
+      "Exercitiorum atque artis militaris collectanea": "https://archive.org/details/FOLV278INV319RES_P3",
+      "De Arte Gladiatoria Dimicandi": "https://archive.org/details/artegladiatoriad0000vadi",
+      "Gründtliche Beschreibung der Kunst des Fechtens": "https://www.loc.gov/item/78397662/",
+      "Paradoxes of Defence": "https://archive.org/details/paradoxes-of-defence",
+      "La verdadera esgrima y el arte de esgrimir": "https://spanishsword.org/files/references.pons.pdf",
+      "Tratado de esgrima": "https://www.spanishsword.org/files/references.delatorre.pdf",
+      "Tratado de esgrima con figuras": "https://dialnet.unirioja.es/servlet/articulo?codigo=6366885",
+      "De la Filosofía de las Armas y de su Destreza": "https://vdestreza.com/books/jeronimo-1/",
+      "Libro de las Grandezas de la Espada": "https://www.cervantesvirtual.com/obra/libro-de-las-grandezas-de-la-espada-en-que-se-declaran-muchos-secretos-del-que-compuso-geronimo-de-carrranca/",
+      "Las cien conclusiones o formas de saber de la verdadera destreza...": "https://ageaeditora.com/en/livros/las-cien-conclusiones-o-formas-de-saber-de-la-verdadera-destreza-y-dieciocho-contradicciones-a-las-tretas-de-la-destreza-comun/",
+      "Compendio de la Filosofía y destreza de las armas...": "https://archive.org/details/fcuervo_3927/page/n7/mode/2up",
+      "Académie de l'Espée": "https://gallica.bnf.fr/ark:/12148/bpt6k5765167d.texteImage",
+      "Nueva Ciencia y Filosofía de la Destreza de las Armas": "https://es.scribd.com/document/98583174/Nueva-Ciencia-y-Filosofia-Pacheco-de-Narvaez",
+      "Método de enseñanza de maestros...": "https://archive.org/details/metodo.de.ensenanza.de.maestros.transcripcion",
+      "Desengaño de la espada y norte de diestros": "https://es.scribd.com/document/781835393/Desengano-de-la-Destreza-y-norte-de-los-diestros-Cristobal-de-Cala",
+      "Principios de los cinco sujetos principales...": "https://ageaeditora.com/es/producto/principios-de-los-cinco-sujetos-principales-de-que-se-compone-la-filosofia-y-matematica-de-las-armas-practica-y-especulativa/",
+      "Compendio de los fundamentos de la verdadera destreza": "https://es.scribd.com/doc/297156154/Compendio-de-Los-Fundamentos-de-La-Verdadera-Destreza-Ettenhard",
+      "Resumen de la verdadera destreza de las armas": "https://es.scribd.com/document/220818704/1675-Miguel-Perez-de-Mendoza-y-Quixada-Resumen-de-La-Verdadera-Destreza-en-38-Aserciones",
+      "Cartilla y luz en la verdadera destreza": "https://es.scribd.com/document/294527889/Cartilla-y-Luz-en-La-Verdadera-Destreza-Nicolas-Tamariz",
+      "Diestro italiano, y español, explican sus doctrinas con evidencias mathematicas...": "https://bvpb.mcu.es/es/consulta/registro.do?id=493140",
+      "Las tretas de la vulgar y común esgrima...": "https://es.scribd.com/document/189594206/Las-Tretas-de-La-Vulgar-Esgrima-Cruzado-y-Peralta",
+      "Crisol de la verdadera destreza / Nobleza de la espada": "https://ageaeditora.com/es/producto/crisol-de-la-verdadera-destreza-y-filosofia-matematica-de-las-armas/",
+      "Arte de Esgrima (Español) 2ª Edición": "https://ageaeditora.com/es/producto/arte-de-esgrima-espanol-2a-edicion/",
+      "Oplosophia e Verdadeira Destreza das Armas": "https://ageaeditora.com/es/producto/oplosophia-e-verdadeira-destreza-das-armas/",
+      "Compendio de filosofía y destreza en el manejo de las armas, reducido a lo esencial": "https://ageaeditora.com/es/producto/5621/",
+      "Las cien conclusiones o formas de saber de la verdadera destreza y dieciocho contradicciones a las tretas de la destreza común": "https://ageaeditora.com/es/producto/las-cien-conclusiones-o-formas-de-saber-de-la-verdadera-destreza-y-dieciocho-contradicciones-a-las-tretas-de-la-destreza-comun/",
+      "La Espada de Dos Manos y El Montante (2ª ed.)": "https://ageaeditora.com/es/producto/la-espada-de-dos-manos-y-el-montante-2a-ed/"
+    };
+
+    const referencesList = treatises.map(tr => {
+      const link = linksByTitle[tr.title] || "pendiente";
+      const isAgea = link.toLowerCase().includes("agea");
+      return {
+        type: isAgea ? "Edición impresa" : "Tratado histórico",
+        country: tr.country,
+        school: tr.school,
+        author: tr.author,
+        title: tr.title,
+        year: tr.year,
+        publisher: isAgea ? "AGEA Editora" : "—",
+        link
+      };
+    }).concat([
+      {
+        type: "Edición impresa",
+        country: "Portugal",
+        school: "Portuguesa",
+        author: "Luis Godinho (ed. Manuel Valle Ortiz)",
+        title: "Arte de Esgrima (Español) 2ª Edición",
+        year: "2015",
+        publisher: "AGEA Editora",
+        link: linksByTitle["Arte de Esgrima (Español) 2ª Edición"]
+      },
+      {
+        type: "Edición impresa",
+        country: "Portugal",
+        school: "Portuguesa",
+        author: "Diogo Gomes de Figueiredo (eds. Francisco Campo Nieto, Manuel Valle Ortiz)",
+        title: "Oplosophia e Verdadeira Destreza das Armas",
+        year: "2013",
+        publisher: "AGEA Editora",
+        link: linksByTitle["Oplosophia e Verdadeira Destreza das Armas"]
+      },
+      {
+        type: "Edición impresa",
+        country: "España",
+        school: "Española",
+        author: "Octavio Ferrara (eds. Denís Fernández Cabrera, Manuel Valle Ortiz, Ton Puey)",
+        title: "Compendio de filosofía y destreza en el manejo de las armas, reducido a lo esencial",
+        year: "2026",
+        publisher: "AGEA Editora",
+        link: linksByTitle["Compendio de filosofía y destreza en el manejo de las armas, reducido a lo esencial"]
+      },
+      {
+        type: "Edición impresa",
+        country: "España",
+        school: "Española",
+        author: "Luis Pacheco de Narváez (ed. AGEA Editora)",
+        title: "Las cien conclusiones o formas de saber de la verdadera destreza y dieciocho contradicciones a las tretas de la destreza común",
+        year: "—",
+        publisher: "AGEA Editora",
+        link: linksByTitle["Las cien conclusiones o formas de saber de la verdadera destreza y dieciocho contradicciones a las tretas de la destreza común"]
+      },
+      {
+        type: "Edición impresa",
+        country: "Portugal",
+        school: "Portuguesa",
+        author: "AGEA Editora",
+        title: "La Espada de Dos Manos y El Montante (2ª ed.)",
+        year: "—",
+        publisher: "AGEA Editora",
+        link: linksByTitle["La Espada de Dos Manos y El Montante (2ª ed.)"]
+      }
+    ]);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const mainEl = document.getElementById('codex-main');
+    function toggleMotions() { mainEl.classList.toggle('motions-paused'); }
+    ['btn-toggle-motions', 'btn-toggle-motions-2', 'btn-toggle-motions-3'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', toggleMotions);
+    });
+
+    function renderSchoolShowcase(schoolKey) {
+      const d = schoolDetails[schoolKey];
+      document.getElementById('school-showcase').innerHTML = `
+        <div>
+          <div class="badge-row"><span class="badge crimson">${d.badge}</span></div>
+          <h4 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.12rem; margin-bottom:0.5rem;">${d.title}</h4>
+          <p style="font-size:0.91rem; color:var(--parchment-muted);">${d.desc}</p>
+          <div class="pillar-list">
+            ${d.pillars.map(p => `<div class="pillar-chip"><strong>${p.k}</strong><span>${p.v}</span></div>`).join('')}
+          </div>
+          <p style="font-size:0.84rem; color:var(--gold); margin-top:0.85rem;"><strong>Tratados clave:</strong> ${d.anchors}</p>
+        </div>
+        <div class="diagram-box" style="margin:0;">
+          ${d.svg}
+          <div class="diagram-caption">Esquema explicativo animado de la tradición ${schoolKey}.</div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('#school-tabs .school-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#school-tabs .school-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSchoolShowcase(btn.dataset.school);
+      });
+    });
+    renderSchoolShowcase('Española');
+
+    function renderSimulator(key) {
+      document.getElementById('sim-output').innerHTML = scenarios[key].map(item => `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge">Respuesta</span></div>
+            <h3>${item.school}</h3>
+          </div>
+          <p>${item.action}</p>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('#sim-buttons .sim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sim-buttons .sim-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSimulator(btn.dataset.scenario);
+      });
+    });
+    renderSimulator('alto');
+
+    function renderItems() {
+      const kind = document.getElementById('filter-item-type').value;
+      const school = document.getElementById('filter-guard-school').value;
+      const weapon = document.getElementById('filter-guard-weapon').value;
+      const q = document.getElementById('search-item').value.toLowerCase();
+
+      const filtered = items.filter(it =>
+        (kind === 'all' || it.kind === kind) &&
+        (school === 'all' || it.school === school) &&
+        (weapon === 'all' || it.weapon === weapon) &&
+        (
+          it.name.toLowerCase().includes(q) ||
+          it.posture.toLowerCase().includes(q) ||
+          it.mechanics.toLowerCase().includes(q) ||
+          it.source.toLowerCase().includes(q)
+        )
+      );
+
+      document.getElementById('guards-grid').innerHTML = filtered.map(it => `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top">
+              <span class="badge ${it.kind === 'Parada' ? 'crimson' : (it.kind === 'Movimiento' ? 'steel' : '')}">${it.kind}</span>
+              <span class="badge">${it.school}</span>
+            </div>
+            <h3>${it.name}</h3>
+          </div>
+          <div class="badge-row"><span class="badge steel">${it.weapon}</span></div>
+          <div class="diagram-box">${it.svg}</div>
+          <ul class="meta-list">
+            <li><strong>Postura / Colocación:</strong> ${it.posture}</li>
+            <li><strong>Mecánica:</strong> ${it.mechanics}</li>
+            <li><strong>Ventaja:</strong> ${it.strength}</li>
+            <li><strong>Límite / Riesgo:</strong> ${it.weakness}</li>
+            <li><strong>Fuente:</strong> ${it.source}</li>
+          </ul>
+        </div>
+      `).join('');
+    }
+    ['filter-item-type', 'filter-guard-school', 'filter-guard-weapon'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderItems);
+    });
+    document.getElementById('search-item').addEventListener('input', renderItems);
+    renderItems();
+
+    function renderTretas() {
+      const cat = document.getElementById('filter-treta-cat').value;
+      const school = document.getElementById('filter-treta-school').value;
+      const q = document.getElementById('search-treta').value.toLowerCase();
+
+      const filtered = tretas.filter(tr =>
+        (cat === 'all' || tr.category === cat) &&
+        (school === 'all' || tr.school === school) &&
+        (
+          tr.title.toLowerCase().includes(q) ||
+          tr.phrase.toLowerCase().includes(q) ||
+          tr.tactic.toLowerCase().includes(q) ||
+          tr.source.toLowerCase().includes(q)
+        )
+      );
+
+      document.getElementById('tretas-grid').innerHTML = filtered.map(tr => `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge crimson">${tr.category}</span></div>
+            <h3>${tr.title}</h3>
+          </div>
+          <div class="badge-row">
+            <span class="badge">${tr.school}</span>
+            <span class="badge steel">${tr.source}</span>
+          </div>
+          <blockquote>"${tr.phrase}"</blockquote>
+          <div class="treta-visual-banner">
+            <div>${tr.svg}</div>
+            <div class="treta-caption">
+              <strong>ESQUEMA EXPLICATIVO</strong>
+              ${tr.visualDesc}
+            </div>
+          </div>
+          <p style="font-size:0.89rem;"><strong>Aplicación en combate:</strong> ${tr.tactic}</p>
+        </div>
+      `).join('');
+    }
+    ['filter-treta-cat', 'filter-treta-school'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderTretas);
+    });
+    document.getElementById('search-treta').addEventListener('input', renderTretas);
+    renderTretas();
+
+    function renderTreatises() {
+      const q = document.getElementById('search-treatise').value.toLowerCase();
+      const sch = document.getElementById('filter-treatise-school').value;
+      const cent = document.getElementById('filter-treatise-century').value;
+
+      const filtered = treatises.filter(tr =>
+        (sch === 'all' || tr.school === sch) &&
+        (cent === 'all' || tr.century.includes(cent)) &&
+        (
+          tr.title.toLowerCase().includes(q) ||
+          tr.author.toLowerCase().includes(q) ||
+          tr.school.toLowerCase().includes(q) ||
+          tr.weapons.toLowerCase().includes(q) ||
+          tr.summary.toLowerCase().includes(q)
+        )
+      );
+
+      document.getElementById('treatises-grid').innerHTML = filtered.map(tr => `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge">${tr.year}</span></div>
+            <h3>${tr.title}</h3>
+          </div>
+          <div class="badge-row">
+            <span class="badge crimson">${tr.school}</span>
+            <span class="badge steel">${tr.weapons}</span>
+          </div>
+          <p style="font-size:0.86rem; color:var(--gold); margin-bottom:0.45rem;"><strong>Autor:</strong> ${tr.author}</p>
+          <p style="margin-bottom:0.45rem;">${tr.summary}</p>
+          <p style="font-size:0.86rem;"><strong>Enfoque:</strong> ${tr.pedagogy}</p>
+          <blockquote>"${tr.quote}"</blockquote>
+        </div>
+      `).join('');
+    }
+    document.getElementById('search-treatise').addEventListener('input', renderTreatises);
+    document.getElementById('filter-treatise-school').addEventListener('change', renderTreatises);
+    document.getElementById('filter-treatise-century').addEventListener('change', renderTreatises);
+    renderTreatises();
+
+    function renderReferences() {
+      const q = document.getElementById('search-ref').value.toLowerCase();
+      const country = document.getElementById('filter-ref-country').value;
+      const school = document.getElementById('filter-ref-school').value;
+      const t = document.getElementById('filter-ref-type').value;
+
+      const filtered = referencesList.filter(r => {
+        const effectiveType = r.link.toLowerCase().includes('agea') ? 'Edición impresa' : r.type;
+        return (country === 'all' || r.country === country) &&
+          (school === 'all' || r.school === school) &&
+          (t === 'all' || effectiveType === t) &&
+          (
+            r.author.toLowerCase().includes(q) ||
+            r.title.toLowerCase().includes(q) ||
+            r.year.toLowerCase().includes(q) ||
+            r.country.toLowerCase().includes(q) ||
+            r.school.toLowerCase().includes(q) ||
+            r.publisher.toLowerCase().includes(q) ||
+            effectiveType.toLowerCase().includes(q) ||
+            r.link.toLowerCase().includes(q)
+          );
+      });
+
+      document.getElementById('refs-tbody').innerHTML = filtered.map(r => {
+        const effectiveType = r.link.toLowerCase().includes('agea') ? 'Edición impresa' : r.type;
+        const linkCell = r.link.startsWith('http')
+          ? `<a class="ref-link" href="${r.link}" target="_blank" rel="noopener noreferrer">${r.link}</a>`
+          : r.link;
+        return `
+          <tr>
+            <td><span class="badge ${effectiveType === 'Edición impresa' ? 'crimson' : ''}">${effectiveType}</span></td>
+            <td>${r.country}</td>
+            <td><span class="badge steel">${r.school}</span></td>
+            <td><strong>${r.author}</strong></td>
+            <td><em>${r.title}</em></td>
+            <td>${r.year}</td>
+            <td>${r.publisher}</td>
+            <td>${linkCell}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+    ['search-ref', 'filter-ref-country', 'filter-ref-school', 'filter-ref-type'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', renderReferences);
+    });
+    renderReferences();
+  </script>
+</body>
+</html>
