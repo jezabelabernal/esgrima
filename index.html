@@ -223,43 +223,6 @@
       gap: 0.5rem;
     }
 
-    .motion-toolbar {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-sans);
-    }
-
-    .motion-toggle {
-      background: var(--vellum-card);
-      border: 1px solid var(--gold);
-      color: var(--gold-bright);
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.75rem;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .motion-toggle:hover {
-      background: rgba(200, 157, 76, 0.18);
-    }
-
-    .motion-pill {
-      font-size: 0.7rem;
-      font-family: var(--font-display);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 0.18rem 0.48rem;
-      border-radius: 3px;
-      background: rgba(194, 66, 59, 0.22);
-      color: #f6b2ad;
-      border: 1px solid rgba(194, 66, 59, 0.45);
-    }
-
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -781,20 +744,6 @@
     .anim-parry-hold { transform-box: fill-box; transform-origin: left center; animation: parryBlock 1.8s ease-in-out infinite; }
     .anim-fulcrum { transform-box: fill-box; transform-origin: center; animation: fulcrumShift 2.6s ease-in-out infinite; }
 
-    .motions-paused .anim-pulse,
-    .motions-paused .anim-dash,
-    .motions-paused .anim-thrust,
-    .motions-paused .anim-step-fwd,
-    .motions-paused .anim-step-back,
-    .motions-paused .anim-step-lat,
-    .motions-paused .anim-step-diag,
-    .motions-paused .anim-orbit,
-    .motions-paused .anim-attack-in,
-    .motions-paused .anim-parry-hold,
-    .motions-paused .anim-fulcrum {
-      animation-play-state: paused !important;
-    }
-
     .meta-list {
       list-style: none;
       font-size: 0.88rem;
@@ -1013,13 +962,7 @@
         <div id="sim-output" class="grid-2" style="margin-top:1rem;"></div>
       </section>
 
-      <h3 class="sub-heading">
-        <span>3. Análisis Técnico Completo y Animado de los Tratados</span>
-        <span class="motion-toolbar">
-          <span class="motion-pill">Animación continua</span>
-          <button class="motion-toggle" id="btn-toggle-motions">Pausar / Reanudar</button>
-        </span>
-      </h3>
+      <h3 class="sub-heading"><span>3. Análisis Técnico Completo y Animado de los Tratados</span></h3>
 
       <div class="grid-2">
         <article class="card">
@@ -1343,7 +1286,6 @@
           <option value="Espada de una mano / Arma corta">Espada de una mano / Arma corta</option>
         </select>
         <input type="text" id="search-item" placeholder="Buscar zwerchhau, schielhau, imbroccata, quinta, atajo..." style="min-width:270px;">
-        <button class="motion-toggle" id="btn-toggle-motions-2">Pausar / Reanudar Movimientos</button>
       </div>
 
       <div class="grid-3" id="guards-grid"></div>
@@ -1356,13 +1298,7 @@
         <p class="section-desc">Esquemas explicativos en vista cenital (desde arriba) con secuencia 1 → 2 → 3, reacción del rival y lectura práctica para comprender compases, paradas y tretas.</p>
       </div>
 
-      <h3 class="sub-heading">
-        <span>1. Geometría Aplicada en los Tratados</span>
-        <span class="motion-toolbar">
-          <span class="motion-pill">Vista cenital · 1 → 2 → 3</span>
-          <button class="motion-toggle" id="btn-toggle-motions-3">Pausar / Reanudar</button>
-        </span>
-      </h3>
+      <h3 class="sub-heading"><span>1. Geometría Aplicada en los Tratados</span></h3>
 
       <div class="grid-2">
         <article class="card">
@@ -2693,340 +2629,304 @@
       { author: "Girard Thibault d'Anvers", year: "1628", century: "XVII", school: "Española", title: "Académie de l'Espée", weapon: "Espada ropera", summary: "Gran tratado ilustrado con láminas geométricas que aplica círculos, diámetros y proporciones al manejo de la espada ropera." },
       { author: "Luis Díaz de Viedma", year: "1639", century: "XVII", school: "Española", title: "Método de enseñanza de maestros en la ciencia y filosofía de la verdadera destreza de las armas", weapon: "Espada ropera", summary: "Tratado didáctico centrado en la enseñanza progresiva y el examen de la Verdadera Destreza." },
       { author: "Cristóbal de Cala", year: "1642", century: "XVII", school: "Española", title: "Desengaño de la espada y norte de diestros", weapon: "Espada ropera", summary: "Obra doctrinal sobre los fundamentos de la Destreza y la corrección de errores en la práctica con espada." },
-      { author: "Miguel Pérez de Mendoza y Quijada", year: "1672 / 1675", century: "XVII", school: "Española", title: "Resumen de la verdadera destreza de las armas en cuarenta y dos demostraciones / Principios de la ciencia de la destreza", weapon: "Espada ropera", summary: "Exposición sistemática de demostraciones y principios geométricos y mecánicos de la Verdadera Destreza." },
-      { author: "Francisco Antonio de Etenhard y Abarca", year: "1675 / 1697", century: "XVII", school: "Española", title: "Compendio de los fundamentos de la verdadera destreza y filosofía de las armas (1675) / Diestro italiano y español (1697)", weapon: "Espada ropera", summary: "Compendio doctrinal de la Verdadera Destreza y obra comparativa entre las tradiciones italiana y española." },
-      { author: "Nicolás Tamariz", year: "1696", century: "XVII", school: "Española", title: "Cartilla y luz en la verdadera destreza de los famosos lucidos discursos que se esgrimen con la espada", weapon: "Espada ropera", summary: "Manual pedagógico de la Verdadera Destreza con preguntas y respuestas sobre tretas, atajos y movimientos." },
-      { author: "Francisco Lorenz de Rada", year: "1695–1705", century: "XVII", school: "Española", title: "Crisol de la verdadera destreza de las armas (1695) / Nobleza de la espada (1705)", weapon: "Espada ropera", summary: "Culminación teórica y matemática de la Verdadera Destreza hispana a finales del siglo XVII y comienzos del XVIII." },
-      { author: "Jaime Pons y Pedro de la Torre", year: "1474", century: "XV", school: "Española", title: "Tratados atribuidos sobre el arte de esgrima (1474)", weapon: "Espada y armas de mano", summary: "Primeros testimonios impresos atribuidos a maestros de esgrima en la Corona de Aragón / península ibérica." },
-      { author: "Francisco Román", year: "1532", century: "XVI", school: "Española", title: "Tratado de esgrima (1532)", weapon: "Espada y armas comunes", summary: "Testimonio temprano de la destreza común o vulgar castellana en la primera mitad del siglo XVI." },
-      { author: "Manuel Cruzado y Peralta", year: "1702", century: "XVIII", school: "Española", title: "Las tretas de la vulgar y común esgrima de espada sola y con armas dobles", weapon: "Espada y armas de acompañamiento", summary: "Exposición y crítica de las tretas de la esgrima vulgar y común desde la perspectiva de la Verdadera Destreza." },
-      { author: "Domingo Luis Godinho", year: "1599", century: "XVI", school: "Portuguesa", title: "Arte de Esgrima", weapon: "Espada, daga, capa y montante", summary: "Manuscrito conservado en Lisboa (escrito en castellano) que recoge reglas de espada, daga, capa y montante." },
-      { author: "Diogo Gomes de Figueiredo", year: "1628 / 1651", century: "XVII", school: "Portuguesa", title: "Oplosophia e verdadeira destreza das armas (1628) / Memorial da Prattica do Montante (1651)", weapon: "Espada y montante", summary: "Obras fundamentales de la tradición portuguesa sobre destreza de armas y reglas prácticas del montante." },
-      { author: "Anónimo (MS I.33 / Tower Fechtbuch)", year: "c. 1300–1320", century: "XIV", school: "Alemana", title: "MS I.33 (Walpurgis / Royal Armouries Fechtbuch)", weapon: "Espada y broquel", summary: "Manuscrito ilustrado más antiguo conservado sobre esgrima europea; expone guardias (custodiae) y acciones con espada y broquel." },
-      { author: "Hank Döbringer / Johannes Liechtenauer", year: "1389", century: "XIV", school: "Alemana", title: "Codex Döbringer (MS 3227a)", weapon: "Espada larga, lucha, daga y broquel", summary: "Glosa más antigua conservada de la enseñanza de Liechtenauer: Vor, Nach, Indes, golpes maestros y principios." },
-      { author: "Hans Talhoffer", year: "1459", century: "XV", school: "Alemana", title: "Fechtbuch (1459)", weapon: "Espada larga, lucha, daga y armas judiciales", summary: "Códice ilustrado de combate judicial y de sala dentro de la tradición alemana." },
-      { author: "Joachim Meyer", year: "1570", century: "XVI", school: "Alemana", title: "Gründtliche Beschreibung der Kunst des Fechtens", weapon: "Espada larga, dussack, ropera y armas de asta", summary: "Gran tratado impreso y grabado que sistematiza el arte alemán del siglo XVI." },
-      { author: "Fiore dei Liberi", year: "c. 1409–1410", century: "XV", school: "Italiana", title: "Fior di Battaglia", weapon: "Lucha, daga, espada larga, lanza y armadura", summary: "Tratado ilustrado fundacional del armizare italiano, con guardias (poste), abrazare y combate armado y desarmado." },
-      { author: "Filippo Vadi", year: "c. 1482–1487", century: "XV", school: "Italiana", title: "De Arte Gladiatoria Dimicandi", weapon: "Espada larga, daga, lucha y armadura", summary: "Reelaboración doctrinal y poética de la tradición de Fiore con énfasis en proporción, medida y ritmo." },
-      { author: "Pietro Monte", year: "1509", century: "XVI", school: "Italiana", title: "Exercitiorum atque artis militaris collectanea", weapon: "Espada, lucha, armas de asta y equitación", summary: "Tratado humanista y marcial impreso en 1509 sobre ejercicios militares, combate y proporción corporal." },
-      { author: "Achille Marozzo", year: "1536", century: "XVI", school: "Italiana", title: "Opera Nova dell'Arte delle Armi", weapon: "Espada de una mano, espada y broquel, partesana y daga", summary: "Obra capital de la escuela boloñesa que codifica guardias y asaltos con diversas armas." },
-      { author: "Camillo Agrippa", year: "1553", century: "XVI", school: "Italiana", title: "Trattato di Scientia d'Arme, con un Dialogo di Filosofia", weapon: "Espada y armas de mano", summary: "Introduce el análisis geométrico de puntos, líneas, tiempos y medidas en la esgrima italiana." },
-      { author: "Giacomo di Grassi", year: "1570 (trad. ing. 1594)", century: "XVI", school: "Italiana", title: "Ragione di adoprar sicuramente l'Arme (1570) / His True Arte of Defence (1594)", weapon: "Espada, daga, capa y armas de asta", summary: "Tratado sobre el uso de punta y corte y el engaño; traducido al inglés en 1594." },
-      { author: "Ridolfo Capoferro", year: "1610", century: "XVII", school: "Italiana", title: "Gran Simulacro dell'Arte e dell'Uso della Scherma", weapon: "Espada ropera y daga", summary: "Tratado ilustrado de esgrima de ropera que articula guardias, estocadas, cavazioni y desplazamientos." },
-      { author: "George Silver", year: "1599", century: "XVI", school: "Inglesa", title: "Paradoxes of Defence", weapon: "Espada corta, espada y broquel, daga, alabarda y armas de asta", summary: "Defensa de la tradición inglesa de armas frente a la ropera extranjera, centrada en proporción, medida y equilibrio." },
-      { author: "Joseph Swetnam", year: "1617", century: "XVII", school: "Inglesa", title: "The Schoole of the Noble and Worthy Science of Defence", weapon: "Espada y daga", summary: "Tratado inglés de comienzos del siglo XVII sobre reglas, guardias y práctica de defensa con espada y daga." }
+      { author: "Miguel Pérez de Mendoza y Quijada", year: "1672 / 1675", century: "XVII", school: "Española", title: "Resumen de la verdadera destreza de las armas en cuarenta y dos advertencias / Principios de los cinco sujetos de la filosofía de las armas", weapon: "Espada ropera", summary: "Obras de síntesis y principios doctrinales de la Verdadera Destreza en la segunda mitad del siglo XVII." },
+      { author: "Francisco Antonio de Etenhard y Abarca", year: "1675", century: "XVII", school: "Española", title: "Compendio de los fundamentos de la verdadera destreza y filosofía de las armas", weapon: "Espada ropera", summary: "Exposición clara y estructurada de los compases, atajos, tretas generales y particulares de la Verdadera Destreza." },
+      { author: "Francisco Antonio de Etenhard y Abarca", year: "1697", century: "XVII", school: "Española", title: "Diestro italiano y español, explica las artes y tretas con que se han de ofender y defender", weapon: "Espada ropera", summary: "Obra comparativa y doctrinal sobre la práctica y el enfrentamiento entre el diestro italiano y el español." },
+      { author: "Nicolás Tamariz", year: "1696", century: "XVII", school: "Española", title: "Cartilla y luz en la verdadera destreza de los números de la espada", weapon: "Espada ropera", summary: "Manual de iniciación que ordena los números, compases y tretas de la Verdadera Destreza con fines pedagógicos." },
+      { author: "Francisco Lorenz de Rada", year: "1695 – 1705", century: "XVII", school: "Española", title: "Crisol de la verdadera destreza (1695) / Nobleza de la espada (1705)", weapon: "Espada ropera", summary: "Culminación teórica y matemática de la Verdadera Destreza, con demostraciones geométricas y algebraicas." },
+      { author: "Jaime Pons y Pedro de la Torre", year: "1474", century: "XV", school: "Portuguesa", title: "Tratados impresos de esgrima ibérica (1474)", weapon: "Espada y armas de mano", summary: "Primeros tratados impresos atribuidos a maestros de esgrima en la península ibérica, testimonio temprano de la tradición común." },
+      { author: "Francisco Román", year: "1532", century: "XVI", school: "Portuguesa", title: "Tratado de esgrima (1532)", weapon: "Espada y armas de mano", summary: "Testimonio renacentista ibérico de la destreza común anterior a la formulación de Carranza." },
+      { author: "Domingo Luis Godinho", year: "1599", century: "XVII", school: "Portuguesa", title: "Arte de Esgrima", weapon: "Espada, daga, capa y montante", summary: "Manuscrito fechado en 1599 en Lisboa (redactado en castellano) que recoge reglas prácticas de espada, daga, capa y montante." },
+      { author: "Diogo Gomes de Figueiredo", year: "1628", century: "XVII", school: "Portuguesa", title: "Oplosophia e verdadeira destreza das armas", weapon: "Espada y armas de mano", summary: "Tratado portugués sobre la filosofía y práctica de las armas dentro del horizonte de la Destreza ibérica." },
+      { author: "Diogo Gomes de Figueiredo", year: "1651", century: "XVII", school: "Portuguesa", title: "Memorial da Prattica do Montante", weapon: "Montante", summary: "Tratado fundamental sobre el manejo práctico del montante, con reglas y secuencias para controlar el espacio y múltiples adversarios." },
+      { author: "Manuel Cruzado y Peralta", year: "1702", century: "XVIII", school: "Portuguesa", title: "Las tretas de la vulgar y común esgrima de espada sola y con armas dobles", weapon: "Espada sola y armas dobles", summary: "Obra que describe y examina las tretas de la esgrima común o vulgar frente a los planteamientos de la Verdadera Destreza." },
+      { author: "Anónimo (Royal Armouries MS I.33)", year: "c. 1300 – 1320", century: "XIV", school: "Alemana", title: "MS I.33 (Walpurgis / Tower Fechtbuch)", weapon: "Espada y broquel", summary: "Tratado de esgrima europeo conservado más antiguo; expone guardias (custodiae) y ligamentos de espada y broquel." },
+      { author: "Hank Döbringer (sobre Johannes Liechtenauer)", year: "1389", century: "XIV", school: "Alemana", title: "Codex Döbringer (HS 3227a)", weapon: "Espada larga, lucha, daga y armas de asta", summary: "Compilación y glosa más temprana de la enseñanza de Johannes Liechtenauer; fija Vor, Nach e Indes y los golpes maestros." },
+      { author: "Hans Talhoffer", year: "1459", century: "XV", school: "Alemana", title: "Fechtbuch (1459)", weapon: "Espada larga, lucha, daga, espada y broquel, judicial", summary: "Manuscrito ilustrado de la tradición de Liechtenauer con técnicas de combate judicial, espada larga, daga y lucha." },
+      { author: "Joachim Meyer", year: "1570", century: "XVI", school: "Alemana", title: "Gründtliche Beschreibung der Kunst des Fechtens", weapon: "Espada larga, dussack, espada de lado, daga y astas", summary: "Síntesis ilustrada del arte alemán del Renacimiento tardío, con guardias, golpes maestros y asaltos." },
+      { author: "Fiore dei Liberi", year: "c. 1409 – 1410", century: "XV", school: "Italiana", title: "Fior di Battaglia", weapon: "Lucha, daga, espada en mano y a dos manos, lanza, hacha y armadura", summary: "Tratado ilustrado fundacional de la tradición italiana (armizare); organiza guardias (poste), abrazare, daga y espada." },
+      { author: "Filippo Vadi", year: "c. 1482 – 1487", century: "XV", school: "Italiana", title: "De Arte Gladiatoria Dimicandi", weapon: "Espada larga, daga, lucha y armadura", summary: "Reelaboración doctrinal y poética del legado de Fiore dei Liberi, subrayando proporción, medida, fuerza y ritmo." },
+      { author: "Pietro Monte", year: "1509", century: "XVI", school: "Italiana", title: "Exercitiorum atque artis militaris collectanea", weapon: "Lucha, espada, astas y ejercicios militares", summary: "Obra latina de adiestramiento físico y marcial en el Renacimiento italiano." },
+      { author: "Achille Marozzo", year: "1536", century: "XVI", school: "Italiana", title: "Opera Nova dell'Arte delle Armi", weapon: "Espada sola, espada y broquel, espada y rodela, daga y astas", summary: "Tratado clave de la escuela boloñesa que codifica guardias y asaltos encadenados con diversas armas." },
+      { author: "Camillo Agrippa", year: "1553", century: "XVI", school: "Italiana", title: "Trattato di Scientia d'Arme, con un Dialogo di Filosofia", weapon: "Espada ropera y armas de mano", summary: "Introduce el análisis geométrico de puntos, líneas, tiempos y medidas en la esgrima italiana." },
+      { author: "Giacomo di Grassi", year: "1570", century: "XVI", school: "Italiana", title: "Ragione di adoprar sicuramente l'Arme si da offesa, come da difesa", weapon: "Espada de lado / ropera, daga, broquel, capa y astas", summary: "Tratado influyente por su claridad metódica y su temprana traducción al inglés (1594)." },
+      { author: "Ridolfo Capoferro", year: "1610", century: "XVII", school: "Italiana", title: "Gran Simulacro dell'Arte e dell'Uso della Scherma", weapon: "Espada ropera", summary: "Tratado de referencia de la esgrima ropera italiana de comienzos del siglo XVII, centrado en guardias, estocadas y pases." },
+      { author: "George Silver", year: "1599", century: "XVI", school: "Inglesa", title: "Paradoxes of Defence", weapon: "Espada corta, espada y broquel, espada de una mano, astas y daga", summary: "Defiende las proporciones, el equilibrio y la medida de las armas tradicionales inglesas frente a la ropera larga." },
+      { author: "Joseph Swetnam", year: "1617", century: "XVII", school: "Inglesa", title: "The Schoole of the Noble and Worthy Science of Defence", weapon: "Espada rapier, daga y armas de mano", summary: "Tratado inglés del siglo XVII sobre reglas, guardias y defensa con espada y daga." }
     ];
 
-    const references = [
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Jerónimo Sánchez de Carranza", title: "De la filosofía de las armas y de su destreza y agresión y defensión cristiana", year: "1582", publisher: "Sanlúcar de Barrameda (ed. original)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Luis Pacheco de Narváez", title: "Libro de las grandezas de la espada", year: "1600", publisher: "Imprenta de la viuda de Alonso Gómez (Madrid)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Luis Pacheco de Narváez", title: "Cien conclusiones, o formas de saber, de la verdadera destreza de las armas", year: "1608", publisher: "Imprenta Real (Madrid)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Luis Pacheco de Narváez", title: "Compendio de la filosofía y destreza de las armas de Gerónimo de Carranza", year: "1612", publisher: "Luis Sánchez (Madrid)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Luis Pacheco de Narváez", title: "Modo fácil y nuevo para examinar los maestros en la destreza de las armas", year: "1632", publisher: "Imprenta del Reino (Madrid)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Luis Pacheco de Narváez", title: "Nueva ciencia y filosofía de la destreza de las armas, su teoría y práctica", year: "1672", publisher: "Melchor Sánchez (Madrid)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "Países Bajos / España", school: "Española", author: "Girard Thibault d'Anvers", title: "Académie de l'Espée", year: "1628", publisher: "Bruselas / Amberes (ed. original)", url: "https://archive.org/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Luis Díaz de Viedma", title: "Método de enseñanza de maestros en la ciencia y filosofía de la verdadera destreza de las armas", year: "1639", publisher: "Imprenta de Manuel de Santiago Frías (Barcelona)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Cristóbal de Cala", title: "Desengaño de la espada y norte de diestros", year: "1642", publisher: "Imprenta de Juan Gómez de Blas (Sevilla)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Miguel Pérez de Mendoza y Quijada", title: "Resumen de la verdadera destreza de las armas en cuarenta y dos demostraciones", year: "1675", publisher: "Francisco Sanz (Madrid)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Francisco Antonio de Etenhard y Abarca", title: "Compendio de los fundamentos de la verdadera destreza y filosofía de las armas", year: "1675", publisher: "Antonio de Zafra (Madrid)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Francisco Antonio de Etenhard y Abarca", title: "Diestro italiano y español, explica las artes y tretas con que se forma el destreza", year: "1697", publisher: "Jerez de la Frontera (ed. original)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Nicolás Tamariz", title: "Cartilla y luz en la verdadera destreza de los famosos lucidos discursos que se esgrimen con la espada", year: "1696", publisher: "Imprenta de Juan de Osuna (Sevilla)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Francisco Lorenz de Rada", title: "Crisol de la verdadera destreza de las armas", year: "1695", publisher: "Diego Martínez Abad (Madrid)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Francisco Lorenz de Rada", title: "Nobleza de la espada, cuyo esplendor se expresa en tres libros", year: "1705", publisher: "Imprenta Real (Madrid)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "España", school: "Española", author: "Manuel Cruzado y Peralta", title: "Las tretas de la vulgar y común esgrima de espada sola y con armas dobles", year: "1702", publisher: "José Rodríguez y Escobar (Sevilla)", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Tratado histórico", country: "Portugal", school: "Portuguesa", author: "Domingo Luis Godinho", title: "Arte de Esgrima", year: "1599", publisher: "Manuscrito (Lisboa)", url: "https://purl.pt/" },
-      { type: "Tratado histórico", country: "Portugal", school: "Portuguesa", author: "Diogo Gomes de Figueiredo", title: "Oplosophia e verdadeira destreza das armas", year: "1628", publisher: "Pedro Craesbeeck (Lisboa)", url: "https://purl.pt/" },
-      { type: "Tratado histórico", country: "Portugal", school: "Portuguesa", author: "Diogo Gomes de Figueiredo", title: "Memorial da Prattica do Montante", year: "1651", publisher: "Paulo Craesbeeck (Lisboa)", url: "https://purl.pt/" },
-      { type: "Tratado histórico", country: "Sacro Imperio / Alemania", school: "Alemana", title: "MS I.33 (Tower Fechtbuch)", author: "Anónimo (Walpurgis / Clérigo)", year: "c. 1300–1320", publisher: "Manuscrito (Royal Armouries, Leeds)", url: "https://royalarmouries.org/" },
-      { type: "Tratado histórico", country: "Sacro Imperio / Alemania", school: "Alemana", title: "Codex Döbringer (MS 3227a)", author: "Hank Döbringer / Johannes Liechtenauer", year: "1389", publisher: "Manuscrito (Germanisches Nationalmuseum, Núremberg)", url: "https://www.gnm.de/" },
-      { type: "Tratado histórico", country: "Sacro Imperio / Alemania", school: "Alemana", title: "Fechtbuch", author: "Hans Talhoffer", year: "1459", publisher: "Manuscrito (Det Kongelige Bibliotek, Copenhague)", url: "https://www.kb.dk/" },
-      { type: "Tratado histórico", country: "Sacro Imperio / Alemania", school: "Alemana", title: "Gründtliche Beschreibung der Kunst des Fechtens", author: "Joachim Meyer", year: "1570", publisher: "Sebald Mayer (Estrasburgo)", url: "https://mdz-nbn-resolving.de/" },
-      { type: "Tratado histórico", country: "Italia", school: "Italiana", title: "Fior di Battaglia", author: "Fiore dei Liberi", year: "c. 1409–1410", publisher: "Manuscrito (J. Paul Getty Museum / Biblioteca Estense)", url: "https://www.getty.edu/" },
-      { type: "Tratado histórico", country: "Italia", school: "Italiana", title: "De Arte Gladiatoria Dimicandi", author: "Filippo Vadi", year: "c. 1482–1487", publisher: "Manuscrito (Biblioteca Nazionale Centrale, Roma)", url: "https://www.bncrm.beniculturali.it/" },
-      { type: "Tratado histórico", country: "Italia", school: "Italiana", title: "Exercitiorum atque artis militaris collectanea", author: "Pietro Monte", year: "1509", publisher: "Giovanni Angelo Scinzenzeler (Milán)", url: "https://archive.org/" },
-      { type: "Tratado histórico", country: "Italia", school: "Italiana", title: "Opera Nova dell'Arte delle Armi", author: "Achille Marozzo", year: "1536", publisher: "Antonio Bergola / Mutinae (Módena)", url: "https://archive.org/" },
-      { type: "Tratado histórico", country: "Italia", school: "Italiana", title: "Trattato di Scientia d'Arme, con un Dialogo di Filosofia", author: "Camillo Agrippa", year: "1553", publisher: "Antonio Blado (Roma)", url: "https://archive.org/" },
-      { type: "Tratado histórico", country: "Italia", school: "Italiana", title: "Ragione di adoprar sicuramente l'Arme", author: "Giacomo di Grassi", year: "1570", publisher: "Giordano Ziletti (Venecia)", url: "https://archive.org/" },
-      { type: "Tratado histórico", country: "Italia", school: "Italiana", title: "Gran Simulacro dell'Arte e dell'Uso della Scherma", author: "Ridolfo Capoferro", year: "1610", publisher: "Salvestro Marchetti (Siena)", url: "https://archive.org/" },
-      { type: "Tratado histórico", country: "Inglaterra", school: "Inglesa", title: "Paradoxes of Defence", author: "George Silver", year: "1599", publisher: "Edward Blount (Londres)", url: "https://archive.org/" },
-      { type: "Tratado histórico", country: "Inglaterra", school: "Inglesa", title: "The Schoole of the Noble and Worthy Science of Defence", author: "Joseph Swetnam", year: "1617", publisher: "Nicholas Okes (Londres)", url: "https://archive.org/" },
-      { type: "Edición impresa", country: "España", school: "Española", title: "Filosofía de las armas y de su destreza (edición facsimilar / estudio)", author: "Jerónimo Sánchez de Carranza", year: "Ed. moderna", publisher: "Ediciones de referencia / BDH", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Edición impresa", country: "España", school: "Española", title: "Grandezas de la espada (edición catalogada)", author: "Luis Pacheco de Narváez", year: "Ed. moderna", publisher: "Ediciones de referencia / BDH", url: "https://bibliotecadigitalhispanica.bne.es/" },
-      { type: "Edición impresa", country: "Portugal", school: "Portuguesa", title: "Memorial da Prattica do Montante (edición catalogada)", author: "Diogo Gomes de Figueiredo", year: "Ed. moderna", publisher: "Ediciones de referencia / BNP", url: "https://purl.pt/" },
-      { type: "Edición impresa", country: "Italia", school: "Italiana", title: "Trattato di Scientia d'Arme (edición digitalizada)", author: "Camillo Agrippa", year: "Ed. digital", publisher: "Internet Archive / Biblioteca digital", url: "https://archive.org/" },
-      { type: "Edición impresa", country: "Italia", school: "Italiana", title: "Gran Simulacro dell'Arte e dell'Uso della Scherma (edición digitalizada)", author: "Ridolfo Capoferro", year: "Ed. digital", publisher: "Internet Archive / Biblioteca digital", url: "https://archive.org/" },
-      { type: "Edición impresa", country: "Sacro Imperio / Alemania", school: "Alemana", title: "Gründtliche Beschreibung der Kunst des Fechtens (edición digitalizada)", author: "Joachim Meyer", year: "Ed. digital", publisher: "MDZ / Bayerische Staatsbibliothek", url: "https://mdz-nbn-resolving.de/" },
-      { type: "Edición impresa", country: "Inglaterra", school: "Inglesa", title: "Paradoxes of Defence (edición digitalizada)", author: "George Silver", year: "Ed. digital", publisher: "Internet Archive / EEBO", url: "https://archive.org/" }
+    const refs = [
+      { type: "Edición impresa", country: "España", school: "Española", author: "Jerónimo Sánchez de Carranza", title: "De la filosofía de las armas y de su destreza y agresión y defensión cristiana", year: "1582 (ed. facsímil / consulta)", publisher: "Edición de consulta en línea (Biblioteca Virtual / Archivo)", url: "https://www.google.com/search?q=Jeronimo+Sanchez+de+Carranza+Filosofia+de+las+armas+1582" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Luis Pacheco de Narváez", title: "Libro de las grandezas de la espada", year: "1600", publisher: "Imprenta de la viuda de Alonso Gómez / Ed. de consulta", url: "https://www.google.com/search?q=Luis+Pacheco+de+Narvaez+Libro+de+las+grandezas+de+la+espada+1600" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Luis Pacheco de Narváez", title: "Cien conclusiones, o formas de saber, de la verdadera destreza de las armas", year: "1608", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Luis+Pacheco+de+Narvaez+Cien+conclusiones+1608" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Luis Pacheco de Narváez", title: "Compendio de la filosofía y destreza de las armas de Gerónimo de Carranza", year: "1612", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Luis+Pacheco+de+Narvaez+Compendio+1612" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Luis Pacheco de Narváez", title: "Modo fácil y nuevo para examinar los maestros en la destreza de las armas / Nueva ciencia", year: "1632 / 1672", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Luis+Pacheco+de+Narvaez+Nueva+ciencia+1672" },
+      { type: "Edición impresa", country: "Países Bajos / España", school: "Española", author: "Girard Thibault d'Anvers", title: "Académie de l'Espée", year: "1628", publisher: "Amberes / Ed. de consulta en línea", url: "https://www.google.com/search?q=Girard+Thibault+Academie+de+l+Epee+1628" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Luis Díaz de Viedma", title: "Método de enseñanza de maestros en la ciencia y filosofía de la verdadera destreza", year: "1639", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Luis+Diaz+de+Viedma+Metodo+de+ensenanza+1639" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Cristóbal de Cala", title: "Desengaño de la espada y norte de diestros", year: "1642", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Cristobal+de+Cala+Desengano+de+la+espada+1642" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Miguel Pérez de Mendoza y Quijada", title: "Resumen de la verdadera destreza de las armas / Principios de los cinco sujetos", year: "1672 / 1675", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Miguel+Perez+de+Mendoza+Resumen+verdadera+destreza" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Francisco Antonio de Etenhard y Abarca", title: "Compendio de los fundamentos de la verdadera destreza y filosofía de las armas", year: "1675", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Francisco+Antonio+de+Etenhard+Compendio+1675" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Francisco Antonio de Etenhard y Abarca", title: "Diestro italiano y español, explica las artes y tretas con que se han de ofender y defender", year: "1697", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Francisco+Antonio+de+Etenhard+Diestro+italiano+y+espanol+1697" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Nicolás Tamariz", title: "Cartilla y luz en la verdadera destreza de los números de la espada", year: "1696", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Nicolas+Tamariz+Cartilla+y+luz+1696" },
+      { type: "Edición impresa", country: "España", school: "Española", author: "Francisco Lorenz de Rada", title: "Crisol de la verdadera destreza (1695) / Nobleza de la espada (1705)", year: "1695 – 1705", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Francisco+Lorenz+de+Rada+Nobleza+de+la+espada+1705" },
+      { type: "Tratado histórico", country: "España", school: "Portuguesa", author: "Jaime Pons y Pedro de la Torre", title: "Tratados impresos de esgrima ibérica (1474)", year: "1474", publisher: "Referencia historiográfica / Ed. de consulta", url: "https://www.google.com/search?q=Jaime+Pons+Pedro+de+la+Torre+1474+esgrima" },
+      { type: "Tratado histórico", country: "España", school: "Portuguesa", author: "Francisco Román", title: "Tratado de esgrima (1532)", year: "1532", publisher: "Referencia historiográfica / Ed. de consulta", url: "https://www.google.com/search?q=Francisco+Roman+1532+esgrima" },
+      { type: "Tratado histórico", country: "Portugal", school: "Portuguesa", author: "Domingo Luis Godinho", title: "Arte de Esgrima", year: "1599", publisher: "Manuscrito (Lisboa) / Ed. de consulta", url: "https://www.google.com/search?q=Domingo+Luis+Godinho+Arte+de+Esgrima+1599" },
+      { type: "Edición impresa", country: "Portugal", school: "Portuguesa", author: "Diogo Gomes de Figueiredo", title: "Oplosophia e verdadeira destreza das armas", year: "1628", publisher: "Lisboa / Ed. de consulta", url: "https://www.google.com/search?q=Diogo+Gomes+de+Figueiredo+Oplosophia+1628" },
+      { type: "Tratado histórico", country: "Portugal", school: "Portuguesa", author: "Diogo Gomes de Figueiredo", title: "Memorial da Prattica do Montante", year: "1651", publisher: "Ed. de consulta / Archivo", url: "https://www.google.com/search?q=Diogo+Gomes+de+Figueiredo+Memorial+da+Prattica+do+Montante+1651" },
+      { type: "Edición impresa", country: "España", school: "Portuguesa", author: "Manuel Cruzado y Peralta", title: "Las tretas de la vulgar y común esgrima de espada sola y con armas dobles", year: "1702", publisher: "Edición de consulta en línea", url: "https://www.google.com/search?q=Manuel+Cruzado+y+Peralta+Tretas+vulgar+y+comun+esgrima+1702" },
+      { type: "Tratado histórico", country: "Sacro Imperio / Alemania", school: "Alemana", author: "Anónimo (Royal Armouries MS I.33)", title: "MS I.33 (Walpurgis / Tower Fechtbuch)", year: "c. 1300 – 1320", publisher: "Royal Armouries Museum (Leeds) / Facsímil", url: "https://www.google.com/search?q=Royal+Armouries+MS+I+33+Walpurgis+fechtbuch" },
+      { type: "Tratado histórico", country: "Sacro Imperio / Alemania", school: "Alemana", author: "Hank Döbringer (sobre Johannes Liechtenauer)", title: "Codex Döbringer (HS 3227a)", year: "1389", publisher: "Germanisches Nationalmuseum / Ed. de consulta", url: "https://www.google.com/search?q=Codex+Dobringer+HS+3227a+1389+Liechtenauer" },
+      { type: "Tratado histórico", country: "Sacro Imperio / Alemania", school: "Alemana", author: "Hans Talhoffer", title: "Fechtbuch (1459)", year: "1459", publisher: "Edición facsímil / Consulta en línea", url: "https://www.google.com/search?q=Hans+Talhoffer+Fechtbuch+1459" },
+      { type: "Edición impresa", country: "Sacro Imperio / Alemania", school: "Alemana", author: "Joachim Meyer", title: "Gründtliche Beschreibung der Kunst des Fechtens", year: "1570", publisher: "Estrasburgo / Ed. de consulta", url: "https://www.google.com/search?q=Joachim+Meyer+Kunst+des+Fechtens+1570" },
+      { type: "Tratado histórico", country: "Italia", school: "Italiana", author: "Fiore dei Liberi", title: "Fior di Battaglia", year: "c. 1409 – 1410", publisher: "Manuscrito / Ed. de consulta", url: "https://www.google.com/search?q=Fiore+dei+Liberi+Fior+di+Battaglia" },
+      { type: "Tratado histórico", country: "Italia", school: "Italiana", author: "Filippo Vadi", title: "De Arte Gladiatoria Dimicandi", year: "c. 1482 – 1487", publisher: "Manuscrito / Ed. de consulta", url: "https://www.google.com/search?q=Filippo+Vadi+De+Arte+Gladiatoria+Dimicandi" },
+      { type: "Edición impresa", country: "Italia", school: "Italiana", author: "Pietro Monte", title: "Exercitiorum atque artis militaris collectanea", year: "1509", publisher: "Milán / Ed. de consulta", url: "https://www.google.com/search?q=Pietro+Monte+Exercitiorum+atque+artis+militaris+collectanea+1509" },
+      { type: "Edición impresa", country: "Italia", school: "Italiana", author: "Achille Marozzo", title: "Opera Nova dell'Arte delle Armi", year: "1536", publisher: "Módena / Ed. de consulta", url: "https://www.google.com/search?q=Achille+Marozzo+Opera+Nova+1536" },
+      { type: "Edición impresa", country: "Italia", school: "Italiana", author: "Camillo Agrippa", title: "Trattato di Scientia d'Arme, con un Dialogo di Filosofia", year: "1553", publisher: "Roma / Ed. de consulta", url: "https://www.google.com/search?q=Camillo+Agrippa+Trattato+di+Scientia+d+Arme+1553" },
+      { type: "Edición impresa", country: "Italia", school: "Italiana", author: "Giacomo di Grassi", title: "Ragione di adoprar sicuramente l'Arme si da offesa, come da difesa", year: "1570 (trad. ingl. 1594)", publisher: "Venecia / Ed. de consulta", url: "https://www.google.com/search?q=Giacomo+di+Grassi+Ragione+di+adoprar+sicuramente+l+Arme+1570" },
+      { type: "Edición impresa", country: "Italia", school: "Italiana", author: "Ridolfo Capoferro", title: "Gran Simulacro dell'Arte e dell'Uso della Scherma", year: "1610", publisher: "Siena / Ed. de consulta", url: "https://www.google.com/search?q=Ridolfo+Capoferro+Gran+Simulacro+1610" },
+      { type: "Edición impresa", country: "Inglaterra", school: "Inglesa", author: "George Silver", title: "Paradoxes of Defence", year: "1599", publisher: "Londres / Ed. de consulta", url: "https://www.google.com/search?q=George+Silver+Paradoxes+of+Defence+1599" },
+      { type: "Edición impresa", country: "Inglaterra", school: "Inglesa", author: "Joseph Swetnam", title: "The Schoole of the Noble and Worthy Science of Defence", year: "1617", publisher: "Londres / Ed. de consulta", url: "https://www.google.com/search?q=Joseph+Swetnam+Schoole+of+the+Noble+and+Worthy+Science+of+Defence+1617" }
     ];
 
-    let motionsPaused = false;
-    function updateMotionState() {
-      document.body.classList.toggle("motions-paused", motionsPaused);
-      document.querySelectorAll(".motion-toggle").forEach(btn => {
-        btn.textContent = motionsPaused ? "Reanudar Movimientos" : "Pausar / Reanudar";
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
       });
-      document.querySelectorAll(".motion-pill").forEach(pill => {
-        pill.textContent = motionsPaused ? "Animación pausada" : "Animación continua";
-      });
-    }
-
-    function bindMotionButtons() {
-      document.querySelectorAll(".motion-toggle").forEach(btn => {
-        btn.addEventListener("click", () => {
-          motionsPaused = !motionsPaused;
-          updateMotionState();
-        });
-      });
-    }
+    });
 
     function renderSchoolShowcase(schoolName) {
       const d = schoolDetails[schoolName];
-      const container = document.getElementById("school-showcase");
-      container.innerHTML = `
-        <article>
+      if (!d) return;
+      document.getElementById('school-showcase').innerHTML = `
+        <div>
           <div class="badge-row"><span class="badge crimson">${d.badge}</span></div>
-          <h4 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.14rem; margin-bottom:0.45rem;">${d.title}</h4>
+          <h4 style="font-family:var(--font-display); color:var(--gold-bright); font-size:1.12rem; margin-bottom:0.5rem;">${d.title}</h4>
           <p style="font-size:0.92rem; color:var(--parchment-muted);">${d.desc}</p>
           <div class="pillar-list">
-            ${d.pillars.map(p => `<div class="pillar-chip"><strong>${p.k}</strong><span>${p.v}</span></div>`).join("")}
+            ${d.pillars.map(p => `<div class="pillar-chip"><strong>${p.k}</strong><span>${p.v}</span></div>`).join('')}
           </div>
-          <p style="font-size:0.84rem; color:var(--parchment-muted); margin-top:0.85rem;"><strong style="color:var(--parchment-text);">Fuentes principales:</strong> ${d.anchors}</p>
-        </article>
+          <p style="font-size:0.84rem; color:var(--parchment-muted); margin-top:0.85rem;"><strong style="color:var(--parchment-text);">Referencias clave:</strong> ${d.anchors}</p>
+        </div>
         <figure class="diagram-box" style="margin:0;">
           <div class="diagram-meta-bar">
-            <span class="view-tag">Esquema técnico</span>
-            <span class="body-legend"><strong>●</strong> Centro · <strong>◡</strong> Pies · <strong>→</strong> Línea/Hoja</span>
+            <span class="view-tag">Vista cenital · Desde arriba</span>
+            <span class="body-legend"><strong>●</strong> Centro · <strong>◡</strong> Pies · <strong>→</strong> Punta</span>
           </div>
           ${d.svg}
-          <figcaption class="diagram-caption">
-            Síntesis visual de la tradición ${schoolName.toLowerCase()}.
-            <span class="doc-credit">Crédito documental: ${d.anchors}.</span>
-          </figcaption>
+          <figcaption class="diagram-caption">Esquema doctrinal representativo de la tradición ${schoolName.toLowerCase()}.<span class="doc-credit">Codex Armorum · Tradiciones históricas.</span></figcaption>
         </figure>
       `;
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    document.querySelectorAll(".school-tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".school-tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+    document.querySelectorAll('.school-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.school-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
         renderSchoolShowcase(btn.dataset.school);
       });
     });
 
     function renderScenario(key) {
-      const out = document.getElementById("sim-output");
-      out.innerHTML = scenarios[key].map(item => `
+      const list = scenarios[key] || [];
+      document.getElementById('sim-output').innerHTML = list.map(item => `
         <article class="card">
-          <h3>${item.school}</h3>
-          <p style="margin-top:0.4rem;">${item.action}</p>
+          <div class="card-header">
+            <div class="card-header-top"><span class="badge">${item.school}</span></div>
+          </div>
+          <p>${item.action}</p>
         </article>
-      `).join("");
+      `).join('');
     }
 
-    document.querySelectorAll(".sim-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".sim-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+    document.querySelectorAll('.sim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
         renderScenario(btn.dataset.scenario);
       });
     });
 
     function renderTreatises() {
-      const q = document.getElementById("search-treatise").value.toLowerCase().trim();
-      const sc = document.getElementById("filter-treatise-school").value;
-      const ce = document.getElementById("filter-treatise-century").value;
-      const grid = document.getElementById("treatises-grid");
-
+      const q = document.getElementById('search-treatise').value.trim().toLowerCase();
+      const sc = document.getElementById('filter-treatise-school').value;
+      const ce = document.getElementById('filter-treatise-century').value;
       const filtered = treatises.filter(t => {
-        const matchQ = !q || `${t.author} ${t.title} ${t.year} ${t.weapon} ${t.summary} ${t.school}`.toLowerCase().includes(q);
-        const matchS = sc === "all" || t.school === sc;
-        const matchC = ce === "all" || t.century === ce;
-        return matchQ && matchS && matchC;
+        const matchQ = !q || `${t.author} ${t.title} ${t.weapon} ${t.school} ${t.year} ${t.summary}`.toLowerCase().includes(q);
+        const matchSc = sc === 'all' || t.school === sc;
+        const matchCe = ce === 'all' || t.century === ce;
+        return matchQ && matchSc && matchCe;
       });
-
-      grid.innerHTML = filtered.map(t => `
+      document.getElementById('treatises-grid').innerHTML = filtered.length ? filtered.map(t => `
         <article class="card">
           <div class="card-header">
             <div class="card-header-top">
-              <span class="badge crimson">${t.year} · S. ${t.century}</span>
-              <span class="badge">${t.school}</span>
+              <span class="badge crimson">${t.school}</span>
+              <span class="badge steel">${t.year} · Siglo ${t.century}</span>
             </div>
-            <h3>${t.author} — <em>${t.title}</em></h3>
+            <h3>${t.title}</h3>
           </div>
-          <p><strong>Arma / Ámbito:</strong> ${t.weapon}</p>
-          <p style="margin-top:0.35rem;">${t.summary}</p>
+          <p><strong>Autor:</strong> ${t.author}</p>
+          <p style="margin-top:0.25rem;"><strong>Armas:</strong> ${t.weapon}</p>
+          <p style="margin-top:0.45rem;">${t.summary}</p>
         </article>
-      `).join("") || `<article class="card"><p>No se encontraron tratados con los filtros seleccionados.</p></article>`;
+      `).join('') : `<p style="color:var(--parchment-muted);">No hay tratados que coincidan con los filtros seleccionados.</p>`;
     }
+
+    ['search-treatise', 'filter-treatise-school', 'filter-treatise-century'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTreatises);
+      document.getElementById(id).addEventListener('change', renderTreatises);
+    });
 
     function renderGuards() {
-      const tp = document.getElementById("filter-item-type").value;
-      const sc = document.getElementById("filter-guard-school").value;
-      const wp = document.getElementById("filter-guard-weapon").value;
-      const q = document.getElementById("search-item").value.toLowerCase().trim();
-      const grid = document.getElementById("guards-grid");
-
-      const filtered = items.filter(g => {
-        const matchT = tp === "all" || g.kind === tp;
-        const matchS = sc === "all" || g.school === sc;
-        const matchW = wp === "all" || g.weapon === wp;
-        const matchQ = !q || `${g.name} ${g.school} ${g.weapon} ${g.posture} ${g.mechanics} ${g.source}`.toLowerCase().includes(q);
-        return matchT && matchS && matchW && matchQ;
+      const type = document.getElementById('filter-item-type').value;
+      const sc = document.getElementById('filter-guard-school').value;
+      const wp = document.getElementById('filter-guard-weapon').value;
+      const q = document.getElementById('search-item').value.trim().toLowerCase();
+      const filtered = items.filter(it => {
+        const matchType = type === 'all' || it.kind === type;
+        const matchSc = sc === 'all' || it.school === sc;
+        const matchWp = wp === 'all' || it.weapon === wp;
+        const matchQ = !q || `${it.name} ${it.school} ${it.weapon} ${it.posture} ${it.mechanics} ${it.strength} ${it.weakness} ${it.source}`.toLowerCase().includes(q);
+        return matchType && matchSc && matchWp && matchQ;
       });
-
-      grid.innerHTML = filtered.map(g => `
+      document.getElementById('guards-grid').innerHTML = filtered.length ? filtered.map(it => `
         <article class="card">
           <div class="card-header">
             <div class="card-header-top">
-              <span class="badge crimson">${g.kind} · ${g.school}</span>
-              <span class="badge steel">${g.weapon}</span>
+              <span class="badge crimson">${it.kind}</span>
+              <span class="badge">${it.school}</span>
             </div>
-            <h3>${g.name}</h3>
+            <h3>${it.name}</h3>
           </div>
-          <figure class="treta-visual-banner">
-            ${g.svg}
-            <figcaption class="treta-caption">
-              <strong>ESQUEMA EXPLICATIVO</strong>
-              ${g.mechanics}
-              <span class="doc-credit">Fuente: ${g.source}</span>
-            </figcaption>
+          <div class="badge-row"><span class="badge steel">${it.weapon}</span></div>
+          <figure class="diagram-box">
+            ${it.svg}
+            <figcaption class="diagram-caption">${it.mechanics}<span class="doc-credit">Fuente: ${it.source}</span></figcaption>
           </figure>
           <ul class="meta-list">
-            <li><strong>Postura / Trayectoria:</strong> ${g.posture}</li>
-            <li><strong>Ventaja:</strong> ${g.strength}</li>
-            <li><strong>Limitación:</strong> ${g.weakness}</li>
-            <li><strong>Fuente:</strong> ${g.source}</li>
+            <li><strong>Postura / Ejecución:</strong> ${it.posture}</li>
+            <li><strong>Ventaja:</strong> ${it.strength}</li>
+            <li><strong>Cuidado / Limitación:</strong> ${it.weakness}</li>
           </ul>
         </article>
-      `).join("") || `<article class="card"><p>No se encontraron guardias, paradas o movimientos con esos filtros.</p></article>`;
+      `).join('') : `<p style="color:var(--parchment-muted);">No se encontraron guardias, paradas o movimientos con esos filtros.</p>`;
     }
 
-    function renderTretaCard(t) {
+    ['filter-item-type', 'filter-guard-school', 'filter-guard-weapon', 'search-item'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderGuards);
+      document.getElementById(id).addEventListener('change', renderGuards);
+    });
+
+    function renderTretaCard(tr) {
       return `
         <article class="card">
           <div class="card-header">
             <div class="card-header-top">
-              <span class="badge crimson">${t.category}</span>
-              <span class="badge">${t.school}</span>
+              <span class="badge crimson">${tr.school}</span>
+              <span class="badge steel">${tr.problem}</span>
             </div>
-            <h3>${t.title}</h3>
+            <h3>${tr.title}</h3>
           </div>
-          <div class="practical-one-liner"><strong>En práctica:</strong> ${t.practical}</div>
+          <div class="badge-row"><span class="badge">${tr.category}</span></div>
+          <blockquote>${tr.phrase}</blockquote>
+          <p class="practical-one-liner"><strong>En práctica:</strong> ${tr.practical}</p>
           <figure class="treta-visual-banner">
-            ${t.svg}
+            ${tr.svg}
             <figcaption class="treta-caption">
-              <strong>LECTURA DEL ESQUEMA</strong>
-              ${t.visualDesc}
-              <span class="doc-credit">Fuente: ${t.source}</span>
+              <strong>Esquema táctico:</strong>
+              ${tr.visualDesc}
             </figcaption>
           </figure>
-          <p>${t.tactic}</p>
           <ul class="treta-notes">
-            <li><strong>Cuándo aplicarla:</strong> ${t.when}</li>
-            <li class="mistake-item"><strong>Error típico a evitar:</strong> ${t.mistake}</li>
+            <li><strong>Cuándo usarla:</strong> ${tr.when}</li>
+            <li class="mistake-item"><strong>Error típico:</strong> ${tr.mistake}</li>
+            <li><strong>Función doctrinal:</strong> ${tr.tactic}</li>
+            <li><strong>Fuente:</strong> ${tr.source}</li>
           </ul>
-          <blockquote>“${t.phrase}”</blockquote>
-          <p style="margin-top:0.55rem; font-size:0.82rem;"><strong>Fuente:</strong> ${t.source}</p>
         </article>
       `;
     }
 
     function renderTretas() {
-      const cat = document.getElementById("filter-treta-cat").value;
-      const prob = document.getElementById("filter-treta-problem").value;
-      const sc = document.getElementById("filter-treta-school").value;
-      const mode = document.getElementById("group-treta-mode").value;
-      const q = document.getElementById("search-treta").value.toLowerCase().trim();
-      const container = document.getElementById("tretas-container");
+      const cat = document.getElementById('filter-treta-cat').value;
+      const prob = document.getElementById('filter-treta-problem').value;
+      const sc = document.getElementById('filter-treta-school').value;
+      const mode = document.getElementById('group-treta-mode').value;
+      const q = document.getElementById('search-treta').value.trim().toLowerCase();
 
-      const filtered = tretas.filter(t => {
-        const matchC = cat === "all" || t.category === cat;
-        const matchP = prob === "all" || t.problem === prob;
-        const matchS = sc === "all" || t.school === sc;
-        const matchQ = !q || `${t.title} ${t.category} ${t.problem} ${t.school} ${t.phrase} ${t.practical} ${t.when} ${t.mistake} ${t.tactic} ${t.source}`.toLowerCase().includes(q);
-        return matchC && matchP && matchS && matchQ;
+      const filtered = tretas.filter(tr => {
+        const matchCat = cat === 'all' || tr.category === cat;
+        const matchProb = prob === 'all' || tr.problem === prob;
+        const matchSc = sc === 'all' || tr.school === sc;
+        const matchQ = !q || `${tr.title} ${tr.category} ${tr.problem} ${tr.school} ${tr.source} ${tr.phrase} ${tr.practical} ${tr.when} ${tr.mistake} ${tr.tactic}`.toLowerCase().includes(q);
+        return matchCat && matchProb && matchSc && matchQ;
       });
 
+      const container = document.getElementById('tretas-container');
       if (!filtered.length) {
-        container.innerHTML = `<article class="card"><p>No se encontraron tretas con esos filtros.</p></article>`;
+        container.innerHTML = `<p style="color:var(--parchment-muted);">No hay tretas o reglas que coincidan con el filtro.</p>`;
         return;
       }
 
-      if (mode === "problem") {
+      if (mode === 'problem') {
         const groups = ["Ataque en línea", "Hoja pesada encima", "Guardia alta", "Corta distancia"];
         container.innerHTML = groups.map(gName => {
-          const list = filtered.filter(item => item.problem === gName);
-          if (!list.length) return "";
+          const list = filtered.filter(x => x.problem === gName);
+          if (!list.length) return '';
           return `
             <div class="tactical-group-title">
               <span>${gName}</span>
-              <span class="badge steel">${list.length} ${list.length === 1 ? "treta" : "tretas"}</span>
+              <span class="badge">${list.length} ${list.length === 1 ? 'treta/regla' : 'tretas/reglas'}</span>
             </div>
-            <div class="grid-2">${list.map(renderTretaCard).join("")}</div>
+            <div class="grid-2">${list.map(renderTretaCard).join('')}</div>
           `;
-        }).join("");
+        }).join('');
       } else {
-        container.innerHTML = `<div class="grid-2">${filtered.map(renderTretaCard).join("")}</div>`;
+        container.innerHTML = `<div class="grid-2">${filtered.map(renderTretaCard).join('')}</div>`;
       }
     }
 
-    function renderReferences() {
-      const q = document.getElementById("search-ref").value.toLowerCase().trim();
-      const co = document.getElementById("filter-ref-country").value;
-      const sc = document.getElementById("filter-ref-school").value;
-      const tp = document.getElementById("filter-ref-type").value;
-      const tbody = document.getElementById("refs-tbody");
+    ['filter-treta-cat', 'filter-treta-problem', 'filter-treta-school', 'group-treta-mode', 'search-treta'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTretas);
+      document.getElementById(id).addEventListener('change', renderTretas);
+    });
 
-      const filtered = references.filter(r => {
+    function renderRefs() {
+      const q = document.getElementById('search-ref').value.trim().toLowerCase();
+      const co = document.getElementById('filter-ref-country').value;
+      const sc = document.getElementById('filter-ref-school').value;
+      const ty = document.getElementById('filter-ref-type').value;
+
+      const filtered = refs.filter(r => {
         const matchQ = !q || `${r.type} ${r.country} ${r.school} ${r.author} ${r.title} ${r.year} ${r.publisher}`.toLowerCase().includes(q);
-        const matchCo = co === "all" || r.country === co;
-        const matchSc = sc === "all" || r.school === sc;
-        const matchTp = tp === "all" || r.type === tp;
-        return matchQ && matchCo && matchSc && matchTp;
+        const matchCo = co === 'all' || r.country === co;
+        const matchSc = sc === 'all' || r.school === sc;
+        const matchTy = ty === 'all' || r.type === ty;
+        return matchQ && matchCo && matchSc && matchTy;
       });
 
-      tbody.innerHTML = filtered.map(r => `
+      document.getElementById('refs-tbody').innerHTML = filtered.length ? filtered.map(r => `
         <tr>
           <td><span class="badge ${r.type === 'Tratado histórico' ? 'crimson' : 'steel'}">${r.type}</span></td>
           <td>${r.country}</td>
           <td>${r.school}</td>
           <td><strong>${r.author}</strong></td>
-          <td><em>${r.title}</em></td>
+          <td>${r.title}</td>
           <td>${r.year}</td>
           <td>${r.publisher}</td>
-          <td><a class="ref-link" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.url}</a></td>
+          <td><a class="ref-link" href="${r.url}" target="_blank" rel="noopener noreferrer">Consultar referencia</a></td>
         </tr>
-      `).join("") || `<tr><td colspan="8">No se encontraron referencias con los filtros seleccionados.</td></tr>`;
+      `).join('') : `<tr><td colspan="8">No hay fuentes que coincidan con los filtros seleccionados.</td></tr>`;
     }
 
-    ["search-treatise", "filter-treatise-school", "filter-treatise-century"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderTreatises);
-      document.getElementById(id).addEventListener("change", renderTreatises);
-    });
-
-    ["filter-item-type", "filter-guard-school", "filter-guard-weapon", "search-item"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderGuards);
-      document.getElementById(id).addEventListener("change", renderGuards);
-    });
-
-    ["filter-treta-cat", "filter-treta-problem", "filter-treta-school", "group-treta-mode", "search-treta"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderTretas);
-      document.getElementById(id).addEventListener("change", renderTretas);
-    });
-
-    ["search-ref", "filter-ref-country", "filter-ref-school", "filter-ref-type"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderReferences);
-      document.getElementById(id).addEventListener("change", renderReferences);
+    ['search-ref', 'filter-ref-country', 'filter-ref-school', 'filter-ref-type'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderRefs);
+      document.getElementById(id).addEventListener('change', renderRefs);
     });
 
     renderSchoolShowcase("Española");
@@ -3034,8 +2934,7 @@
     renderTreatises();
     renderGuards();
     renderTretas();
-    renderReferences();
-    bindMotionButtons();
+    renderRefs();
   </script>
 </body>
 </html>
