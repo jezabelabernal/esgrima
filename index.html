@@ -884,7 +884,132 @@
       border-top: 1px solid var(--ink-border);
       margin-top: 3rem;
     }
+
+    .math-dual-box {
+      background: rgba(20, 16, 12, 0.85);
+      border: 1px solid var(--ink-border);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      padding: 0.75rem 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .math-formula {
+      font-size: 1rem;
+      color: var(--gold-bright);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.45rem;
+      border-bottom: 1px dashed rgba(200, 157, 76, 0.25);
+      overflow-x: auto;
+    }
+
+    .math-plain {
+      font-size: 0.89rem;
+      color: var(--parchment-text);
+      line-height: 1.48;
+    }
+
+    .math-plain strong {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #9ad8f0;
+      margin-right: 0.35rem;
+    }
+
+    .method-box {
+      background: var(--vellum-card);
+      border: 1px solid var(--ink-border);
+      border-top: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .method-box h4 {
+      font-family: var(--font-display);
+      color: var(--gold-bright);
+      font-size: 1.05rem;
+      margin-bottom: 0.55rem;
+      letter-spacing: 0.03em;
+    }
+
+    .method-box p {
+      font-size: 0.92rem;
+      color: var(--parchment-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+      margin-top: 0.75rem;
+    }
+
+    .method-col {
+      background: var(--vellum-mid);
+      border: 1px solid var(--ink-border);
+      border-radius: 4px;
+      padding: 1rem 1.1rem;
+    }
+
+    .method-col h5 {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dashed var(--ink-border);
+    }
+
+    .method-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--parchment-muted);
+    }
+
+    .method-list li strong {
+      color: var(--parchment-text);
+    }
+
+    .eq-cell {
+      font-size: 0.94rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.45rem;
+    }
+
+    .plain-cell {
+      font-size: 0.84rem;
+      color: var(--parchment-text);
+      background: rgba(200, 157, 76, 0.07);
+      border-left: 2px solid #9ad8f0;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0 3px 3px 0;
+      line-height: 1.42;
+    }
+
+    .plain-cell strong {
+      color: #9ad8f0;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
   </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 
@@ -1301,7 +1426,7 @@
     <section id="principios" class="section" aria-labelledby="folio3-title">
       <div class="folio-heading">
         <h2 id="folio3-title" class="section-title">Geometría Aplicada, Paradas y Tretas Visuales</h2>
-        <p class="section-desc">Esquemas explicativos en vista cenital (desde arriba) con secuencia 1 → 2 → 3, reacción del rival y lectura práctica para comprender compases, paradas y tretas.</p>
+        <p class="section-desc">Esquemas explicativos en vista cenital (desde arriba) con secuencia 1 → 2 → 3, tretas y un apartado de geometría espacial y análisis matemático del combate.</p>
       </div>
 
       <h3 class="sub-heading"><span>1. Geometría Aplicada en los Tratados</span></h3>
@@ -1833,6 +1958,306 @@
       </div>
 
       <div id="tretas-container"></div>
+
+      <h3 class="sub-heading"><span>5. Rigor Metodológico y Análisis Matemático de la Esgrima Antigua</span></h3>
+
+      <div class="method-box">
+        <h4>Rigor metodológico: geometría euclídea histórica vs. formalización matemática moderna</h4>
+        <p>El análisis geométrico aplicado a la esgrima histórica combina principios espaciales y proporciones reales de los tratados de los siglos XVI y XVII con herramientas actuales de geometría analítica, trigonometría y estática elemental. Separar ambos niveles evita anacronismos y refuerza la precisión:</p>
+
+        <div class="method-grid">
+          <div class="method-col">
+            <h5>Marco geométrico en las fuentes originales (geometría sintética euclídea)</h5>
+            <ul class="method-list">
+              <li><strong>Camillo Agrippa (<em lang="it">Trattato di Scientia d'Arme</em>, 1553) y Giacomo di Grassi (<em lang="it">Ragione di adoprar sicuramente l'Arme</em>, 1570):</strong> analizan la relación entre el movimiento recto y el curvo sobre el plano y el espacio: la línea recta conecta dos puntos por el camino más breve, mientras que las trayectorias circulares o angulares modifican ángulos de exposición, recorridos y tiempos de ejecución.</li>
+              <li><strong>Jerónimo Sánchez de Carranza (<em lang="es">Philosophia de las armas</em>, 1582) y Luis Pacheco de Narváez (<em lang="es">Libro de las grandezas de la espada</em>, 1600; <em lang="es">Nueva ciencia y filosofía de la destreza</em>, 1632):</strong> estructuran la Verdadera Destreza sobre el círculo común, el diámetro (línea de combate/sujeción), las cuerdas, los ángulos y las líneas transversales y colaterales, buscando conservar la rectitud (alineación corporal y de la hoja hacia el adversario) mientras se gana ángulo.</li>
+              <li><strong>Girard Thibault (<em lang="fr">Académie de l'Espée</em>, 1628):</strong> construye un diagrama geométrico circular vinculado a las proporciones del cuerpo del tirador (como la altura total o la longitud del brazo y la espada), relacionando posiciones de pies, desplazamientos y líneas de ataque dentro de una misma figura geométrica.</li>
+              <li><strong>Francisco Lorenz de Rada (<em lang="es">Crisol de la verdadera destreza</em>, 1695; <em lang="es">Nobleza de la espada</em>, 1705):</strong> lleva este enfoque a un formato explícitamente demostrativo, articulando proposiciones, definiciones, corolarios y figuras geométricas al modo de los <em>Elementos</em> de Euclides para justificar ángulos, atajos (trechos, ganancias de grados, movimientos) y relaciones de ventaja posicional.</li>
+              <li><strong>Grados de la hoja y ventaja mecánica:</strong> Tanto en la Destreza española (grados de la espada: <em>fuerte</em>, <em>medio</em>, <em>flaco</em> o <em>débil</em>) como en las tradiciones alemana (<span lang="de"><em>Fühlen, Winden</em></span>) e italiana (<span lang="it"><em>legare</em></span>), se analiza la hoja como palanca: actuar con una sección más próxima a la guarnición (fuerte) sobre una sección más próxima a la punta rival (débil) aumenta el brazo de palanca efectivo a favor del defensor y reduce el torque necesario para desviar la línea de amenaza.</li>
+            </ul>
+          </div>
+
+          <div class="method-col">
+            <h5>Traducción a matemáticas modernas (trigonometría y estática)</h5>
+            <ul class="method-list">
+              <li><strong>Cómo pensaban los maestros antiguos:</strong> Los maestros renacentistas y barrocos no empleaban coordenadas cartesianas, vectores en $\mathbb{R}^3$, funciones trigonométricas ($\sin, \cos, \tan$) ni notación algebraica moderna; razonaban mediante proporciones geométricas, semejanza de triángulos y trazados con regla y compás.</li>
+              <li><strong>Qué aportan las ecuaciones actuales:</strong> Las fórmulas modernas no «inventan» el combate: modelan bajo supuestos explícitos (cuerpo rígido, hoja idealizada como segmento o viga, desplazamiento planar) las mismas relaciones espaciales y mecánicas que describieron los tratados.</li>
+              <li><strong>Guía de lectura dual:</strong> En cada bloque y en el cuadro inferior verás primero la <strong>ecuación en su notación matemática</strong> y justo debajo su <strong>traducción en lenguaje sencillo</strong>, para que cualquiera pueda entender qué ocurre en la sala de armas sin necesidad de saber matemáticas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-banner">
+        <strong>Modelo espacial de referencia ($\mathbb{R}^3$ y plano del suelo):</strong> Representamos la sala de combate en tres dimensiones $(x, y, z)$, donde $(x, y)$ es el suelo visto desde arriba (vista cenital) y $z$ es la altura desde el suelo hasta la cabeza. Cada tirador ocupa una posición, proyecta su espada de longitud $L$ con un ángulo lateral $\alpha$ y una inclinación vertical $\phi$, y disputa el blanco buscando llegar antes y con mejor palanca.
+      </div>
+
+      <div class="grid-2">
+        <!-- BLOQUE A: Círculo común, cuerdas, secantes y ángulo de atajo -->
+        <article class="card">
+          <div class="card-header">
+            <div class="card-header-top">
+              <span class="badge crimson">Geometría Plana · $\mathbb{R}^2$</span>
+              <span class="badge">Círculo Común y Ángulo de Atajo</span>
+            </div>
+            <h3>1. Modelo del Círculo Común, Cuerdas y Ganancia Angular</h3>
+          </div>
+          <p>En la <strong>Verdadera Destreza</strong> (Carranza, Pacheco, Thibault, Lorenz de Rada), el espacio entre dos diestros se traza sobre un círculo de referencia de radio $R$ (el <em>círculo común</em>). Si A y B están frente a frente a una distancia $d$ sobre el diámetro, dar un paso diagonal con ángulo $\alpha$ saca el cuerpo de la línea de ataque rival sin dejar de acercarse.</p>
+
+          <figure class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Plano cenital (x, y) · $\mathbb{R}^2$</span>
+              <span class="body-legend"><strong>R</strong> Radio · <strong>α</strong> Ángulo · <strong>δ</strong> Margen</span>
+            </div>
+            <svg width="360" height="178" viewBox="0 0 360 178" role="img" aria-label="Diagrama matemático en planta del círculo común, diámetro d, ángulo alfa de salida y distancia perpendicular delta">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.4" font-weight="bold">PLANTA (x, y): CÍRCULO COMÚN, ÁNGULO α Y MARGEN δ</text>
+              <circle cx="150" cy="92" r="56" fill="none" stroke="#c89d4c" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <line x1="94" y1="92" x2="206" y2="92" stroke="#e7c67d" stroke-width="1.8"/>
+              <text x="116" y="106" fill="#e7c67d" font-size="7.8">Diámetro d (eje)</text>
+
+              <circle cx="94" cy="92" r="5" fill="#e7c67d"/>
+              <text x="54" y="88" fill="#e7c67d" font-size="8">A (p₀)</text>
+              <line x1="94" y1="92" x2="138" y2="52" stroke="#53d8fb" stroke-width="2.2" class="anim-dash"/>
+              <circle cx="138" cy="52" r="5" fill="#53d8fb" class="anim-pulse"/>
+              <text x="110" y="44" fill="#53d8fb" font-size="8">A&apos; (paso α)</text>
+              <path d="M118,92 A24,24 0 0,0 111,76" fill="none" stroke="#53d8fb" stroke-width="1.5"/>
+              <text x="122" y="82" fill="#53d8fb" font-size="8">α</text>
+
+              <circle cx="206" cy="92" r="5" fill="#c2423b"/>
+              <text x="214" y="96" fill="#f3a49f" font-size="8">B</text>
+              <line x1="206" y1="92" x2="74" y2="56" stroke="#c2423b" stroke-width="1.7" stroke-dasharray="3,3"/>
+              <line x1="138" y1="52" x2="144" y2="75" stroke="#e7c67d" stroke-width="1.3" stroke-dasharray="2,2"/>
+              <text x="148" y="66" fill="#e7c67d" font-size="8">δ</text>
+
+              <text x="14" y="164" fill="#b6a893" font-size="7.8">Si δ &gt; r_cuerpo, la recta de B pasa libre sin impacto directo en el eje</text>
+            </svg>
+            <figcaption class="diagram-caption">
+              Salida angular $\alpha$ desde el diámetro común y margen perpendicular $\delta$ respecto a la línea de amenaza rival.
+              <span class="doc-credit">Modelo geométrico sobre tratados de Verdadera Destreza (Carranza, Pacheco, Thibault, Rada).</span>
+            </figcaption>
+          </figure>
+
+          <div class="math-dual-box">
+            <div class="math-formula">
+              $$d' = \sqrt{(d - \Delta s \cos\alpha)^2 + (\Delta s \sin\alpha)^2} \quad \text{y} \quad \delta > r_{\text{cuerpo}}$$
+            </div>
+            <div class="math-plain">
+              <strong>En lenguaje fácil:</strong> Imagina una cuerda tensa entre tú y tu rival ($d$). Si das un paso diagonal ($\Delta s$) abriéndote un poco hacia un lado (ángulo $\alpha$), te acercas casi lo mismo que yendo de frente, pero sacas tu pecho del camino de su espada. Si la separación lateral ($\delta$) es mayor que el ancho de tu torso ($r_{\text{cuerpo}}$), su estocada pasa de largo por el aire mientras tú quedas en ángulo para responder.
+            </div>
+          </div>
+        </article>
+
+        <!-- BLOQUE B: Mecánica de palancas, tercios de hoja y momento -->
+        <article class="card">
+          <div class="card-header">
+            <div class="card-header-top">
+              <span class="badge steel">Estática y Momentos</span>
+              <span class="badge">Fuerte vs. Débil</span>
+            </div>
+            <h3>2. Mecánica de Palanca y Momentos en la Hoja</h3>
+          </div>
+          <p>En la Destreza española (<em>grados de fuerza</em>), en la escuela alemana (<span lang="de"><em>Fühlen / Winden</em></span>) y en la italiana (<span lang="it"><em>legare</em></span>), la espada funciona como una palanca. Lo que importa no es quién tiene más fuerza en el brazo, sino <strong>en qué punto de la hoja se tocan las dos espadas</strong> ($C$).</p>
+
+          <figure class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Eje de contacto C · Brazos de palanca</span>
+              <span class="body-legend"><strong>x_A</strong> Fuerte A · <strong>x_B</strong> Débil B · <strong>τ</strong> Torque/Giro</span>
+            </div>
+            <svg width="360" height="178" viewBox="0 0 360 178" role="img" aria-label="Diagrama mecánico de palanca entre la hoja de A con brazo corto x_A y la hoja de B con brazo largo x_B en el punto de contacto C">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.4" font-weight="bold">PALANCA EN EL CONTACTO C: BRAZO CORTO (x_A) VS. LARGO (x_B)</text>
+              <circle cx="38" cy="78" r="6" fill="#e7c67d"/>
+              <text x="20" y="98" fill="#e7c67d" font-size="7.8">Guarda A</text>
+              <line x1="38" y1="78" x2="210" y2="54" stroke="#e7c67d" stroke-width="2.6"/>
+              <text x="182" y="46" fill="#e7c67d" font-size="7.8">Punta A</text>
+
+              <circle cx="316" cy="112" r="6" fill="#c2423b"/>
+              <text x="292" y="132" fill="#f3a49f" font-size="7.8">Guarda B</text>
+              <line x1="316" y1="112" x2="96" y2="34" stroke="#c2423b" stroke-width="2.2"/>
+              <text x="72" y="28" fill="#f3a49f" font-size="7.8">Punta B (débil)</text>
+
+              <circle cx="152" cy="54" r="5.5" fill="#53d8fb" class="anim-pulse"/>
+              <text x="148" y="44" fill="#53d8fb" font-size="8.5" font-weight="bold">C</text>
+
+              <line x1="38" y1="114" x2="152" y2="114" stroke="#e7c67d" stroke-width="1.3" stroke-dasharray="3,2"/>
+              <text x="82" y="126" fill="#e7c67d" font-size="7.8">x_A (fuerte)</text>
+
+              <line x1="152" y1="142" x2="316" y2="142" stroke="#f3a49f" stroke-width="1.3" stroke-dasharray="3,2"/>
+              <text x="208" y="154" fill="#f3a49f" font-size="7.8">x_B (más largo → mayor brazo)</text>
+
+              <text x="14" y="170" fill="#b6a893" font-size="7.8">Si x_A &lt; x_B, A ejerce mayor par en C para desviar la punta lejana de B</text>
+            </svg>
+            <figcaption class="diagram-caption">
+              Relación de brazos de palanca respecto al punto de contacto $C$: tomar cerca de la propia guarda ($x_A$ pequeño) y lejos de la guarda rival ($x_B$ grande) maximiza el control.
+              <span class="doc-credit">Análisis estático de palanca en hojas de espada (Destreza y cruce de hojas).</span>
+            </figcaption>
+          </figure>
+
+          <div class="math-dual-box">
+            <div class="math-formula">
+              $$\tau_A = x_A F_n \sin\gamma \quad \text{con ventaja cuando} \quad x_A < x_B$$
+            </div>
+            <div class="math-plain">
+              <strong>En lenguaje fácil:</strong> Es exactamente igual que abrir una puerta empujando cerca del pomo o cerca de las bisagras. La distancia desde tu mano al punto de choque ($x_A$) es tu palanca: si contactas con la parte de tu espada cercana a tu mano (el <em>fuerte</em>, $x_A$ corto) contra la parte cercana a la punta de tu rival (su <em>débil</em>, $x_B$ largo), puedes apartar su espada con un movimiento mínimo de muñeca, aunque él sea mucho más fuerte que tú.
+            </div>
+          </div>
+        </article>
+
+        <!-- BLOQUE C: Cinemática espacial 3D, planos de corte y estocada -->
+        <article class="card">
+          <div class="card-header">
+            <div class="card-header-top">
+              <span class="badge crimson">Cinemática 3D · $\mathbb{R}^3$</span>
+              <span class="badge">Planos de Corte y Estocada</span>
+            </div>
+            <h3>3. Trayectorias en $\mathbb{R}^3$: Estocada Recta, Tajo/Revés y Cavazione</h3>
+          </div>
+          <p>En el espacio real (largo, ancho y alto $z$), cada tipo de ataque dibuja una forma geométrica distinta: la estocada viaja en línea recta, el tajo o revés dibuja un arco circular, y la <em>cavazione</em> (pase por debajo) esquiva la espada rival bajando y subiendo en altura ($z$).</p>
+
+          <figure class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Perfil / Espacio (x, z) · $\mathbb{R}^3$</span>
+              <span class="body-legend"><strong>r_e(t)</strong> Recta · <strong>ℓ</strong> Arco de corte · <strong>z</strong> Altura</span>
+            </div>
+            <svg width="360" height="178" viewBox="0 0 360 178" role="img" aria-label="Diagrama tridimensional de trayectorias: estocada lineal r_e(t), corte circular en arco ell y pase por debajo cavazione en altura z">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.4" font-weight="bold">ESPACIO 3D: LÍNEA RECTA, ARCO DE CORTE (ℓ) Y CAVAZIONE EN z</text>
+              <line x1="36" y1="146" x2="334" y2="146" stroke="#8c6d46" stroke-width="1.3"/>
+              <line x1="36" y1="146" x2="36" y2="26" stroke="#8c6d46" stroke-width="1.3"/>
+              <text x="320" y="158" fill="#b6a893" font-size="7.8">x (alcance)</text>
+              <text x="14" y="34" fill="#b6a893" font-size="7.8">z (alto)</text>
+
+              <circle cx="62" cy="84" r="5" fill="#e7c67d"/>
+              <text x="46" y="76" fill="#e7c67d" font-size="7.8">Guardia</text>
+              <circle cx="294" cy="78" r="5" fill="#c2423b" class="anim-pulse"/>
+              <text x="278" y="68" fill="#f3a49f" font-size="7.8">Blanco</text>
+
+              <line x1="62" y1="84" x2="294" y2="78" stroke="#53d8fb" stroke-width="2.1" class="anim-thrust"/>
+              <text x="148" y="72" fill="#53d8fb" font-size="7.8">Estocada: r_e(t) directa</text>
+
+              <path d="M84,34 A118,54 0 0,1 286,96" fill="none" stroke="#e7c67d" stroke-width="2" stroke-dasharray="4,2" class="anim-dash"/>
+              <text x="164" y="36" fill="#e7c67d" font-size="7.8">Corte: arco ℓ = r_g · Δψ</text>
+
+              <line x1="184" y1="48" x2="184" y2="96" stroke="#c2423b" stroke-width="2.2"/>
+              <text x="188" y="56" fill="#f3a49f" font-size="7.5">Hoja/parada</text>
+              <path d="M74,94 Q184,138 290,82" fill="none" stroke="#cfd8e0" stroke-width="1.8" stroke-dasharray="3,2"/>
+              <text x="122" y="132" fill="#cfd8e0" font-size="7.8">Cavazione (pasa bajo z)</text>
+            </svg>
+            <figcaption class="diagram-caption">
+              Comparación geométrica de trayectorias en el espacio: estocada directa, recorrido circular $\ell = r_g \Delta\psi$ y elusión por debajo en altura $z$.
+              <span class="doc-credit">Cinemática espacial aplicada (Agrippa, Di Grassi, Capoferro y Destreza).</span>
+            </figcaption>
+          </figure>
+
+          <div class="math-dual-box">
+            <div class="math-formula">
+              $$t_{\text{recta}} = \frac{s}{v} \quad \text{frente a} \quad s_{\text{curva}} = \int \|\mathbf{v}(t)\|\,dt \quad (\text{arco } \ell = r_g \Delta\psi)$$
+            </div>
+            <div class="math-plain">
+              <strong>En lenguaje fácil:</strong> El tiempo que tarda tu golpe ($t$) es la distancia que recorre la punta dividida entre su velocidad ($v$). Una estocada va en línea recta ($s$), así que recorre el camino más corto y llega antes. Un tajo o corte dibuja una curva ($\ell = r_g \Delta\psi$, el radio del giro por el ángulo abierto): tiene más recorrido y tarda un poco más, pero barre con el filo un espacio amplio. La <em>cavazione</em> hace una pequeña «U» por debajo de la hoja enemiga para esquivarla sin dar un rodeo grande.
+            </div>
+          </div>
+        </article>
+
+        <!-- BLOQUE D: Cono de amenaza, ángulo sólido/sector y tiempo de llegada (tau) -->
+        <article class="card">
+          <div class="card-header">
+            <div class="card-header-top">
+              <span class="badge steel">Tiempo, Alcance y Sector</span>
+              <span class="badge">Ventana de Oportunidad</span>
+            </div>
+            <h3>4. Alcance Efectivo, Sector Angular y Ventana Temporal</h3>
+          </div>
+          <p>En la tratadística antigua, la <strong>medida</strong> y el <strong>tiempo</strong> determinan si un ataque es seguro: no basta con tener una espada larga si la llevas demasiado levantada o si entras cuando el rival tiene tiempo de cerrar la línea.</p>
+
+          <figure class="diagram-box">
+            <div class="diagram-meta-bar">
+              <span class="view-tag">Sector angular · Alcance y tiempo</span>
+              <span class="body-legend"><strong>R_max</strong> Alcance · <strong>θ_s</strong> Sector · <strong>Δt</strong> Margen</span>
+            </div>
+            <svg width="360" height="178" viewBox="0 0 360 178" role="img" aria-label="Diagrama de sector angular de amenaza con radio máximo R_max, ángulo de sector theta_s y punto de intercepción">
+              <text x="12" y="14" fill="#e7c67d" font-size="8.4" font-weight="bold">SECTOR DE AMENAZA (R_max, θ_s) Y PUNTO DE CONTACTO</text>
+              <circle cx="64" cy="96" r="5" fill="#e7c67d"/>
+              <text x="38" y="100" fill="#e7c67d" font-size="8">O</text>
+              <path d="M64,96 L278,44 A220,220 0 0,1 278,148 Z" fill="rgba(200, 157, 76, 0.11)" stroke="#c89d4c" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="64" y1="96" x2="296" y2="96" stroke="#e7c67d" stroke-width="1.2" stroke-dasharray="2,2"/>
+              <text x="166" y="110" fill="#e7c67d" font-size="7.8">Alcance R_max = d_paso + L_arma</text>
+              <path d="M114,84 A52,52 0 0,1 114,108" fill="none" stroke="#53d8fb" stroke-width="1.8"/>
+              <text x="120" y="99" fill="#53d8fb" font-size="8.2">θ_s</text>
+
+              <circle cx="242" cy="74" r="5" fill="#c2423b" class="anim-pulse"/>
+              <text x="248" y="72" fill="#f3a49f" font-size="7.8">Blanco</text>
+              <line x1="64" y1="96" x2="242" y2="74" stroke="#53d8fb" stroke-width="2.1" class="anim-dash"/>
+
+              <text x="14" y="166" fill="#b6a893" font-size="7.8">Entrar en R_max dentro de θ_s con t_atk &lt; t_def define la treta limpia</text>
+            </svg>
+            <figcaption class="diagram-caption">
+              Dominio geométrico-temporal: alcance máximo $R_{\max}$ en función del paso y longitud de hoja, sector $\theta_s$ y margen temporal.
+              <span class="doc-credit">Síntesis geométrico-temporal (Agrippa, Di Grassi, Silver y Verdadera Destreza).</span>
+            </figcaption>
+          </figure>
+
+          <div class="math-dual-box">
+            <div class="math-formula">
+              $$R_{\max} = \Delta x_{\text{paso}} + L_{\text{brazo+hoja}}\cos\phi \quad \text{y} \quad t_{\text{atk}} < t_{\text{def}}$$
+            </div>
+            <div class="math-plain">
+              <strong>En lenguaje fácil:</strong> Tu alcance real ($R_{\max}$) es la suma de lo que avanzan tus pies ($\Delta x_{\text{paso}}$) más la longitud efectiva de tu brazo y espada proyectada hacia delante ($L_{\text{brazo+hoja}}\cos\phi$). Si llevas la punta muy apuntada hacia el techo o el suelo (ángulo $\phi$ grande), tu espada «encoge» hacia delante y pierdes alcance. Para tocar sin ser tocado, tu ataque debe tardar menos ($t_{\text{atk}}$) de lo que tarda el rival en reaccionar y tapar el hueco ($t_{\text{def}}$).
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- TABLA RESUMEN DE MODELOS GEOMÉTRICOS (FORMATO SOLICITADO CON ECUACIÓN + LENGUAJE FÁCIL) -->
+      <h3 class="sub-heading"><span>6. Cuadro Sintético: Ecuaciones y Explicación en Lenguaje Sencillo</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fenómeno / Principio</th>
+              <th>Referencia en tratados históricos</th>
+              <th>Modelo geométrico / mecánico moderno y explicación fácil</th>
+              <th>Supuestos y límites del modelo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Desplazamiento lateral y cambio de distancia</strong></td>
+              <td>Carranza (1582), Pacheco (1600), Rada (1695–1705): <em>ángulos, líneas transversales y ganancia de grados</em>.</td>
+              <td>
+                <div class="eq-cell"><strong>Ley del coseno en el plano:</strong><br>$$d' = \sqrt{(d - \Delta s \cos\alpha)^2 + (\Delta s \sin\alpha)^2}$$</div>
+                <div class="plain-cell"><strong>En lenguaje fácil:</strong> Si estás a distancia $d$ de tu rival y das un paso diagonal ($\Delta s$) desviándote un ángulo $\alpha$ hacia un lado, te acercas casi igual que yendo recto, pero sales del camino frontal de su espada y cambias el ángulo de combate.</div>
+              </td>
+              <td>Oponente estático en el origen; $\Delta s$ es desplazamiento efectivo del centro/referencia; $\alpha$ es ángulo respecto a la línea frontal.</td>
+            </tr>
+            <tr>
+              <td><strong>Alcance máximo efectivo</strong></td>
+              <td>Thibault (1628) y Pacheco: relaciones de medida/proporción entre paso, tronco, brazo y arma.</td>
+              <td>
+                <div class="eq-cell"><strong>Proyección horizontal:</strong><br>$$R_{\max} = \Delta x_{\text{paso}} + L_{\text{brazo+hoja}}\cos\phi$$</div>
+                <div class="plain-cell"><strong>En lenguaje fácil:</strong> Tu alcance real hacia delante es lo que avanzas con el paso ($\Delta x_{\text{paso}}$) más el largo de tu brazo y espada proyectados en horizontal ($L_{\text{brazo+hoja}}\cos\phi$). Cuanto más inclinada hacia arriba o abajo esté la hoja ($\phi$), menos distancia horizontal cubre.</div>
+              </td>
+              <td>Asume postura y elevación $\phi$ constantes; ignora flexión dinámica de muñeca/codo o inercia de estocada.</td>
+            </tr>
+            <tr>
+              <td><strong>Desvío de hoja y ventaja de palanca</strong></td>
+              <td>Destreza (<em>fuerte vs. débil</em>); tradiciones alemana/italiana (<span lang="de"><em>Winden</em></span> / <span lang="it"><em>legare</em></span>).</td>
+              <td>
+                <div class="eq-cell"><strong>Torque / momento respecto al punto de apoyo $A$:</strong><br>$$\tau_A = x_A F_n \sin\gamma$$</div>
+                <div class="plain-cell"><strong>En lenguaje fácil:</strong> La fuerza de giro ($\tau_A$) depende de lo lejos que esté el choque de tu mano ($x_A$). Si bloqueas con la parte de tu hoja más cercana a tu empuñadura (<em>fuerte</em>, $x_A$ pequeño) sobre la punta de tu rival (<em>débil</em>), desvías su arma sin apenas esfuerzo.</div>
+              </td>
+              <td>Trata la hoja como sólido rígido y el contacto como puntual; no incluye fricción dinámica ni vibración de la hoja.</td>
+            </tr>
+            <tr>
+              <td><strong>Recta vs. arco / trayectoria</strong></td>
+              <td>Agrippa (1553), Di Grassi (1570): comparación entre línea recta y movimientos curvos/angulares.</td>
+              <td>
+                <div class="eq-cell"><strong>Cinemática comparada:</strong><br>$$t_{\text{recta}} = \frac{s}{v} \quad \text{frente a} \quad s_{\text{curva}} = \int \|\mathbf{v}(t)\|\,dt$$</div>
+                <div class="plain-cell"><strong>En lenguaje fácil:</strong> El tiempo de un ataque es distancia entre velocidad. Una estocada recta recorre la distancia mínima ($s$) y llega antes; un corte curvo recorre todo el arco ($s_{\text{curva}}$), así que tarda más pero barre una trayectoria amplia con el filo.</div>
+              </td>
+              <td>Depende de perfiles de aceleración reales, límites neuromusculares y no solo de longitud geométrica.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- FOLIO IV: MUJERES Y MAESTRAS -->
