@@ -8,6 +8,85 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+
+.alpha-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.9rem 0 1rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--vellum-mid);
+  border: 1px solid var(--ink-border);
+  border-radius: 4px;
+  align-items: center;
+}
+
+.alpha-btn {
+  background: var(--vellum-card);
+  border: 1px solid var(--ink-border);
+  color: var(--parchment-muted);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.38rem 0.62rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-width: 32px;
+  text-align: center;
+}
+
+.alpha-btn:hover:not(:disabled) {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  background: rgba(200, 157, 76, 0.12);
+}
+
+.alpha-btn.active {
+  background: linear-gradient(180deg, rgba(200, 157, 76, 0.24), rgba(142, 41, 36, 0.18));
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.alpha-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.glossary-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.84rem;
+  color: var(--parchment-muted);
+}
+
+.folio-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 3px;
+  background: rgba(200, 157, 76, 0.1);
+  border: 1px solid rgba(200, 157, 76, 0.32);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.folio-ref-pill:hover {
+  background: rgba(200, 157, 76, 0.22);
+  border-color: var(--gold-bright);
+}
+
+
     :root {
       --vellum-dark: #14100c;
       --vellum-mid: #1c1611;
@@ -1036,6 +1115,7 @@
       <button class="tab-btn" data-tab="mujeres">Folio IV · Mujeres y Maestras</button>
       <button class="tab-btn" data-tab="descartes">Folio V · Análisis Cartesiano - Hipótesis Descartes</button>
        <button class="tab-btn" data-tab="referencias">Folio VI · Fuentes</button>
+ <button class="tab-btn" data-tab="glosario">Folio VII · Glosario</button>
     </div>
   </nav>
 
@@ -3292,8 +3372,47 @@
         </table>
       </div>
     </section>
+<!-- FOLIO VII: GLOSARIO DE TÉRMINOS -->
+<section id="glosario" class="section" aria-labelledby="folio7-title">
+  <div class="folio-heading">
+    <h2 id="folio7-title" class="section-title">Glosario de Términos de Esgrima Antigua</h2>
+    <p class="section-desc">Léxico técnico multilingüe de las tradiciones europeas e ibéricas: navegación alfabética instantánea, búsqueda por término o definición, filtro por tradición/idioma y remisión directa a los folios del Codex.</p>
+  </div>
 
-    
+  <div class="note-banner">
+    <strong>Cómo consultar el glosario:</strong> Cada ficha recoge el <strong>término original</strong> con su etiqueta de idioma, la <strong>escuela o tradición</strong>, una <strong>definición clara e históricamente rigurosa</strong> y un enlace directo al <strong>Folio relacionado</strong> para ver esquemas, tratados o contexto doctrinal.
+  </div>
+
+  <div class="filters">
+    <input type="text" id="search-glossary" placeholder="Buscar término original, definición, escuela o folio (p. ej. Fühlen, Cavazione, Atajo)..." style="min-width:300px; flex:1;">
+    <select id="filter-glossary-lang" aria-label="Filtrar por tradición o idioma">
+      <option value="all">Todas las tradiciones e idiomas</option>
+      <option value="Español (Destreza)">Español (Destreza)</option>
+      <option value="Alemán">Alemán</option>
+      <option value="Italiano">Italiano</option>
+      <option value="Francés">Francés</option>
+      <option value="Inglés">Inglés</option>
+      <option value="Portugués/Ibérico">Portugués/Ibérico</option>
+    </select>
+    <select id="filter-glossary-folio" aria-label="Filtrar por folio relacionado">
+      <option value="all">Todos los folios relacionados</option>
+      <option value="Folio I">Folio I · Escuelas y Tratados</option>
+      <option value="Folio II">Folio II · Guardias y Movimientos</option>
+      <option value="Folio III">Folio III · Geometría y Tretas</option>
+      <option value="Folio IV">Folio IV · Mujeres y Maestras</option>
+      <option value="Folio V">Folio V · Análisis Cartesiano</option>
+    </select>
+  </div>
+
+  <div class="alpha-bar" id="glossary-alpha-bar" role="navigation" aria-label="Navegación alfabética del glosario"></div>
+
+  <div class="glossary-meta-strip">
+    <span id="glossary-count-label">Mostrando términos del glosario</span>
+    <button type="button" class="sim-btn" id="reset-glossary-btn" style="padding:0.35rem 0.75rem; font-size:0.78rem;">Restablecer filtros</button>
+  </div>
+
+  <div class="grid-3" id="glossary-grid"></div>
+</section>    
 
   </main>
 
@@ -4042,6 +4161,185 @@
 
     [searchRef, filterRefCountry, filterRefSchool, filterRefType].forEach(el => el.addEventListener("input", renderReferences));
     renderReferences();
+
+const GLOSSARY_DATA = [
+      { term: "Absetzen", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Döbringer)", folio: "Folio II", def: "Desplazamiento o desvío del ataque rival mediante un golpe o movimiento angular en el cruce para apartar su hoja y abrir una línea de golpe." },
+      { term: "Alber", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Meyer)", folio: "Folio II", def: "Guardia baja con la punta de la espada dirigida hacia el suelo o hacia delante, usada para incitar movimientos o encadenar respuestas rápidas." },
+      { term: "Armizare", lang: "Italiano", school: "Escuela Italiana (Fiore / Vadi / Monte)", folio: "Folio I", def: "Término renacentista italiano para el arte del combate armado y desarmado, que integra lucha, daga, espada, armas de asta y combate a caballo o con armadura." },
+      { term: "Atajo", lang: "Español (Destreza)", school: "Verdadera Destreza (Carranza / Pacheco / Rada)", folio: "Folio III", def: "Acción de tomar y sujetar la espada contraria —cargando el propio fuerte o medio sobre el débil rival— para limitar su capacidad ofensiva y ganar ángulo." },
+      { term: "Cavazione", lang: "Italiano", school: "Escuela Italiana (Marozzo / Capoferro)", folio: "Folio III", def: "Movimiento por el que se libera la punta de la hoja contraria pasándola por debajo o alrededor de ella para buscar una línea descubierta." },
+      { term: "Círculo Común", lang: "Español (Destreza)", school: "Verdadera Destreza (Carranza / Pacheco / Thibault)", folio: "Folio III", def: "Figura geométrica de referencia trazada sobre el suelo entre dos contendientes, sobre la que se analizan diámetros, cuerdas, ángulos y compases." },
+      { term: "Compás", lang: "Español (Destreza)", school: "Verdadera Destreza (Pacheco / Etenhard / Rada)", folio: "Folio III", def: "Desplazamiento medido de pies y cuerpo (recto, extraño, de trepidación, transversal, curvo o mixto) para regular distancia, ángulo y exposición." },
+      { term: "Conclusión", lang: "Español (Destreza)", school: "Verdadera Destreza (Pacheco / Rada)", folio: "Folio III", def: "Conjunto de movimientos en corta distancia orientados a sujetar el arma o el brazo del adversario y controlar su cuerpo para desarmar o rematar." },
+      { term: "Custodiae", lang: "Latín", school: "Escuela Alemana / Manuscrito Latino del MS I.33 (c. 1300–1320)", folio: "Folio II", def: "Término latino empleado en el MS I.33 para designar las guardias fundamentales de espada y broquel (Primera, Segunda, Tercera, Cuarta, Quinta, Sexta y Séptima custodia) que organizan la defensa y el ataque." },
+      { term: "Débil (o Flaco)", lang: "Español (Destreza)", school: "Verdadera Destreza", folio: "Folio III", def: "Sección de la hoja más próxima a la punta, con menor brazo de palanca frente a la mano que empuña y, por tanto, más susceptible de ser desviada por el fuerte." },
+      { term: "Desvío", lang: "Español (Destreza)", school: "Verdadera Destreza (Las 4 Tretas Generales)", folio: "Folio III", def: "Una de las cuatro tretas generales: apartar o desviar la espada o la amenaza del adversario hacia un lado para abrir su línea y facilitar el propio ataque." },
+      { term: "Diversión", lang: "Español (Destreza)", school: "Verdadera Destreza (Las 4 Tretas Generales)", folio: "Folio III", def: "Treta general consistente en dirigir la atención o la amenaza hacia un punto para inducir al contrario a cubrirse allí y dejar abierta otra línea." },
+      { term: "Durchwechseln", lang: "Alemán", school: "Escuela Alemana (Liechtenauer)", folio: "Folio II", def: "Cambio rápido de lado —habitualmente por debajo o alrededor de la hoja del rival al sentir resistencia en el cruce— para atacar por el lado opuesto evitando forcejear de frente." },
+      { term: "Fente", lang: "Francés", school: "Escuela Francesa / Transición de Ropera y Espadín", folio: "Folio IV", def: "Fondo o estocada profunda con avance de la pierna adelantada y extensión del brazo armado para ganar alcance manteniendo la guardia trasera firme." },
+      { term: "Frauenkampf", lang: "Alemán", school: "Escuela Alemana (Talhoffer / Kal, s. XV)", folio: "Folio IV", def: "Duelo judicial codificado en los manuscritos alemanes del siglo XV entre un hombre situado dentro de un hoyo con maza y una mujer fuera con piedra envuelta en velo." },
+      { term: "Fühlen", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Döbringer)", folio: "Folio I", def: "Sentir o leer a través del tacto en las manos y la hoja la presión, dirección y resistencia del hierro rival durante el cruce (Indes)." },
+      { term: "Fuerte", lang: "Español (Destreza)", school: "Verdadera Destreza", folio: "Folio III", def: "Parte de la hoja más cercana a la guarnición, dotada de mayor ventaja mecánica de palanca para sujetar, oponer o desviar el débil contrario." },
+      { term: "Grande Écurie", lang: "Francés", school: "Escuela Francesa (Versalles / Corte)", folio: "Folio IV", def: "Caballeriza mayor e institución cortesana de la monarquía francesa donde se formaba a nobles y pajes en equitación, artes ecuestres y ejercicios caballerescos en los siglos XVII y XVIII." },
+      { term: "Guard", lang: "Inglés", school: "Escuela Inglesa (Silver / Swetnam)", folio: "Folio II", def: "Postura corporal y de arma que protege las líneas vitales, conserva el equilibrio y permite medir la distancia y responder con seguridad." },
+      { term: "Imbroccata", lang: "Italiano", school: "Escuela Italiana (Marozzo / Di Grassi / Capoferro)", folio: "Folio II", def: "Estocada lanzada desde arriba o con la mano en pronación/alta trayectoria descendente para superar defensas bajas o medias." },
+      { term: "Indes", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Döbringer)", folio: "Folio I", def: "Uno de los tres tiempos fundamentales: la acción que ocurre simultáneamente o dentro del cruce/encuentro de hojas, donde opera el Fühlen." },
+      { term: "Krumphau", lang: "Alemán", school: "Escuela Alemana (Golpes Maestros)", folio: "Folio II", def: "Uno de los cinco golpes maestros ('golpe torcido o curvo'), ejecutado con frecuencia cruzando los brazos y golpeando con el filo corto (kurze Schneide) o la punta para romper guardias adelantadas o golpear manos y cabeza." },
+      { term: "Legare", lang: "Italiano", school: "Escuela Italiana (Scherma)", folio: "Folio III", def: "Acción de 'atar' o someter la hoja del adversario mediante presión y ángulo de la propia espada para impedir que ataque libremente." },
+      { term: "Measure", lang: "Inglés", school: "Escuela Inglesa (Silver / Swetnam)", folio: "Folio III", def: "Distancia relativa entre los tiradores determinada por el largo del arma, el paso y la postura, clave para juzgar si un ataque alcanza a salvo." },
+      { term: "Medio de Proporción", lang: "Español (Destreza)", school: "Verdadera Destreza", folio: "Folio III", def: "Distancia en la que el diestro puede observar, perfilar y preparar el compás sin estar aún expuesto a un alcance inmediato decisivo." },
+      { term: "Medio Proporcionado", lang: "Español (Destreza)", school: "Verdadera Destreza", folio: "Folio III", def: "Distancia efectiva en la que, mediante el compás adecuado, la propia espada alcanza al rival para herir, atajar o concluir." },
+      { term: "Montante", lang: "Portugués/Ibérico", school: "Escuela Portuguesa e Ibérica (Godinho / Figueiredo)", folio: "Folio I", def: "Gran espada de dos manos regulada en tratados portugueses e ibéricos mediante reglas de guardias, barridos y cortes para controlar espacio o varios rivales." },
+      { term: "Nach", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Döbringer)", folio: "Folio I", def: "Tiempo de reacción o seguimiento posterior a la iniciativa del rival, en el que se defiende y contraataca aprovechando su movimiento." },
+      { term: "Ochs", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Meyer)", folio: "Folio II", def: "Guardia con las manos elevadas cerca de la frente y la punta proyectada hacia el adversario, cubriendo la línea superior." },
+      { term: "Oposición", lang: "Español (Destreza)", school: "Verdadera Destreza (Las 4 Tretas Generales)", folio: "Folio III", def: "Treta general que consiste en interponer la propia espada o defensa en la línea de ataque contraria para detener o desviar el golpe." },
+      { term: "Parry", lang: "Inglés", school: "Escuela Inglesa (Swetnam / Tradición General)", folio: "Folio II", def: "Acción defensiva de bloquear o desviar el arma ofensiva del adversario con la hoja, mano secundaria o postura." },
+      { term: "Pflug", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Meyer)", folio: "Folio II", def: "Guardia baja con las manos a la altura de la cadera y la punta adelantada hacia el rival, desde la que se estoca o se golpea hacia arriba." },
+      { term: "Posta di Donna", lang: "Italiano", school: "Escuela Italiana (Fiore / Marozzo)", folio: "Folio II", def: "Guardia lateral clásica de la tradición italiana con la espada apoyada hacia el costado o cadera, dispuesta para cortes ascendentes o tajos." },
+      { term: "Proportion", lang: "Inglés", school: "Escuela Inglesa (George Silver, 1599)", folio: "Folio I", def: "Relación armónica y práctica entre la longitud del arma, la estatura y fuerza del tirador, el paso y la defensa." },
+      { term: "Regra do Montante", lang: "Portugués", school: "Escuela Portuguesa (Godinho, 1599; Figueiredo, 1628/1651)", folio: "Folio I", def: "Cada una de las reglas codificadas en la tratadística portuguesa para encadenar barridos, guardias y cortes del montante según la situación táctica." },
+      { term: "Revés", lang: "Español (Destreza)", school: "Verdadera Destreza (Las 3 Tretas Particulares)", folio: "Folio III", def: "Golpe de corte ejecutado en trayectoria inversa o por el lado opuesto al tajo para cambiar de línea o aprovechar una abertura lateral." },
+      { term: "Riposte", lang: "Francés", school: "Escuela Francesa", folio: "Folio IV", def: "Respuesta ofensiva inmediata —habitualmente de punta— lanzada tras haber parado o desviado el ataque del adversario." },
+      { term: "Scheitelhau", lang: "Alemán", school: "Escuela Alemana (Golpes Maestros)", folio: "Folio II", def: "Uno de los cinco golpes maestros ('golpe a la coronilla'), lanzado desde lo alto hacia abajo para romper guardias altas o centrales." },
+      { term: "Schielhau", lang: "Alemán", school: "Escuela Alemana (Golpes Maestros)", folio: "Folio II", def: "Uno de los cinco golpes maestros ('golpe bizco' o de ángulo cruzado), que aparenta un corte amplio con filo largo pero impacta con el filo corto (kurze Schneide) en trayectoria diagonal/descendente hacia una abertura." },
+      { term: "Tajo", lang: "Español (Destreza)", school: "Verdadera Destreza (Las 3 Tretas Particulares)", folio: "Folio III", def: "Golpe de corte descendente (por lo común de derecha a izquierda del diestro) ejecutado con el filo principal y coordinación del compás." },
+      { term: "Tempo", lang: "Italiano", school: "Escuela Italiana (Agrippa / Di Grassi / Capoferro)", folio: "Folio III", def: "Duración y oportunidad de un movimiento en combate —el tiempo que tarda en ejecutarse una acción—; entrar 'a tempo' significa alcanzar el blanco antes de que el rival cierre su línea." },
+      { term: "Treta Vulgar", lang: "Español (Destreza)", school: "Tradición Ibérica / Polémica de Destreza (Cruzado y Peralta, 1702)", folio: "Folio I", def: "Acción o ardid propio de la esgrima común o no sistemática criticado por los tratados de Verdadera Destreza por fiar el éxito al engaño o la ligereza sin base geométrica." },
+      { term: "Vor", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Döbringer)", folio: "Folio I", def: "Tiempo de iniciativa o delantera en el que el tirador obliga al adversario a reaccionar a su ataque o amenaza en lugar de actuar libremente." },
+      { term: "Vom Tag", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Meyer)", folio: "Folio II", def: "Guardia alta ('desde el día' / sobre el hombro o cabeza) desde la que se proyectan tajos y golpes maestros descendentes con potencia." },
+      { term: "Winden", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Meyer)", folio: "Folio II", def: "Giro o torsión de la hoja y las manos durante el contacto (Indes) para dirigir la punta o el filo hacia una abertura sin romper el vínculo." },
+      { term: "Zornhau", lang: "Alemán", school: "Escuela Alemana (Golpes Maestros)", folio: "Folio II", def: "Uno de los cinco golpes maestros ('golpe de ira'), golpe diagonal descendente con el filo largo que disputa el Vor y rompe guardias altas." },
+      { term: "Zwerchhau", lang: "Alemán", school: "Escuela Alemana (Golpes Maestros)", folio: "Folio II", def: "Uno de los cinco golpes maestros ('golpe transversal'), ejecutado en corte o arco horizontal con giro de muñecas/filos para desbaratar guardias altas o centrales como Vom Tag, Ochs o Pflug." }
+    ];
+
+const GLOSSARY_ALPHABET = ["Todas", "A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M", "N", "O", "P", "R", "S", "T", "V", "W", "Z"];
+
+const FOLIO_TAB_MAP = {
+  "Folio I": "escuelas-tratados",
+  "Folio II": "guardias",
+  "Folio III": "principios",
+  "Folio IV": "mujeres",
+  "Folio V": "descartes",
+  "Folio VI": "referencias"
+};
+
+let activeGlossaryLetter = "Todas";
+
+function normalizeInitial(termStr) {
+  const clean = (termStr || "").trim().toUpperCase();
+  if (!clean) return "";
+  const first = clean[0];
+  const mapAccents = { "Á": "A", "É": "E", "Í": "I", "Ó": "O", "Ú": "U", "Ü": "U" };
+  return mapAccents[first] || first;
+}
+
+function getGlossaryFilteredBase() {
+  const q = (document.getElementById("search-glossary")?.value || "").toLowerCase().trim();
+  const lang = document.getElementById("filter-glossary-lang")?.value || "all";
+  const folio = document.getElementById("filter-glossary-folio")?.value || "all";
+
+  return GLOSSARY_DATA.filter(item => {
+    const matchLang = lang === "all" || item.lang === lang;
+    const matchFolio = folio === "all" || item.folio === folio;
+    const matchQuery = !q || `${item.term} ${item.lang} ${item.school} ${item.folio} ${item.def}`.toLowerCase().includes(q);
+    return matchLang && matchFolio && matchQuery;
+  });
+}
+
+function renderGlossaryAlphaBar(baseItems) {
+  const bar = document.getElementById("glossary-alpha-bar");
+  if (!bar) return;
+
+  const availableInitials = new Set(baseItems.map(item => normalizeInitial(item.term)));
+  if (activeGlossaryLetter !== "Todas" && !availableInitials.has(activeGlossaryLetter)) {
+    activeGlossaryLetter = "Todas";
+  }
+
+  bar.innerHTML = GLOSSARY_ALPHABET.map(letter => {
+    if (letter === "Todas") {
+      const isActive = activeGlossaryLetter === "Todas";
+      return `<button type="button" class="alpha-btn ${isActive ? "active" : ""}" data-letter="Todas">Todas</button>`;
+    }
+    const hasEntries = availableInitials.has(letter);
+    const isActive = activeGlossaryLetter === letter;
+    return `<button type="button" class="alpha-btn ${isActive ? "active" : ""}" data-letter="${letter}" ${hasEntries ? "" : "disabled"} aria-label="Filtrar por letra ${letter}">${letter}</button>`;
+  }).join("");
+
+  bar.querySelectorAll(".alpha-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      activeGlossaryLetter = btn.dataset.letter;
+      renderGlossary();
+    });
+  });
+}
+
+function renderGlossary() {
+  const baseItems = getGlossaryFilteredBase();
+  renderGlossaryAlphaBar(baseItems);
+
+  const finalItems = (activeGlossaryLetter === "Todas"
+    ? baseItems
+    : baseItems.filter(item => normalizeInitial(item.term) === activeGlossaryLetter)
+  ).slice().sort((a, b) => a.term.localeCompare(b.term, "es", { sensitivity: "base" }));
+
+  const grid = document.getElementById("glossary-grid");
+  const countLabel = document.getElementById("glossary-count-label");
+  if (!grid) return;
+
+  if (countLabel) {
+    const letterInfo = activeGlossaryLetter === "Todas" ? "todas las iniciales" : `inicial «${activeGlossaryLetter}»`;
+    countLabel.textContent = `Mostrando ${finalItems.length} de ${GLOSSARY_DATA.length} términos (${letterInfo})`;
+  }
+
+  if (!finalItems.length) {
+    grid.innerHTML = `<p style="color:var(--parchment-muted); grid-column: 1 / -1;">No se encontraron términos que coincidan con los filtros seleccionados.</p>`;
+    return;
+  }
+
+  grid.innerHTML = finalItems.map(item => {
+    const targetTab = FOLIO_TAB_MAP[item.folio] || "escuelas-tratados";
+    const isCrimson = item.lang === "Español (Destreza)" || item.lang === "Alemán";
+    return `
+      <article class="card">
+        <div class="card-header">
+          <div class="card-header-top">
+            <span class="badge ${isCrimson ? "crimson" : ""}">${item.lang}</span>
+            <span class="badge steel">${item.folio}</span>
+          </div>
+          <h3>${item.term}</h3>
+        </div>
+        <p style="font-size:0.84rem; color:var(--gold); margin-bottom:0.5rem;"><strong>Escuela / Tradición:</strong> <span style="color:var(--parchment-muted);">${item.school}</span></p>
+        <p>${item.def}</p>
+        <button type="button" class="folio-ref-pill" data-jump-folio="${targetTab}">Ver ${item.folio} →</button>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-jump-folio]").forEach(btn => {
+    btn.addEventListener("click", () => activateTab(btn.dataset.jumpFolio));
+  });
+}
+
+["search-glossary", "filter-glossary-lang", "filter-glossary-folio"].forEach(id => {
+  document.getElementById(id)?.addEventListener("input", renderGlossary);
+  document.getElementById(id)?.addEventListener("change", renderGlossary);
+});
+
+document.getElementById("reset-glossary-btn")?.addEventListener("click", () => {
+  const s = document.getElementById("search-glossary");
+  const l = document.getElementById("filter-glossary-lang");
+  const f = document.getElementById("filter-glossary-folio");
+  if (s) s.value = "";
+  if (l) l.value = "all";
+  if (f) f.value = "all";
+  activeGlossaryLetter = "Todas";
+  renderGlossary();
+});
+
+renderGlossary();
+
+
   </script>
 </body>
 </html>
