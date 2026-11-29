@@ -2802,6 +2802,7 @@
       </div>
     </section>
 <!-- FOLIO V: ANÁLISIS CARTESIANO DE LA ESGRIMA - HIPÓTESIS DESCARTES -->
+    <!-- FOLIO V: ANÁLISIS CARTESIANO DE LA ESGRIMA - HIPÓTESIS DESCARTES -->
     <section id="descartes" class="section" aria-labelledby="folio5-title">
       <div class="folio-heading">
         <h2 id="folio5-title" class="section-title">Análisis Cartesiano de la Esgrima — Hipótesis Descartes</h2>
@@ -2809,27 +2810,41 @@
       </div>
 
       <div class="note-banner">
-        <strong>Nota de rigor historiográfico y epistémico:</strong> El manuscrito juvenil de René Descartes sobre el arte de la esgrima (<em lang="fr">Traité de l'Escrime</em>, redactado hacia 1618–1619 y citado por sus primeros biógrafos como Adrien Baillet) <strong>no se conserva en la actualidad</strong>. Este folio separa con rigor: (1) los hechos biográficos y el contexto histórico documentado en Breda y las Provincias Unidas; (2) el entorno técnico de la geometría esgrimista de su tiempo (como Girard Thibault y la Destreza hispana); y (3) una <strong>reconstrucción hipotética</strong> fundamentada en su obra matemática y física posterior (<em lang="la">Regulae ad directionem ingenii</em>, <em lang="fr">La Géométrie</em>, <em lang="fr">La Dioptrique</em> y <em lang="la">Principia Philosophiae</em>).
+        <strong>Nota de rigor historiográfico y epistémico:</strong> El manuscrito juvenil de René Descartes sobre el arte de la esgrima (<em lang="fr">Traité de l'Escrime</em>, redactado hacia 1618–1619 y citado por sus primeros biógrafos como Adrien Baillet) <strong>no se conserva en la actualidad</strong>. Este folio separa con rigor: (1) los hechos biográficos y el contexto histórico documentado en Breda y las Provincias Unidas; (2) el entorno técnico de la geometría esgrimista de su tiempo (como Girard Thibault y la recepción hispano-flamenca); y (3) una <strong>reconstrucción hipotética</strong> fundamentada en su obra matemática, física y antropológica posterior (<em lang="la">Regulae ad directionem ingenii</em>, <em lang="fr">La Géométrie</em>, <em lang="fr">La Dioptrique</em>, <em lang="la">Principia Philosophiae</em> y <em lang="fr">Les Passions de l'Âme</em>).
+      </div>
+
+      <!-- SELECTOR EPISTÉMICO INTERACTIVO -->
+      <div class="sim-box" aria-labelledby="descartes-epistemic-title" style="margin-bottom:1.4rem;">
+        <h3 id="descartes-epistemic-title" style="font-family:var(--font-display); color:var(--gold-bright);">Filtro Epistémico · Estratos Históricos vs. Reconstrucción</h3>
+        <p style="font-size:0.88rem; color:var(--parchment-muted); margin-top:0.25rem;">Alterna entre la evidencia documental directa del periodo de Breda (1618–1619) y la proyección reconstructiva basada en los tratados posteriores de Descartes (1628–1649):</p>
+        <div class="sim-controls" style="margin-top:0.75rem;">
+          <button type="button" class="sim-btn active" data-descartes-layer="all">Vista completa (Todos los estratos)</button>
+          <button type="button" class="sim-btn" data-descartes-layer="fact">1. Lo que sabemos con certeza (1618–1619)</button>
+          <button type="button" class="sim-btn" data-descartes-layer="hyp">2. Lo que reconstruimos desde su obra (1628–1649)</button>
+        </div>
+        <div id="descartes-layer-summary" class="practical-one-liner" style="margin-top:0.8rem;">
+          Mostrando el conjunto completo: datos biográficos documentados en Breda (1618–1619) junto con los cuatro ejes matemáticos reconstruidos desde su obra posterior.
+        </div>
       </div>
 
       <div class="kpi-grid">
-        <article class="kpi-card">
-          <span>Contexto Histórico</span>
+        <article class="kpi-card" data-layer="fact">
+          <span>Contexto Histórico · Documentado</span>
           <strong>1618–1619</strong>
           <small style="color:var(--parchment-muted)">Estancia militar de Descartes en Breda (Mauricio de Nassau)</small>
         </article>
-        <article class="kpi-card">
-          <span>Tratado Perdido</span>
+        <article class="kpi-card" data-layer="fact">
+          <span>Tratado Perdido · Testimoniado</span>
           <strong><em lang="fr" style="font-size:1.35rem;">Traité de l'Escrime</em></strong>
-          <small style="color:var(--parchment-muted)">Obra juvenil perdida, testimoniada por Baillet (1691)</small>
+          <small style="color:var(--parchment-muted)">Obra juvenil perdida, consignada por Baillet (1691)</small>
         </article>
-        <article class="kpi-card">
-          <span>Interlocutor Clave</span>
+        <article class="kpi-card" data-layer="fact">
+          <span>Interlocutor Clave · Documentado</span>
           <strong>Isaac Beeckman</strong>
           <small style="color:var(--parchment-muted)">Encuentro en Breda (nov. 1618): física-matemática aplicada</small>
         </article>
-        <article class="kpi-card">
-          <span>Eje Reconstructivo</span>
+        <article class="kpi-card" data-layer="hyp">
+          <span>Eje Reconstructivo · Proyección</span>
           <strong>1637 · <em lang="fr" style="font-size:1.35rem;">La Géométrie</em></strong>
           <small style="color:var(--parchment-muted)">De la geometría sintética de círculos al análisis algebraico</small>
         </article>
@@ -2838,10 +2853,10 @@
       <!-- APARTADO 1 -->
       <h3 class="sub-heading"><span>1. Contexto Histórico: Descartes, Breda y la Encrucijada Esgrimista (1618–1619)</span></h3>
       <div class="grid-2">
-        <article class="card">
+        <article class="card" data-layer="fact">
           <div class="card-header">
             <div class="card-header-top">
-              <span class="badge crimson">Países Bajos · Tregua de los Doce Años</span>
+              <span class="badge crimson">Hecho Documentado · Tregua de los Doce Años</span>
               <span class="badge">Breda · 1618–1619</span>
             </div>
             <h3>La Guarnición de Breda y la Escuela Militar de Mauricio de Nassau</h3>
@@ -2854,7 +2869,7 @@
           </ul>
         </article>
 
-        <article class="card">
+        <article class="card" data-layer="fact">
           <div class="card-header">
             <div class="card-header-top">
               <span class="badge">Flandes y Holanda · Siglo XVII</span>
@@ -2862,7 +2877,7 @@
             </div>
             <h3>La Geometría Esgrimista en la Zona de Breda, Amberes y Leiden</h3>
           </div>
-          <p>La región comprendida entre <strong>Breda, Amberes, Ámsterdam y Leiden</strong> constituía en las décadas de 1610 y 1620 el epicentro europeo donde convergían la tradición esgrimista italiana, la francesa y la <strong>Verdadera Destreza</strong> hispana.</p>
+          <p>En la región comprendida entre <strong>Breda, Amberes, Ámsterdam y Leiden</strong> durante las décadas de 1610 y 1620 predominaban las tradiciones italiana, francesa y germano-neerlandesa en las salas de armas, pero confluían también los ecos de la <strong>Verdadera Destreza</strong> hispana a través de los intercambios hispano-flamencos y de la obra de <strong>Girard Thibault</strong>.</p>
           <figure class="diagram-box">
             <div class="diagram-meta-bar">
               <span class="view-tag">Mapa esquemático · Eje Brabante–Holanda (c. 1618–1628)</span>
@@ -2876,7 +2891,7 @@
 
               <circle cx="72" cy="88" r="6" fill="#c2423b"/>
               <text x="34" y="74" fill="#f3a49f" font-size="8" font-weight="bold">Amberes (Flandes)</text>
-              <text x="24" y="106" fill="#b6a893" font-size="7.4">Thibault · Destreza hispana</text>
+              <text x="20" y="106" fill="#b6a893" font-size="7.3">Thibault · Recepción Destreza</text>
 
               <circle cx="180" cy="88" r="7" fill="#e7c67d" class="anim-pulse"/>
               <text x="150" y="72" fill="#e7c67d" font-size="8.5" font-weight="bold">BREDA (1618)</text>
@@ -2897,7 +2912,7 @@
             </figcaption>
           </figure>
           <ul class="meta-list">
-            <li><strong>El fenómeno Girard Thibault (c. 1574–1627):</strong> Natural de Amberes (a menos de 50 km al sur de Breda), Thibault había asombrado a los maestros de armas de Ámsterdam y Róterdam hacia 1611–1615 demostrando la superioridad de la escuela española de Pacheco y Carranza mediante su célebre <em>círculo misterioso</em> inscrito en el suelo, obra que culminaría en <em lang="fr">Académie de l'Espée</em> (Leiden, 1628).</li>
+            <li><strong>El fenómeno Girard Thibault (c. 1574–1627):</strong> Natural de Amberes (a menos de 50 km al sur de Breda), Thibault había asombrado a los maestros de armas de Ámsterdam y Róterdam hacia 1611–1615 adaptando los principios de la escuela española de Carranza y Pacheco en su célebre <em>círculo misterioso</em> inscrito en el suelo, obra que culminaría en <em lang="fr">Académie de l'Espée</em> (Leiden, 1628).</li>
             <li><strong>El testimonio sobre el tratado perdido:</strong> Adrien Baillet, en <em lang="fr">La Vie de Monsieur Des-Cartes</em> (1691, Libro I), consigna expresamente que Descartes compuso en su juventud un tratado sobre el arte de la esgrima (<em lang="fr">Traité de l'Escrime</em>), contemporáneo de sus primeros cuadernos matemáticos y de su <em lang="la">Compendium Musicae</em> (1618).</li>
           </ul>
         </article>
@@ -2905,7 +2920,7 @@
 
       <!-- APARTADO 2 -->
       <h3 class="sub-heading"><span>2. Del Círculo Sintético de la Época al Giro Cartesiano (1618 vs. 1637)</span></h3>
-      <div class="method-box">
+      <div class="method-box" data-layer="hyp">
         <h4>¿Qué diferencia la geometría esgrimista de 1618 del método que Descartes fundaría después?</h4>
         <p>Cuando Descartes llega a Breda en 1618, la geometría aplicada a la espada (Agrippa 1553, Carranza 1582, Pacheco 1600, Thibault c. 1615) era <strong>geometría euclídea sintética y proporcional</strong>: círculos trazados con compás en el suelo, cuerdas, ángulos inscritos y proporciones fijas ligadas a la estatura del tirador. En cambio, entre las <em lang="la">Regulae ad directionem ingenii</em> (c. 1628) y <em lang="fr">La Géométrie</em> (1637), Descartes transforma las figuras geométricas en <strong>relaciones algebraicas de longitud y coordenadas</strong>.</p>
         <div class="method-grid">
@@ -2934,7 +2949,7 @@
 
       <div class="grid-2">
         <!-- HIPÓTESIS 1 -->
-        <article class="card">
+        <article class="card" data-layer="hyp">
           <div class="card-header">
             <div class="card-header-top">
               <span class="badge crimson">Hipótesis I · Ejes y Coordenadas</span>
@@ -2942,19 +2957,19 @@
             </div>
             <h3>1. Sustitución del Círculo Fijo por Ejes Móviles de Referencia</h3>
           </div>
-          <p>Frente al diagrama circular estático de la Destreza y de Thibault, un enfoque cartesiano reemplaza la plantilla fija del suelo por dos ejes perpendiculares centrados en cada tirador: el <strong>eje de progresión</strong> ($x$, línea de ataque entre ambos centros) y el <strong>eje de desviación lateral</strong> ($y$, perpendicular al diámetro).</p>
+          <p>Frente al diagrama circular estático de la Destreza y de Thibault, un enfoque cartesiano reemplaza la plantilla fija del suelo por dos ejes perpendiculares centrados en cada tirador: el <strong>eje de progresión</strong> ($x$, línea de ataque entre ambos centros) y el <strong>eje de desviación lateral</strong> ($y$, perpendicular al diámetro), con orientación angular de salida $\alpha$.</p>
 
           <figure class="diagram-box">
             <div class="diagram-meta-bar">
               <span class="view-tag">Vista cenital · Plano de coordenadas móvil (x, y)</span>
-              <span class="body-legend"><strong>O_A</strong> Origen A · <strong>(x, y)</strong> Ejes · <strong>r(t)</strong> Punta</span>
+              <span class="body-legend"><strong>O_A</strong> Origen A · <strong>(x, y)</strong> Ejes · <strong>P</strong> Punta</span>
             </div>
             <svg width="360" height="178" viewBox="0 0 360 178" role="img" aria-label="Esquema cartesiano hipotético: sustitución del círculo fijo por ejes móviles x e y centrados en el tirador">
-              <text x="12" y="14" fill="#e7c67d" font-size="8.3" font-weight="bold">HIPÓTESIS I: COORDENADAS RELATIVAS DEL COMBATE (x, y)</text>
+              <text x="12" y="14" fill="#e7c67d" font-size="8.2" font-weight="bold">HIPÓTESIS I: COORDENADAS RELATIVAS DEL COMBATE (x, y)</text>
               <line x1="40" y1="92" x2="326" y2="92" stroke="#8c6d46" stroke-width="1.4"/>
-              <line x1="94" y1="26" x2="94" y2="156" stroke="#8c6d46" stroke-width="1.4"/>
-              <text x="314" y="86" fill="#e7c67d" font-size="8">Eje x</text>
-              <text x="99" y="34" fill="#e7c67d" font-size="8">Eje y</text>
+              <line x1="94" y1="26" x2="94" y2="152" stroke="#8c6d46" stroke-width="1.4"/>
+              <text x="312" y="85" fill="#e7c67d" font-size="7.8">Eje x</text>
+              <text x="100" y="34" fill="#e7c67d" font-size="7.8">Eje y</text>
 
               <circle cx="176" cy="92" r="54" fill="none" stroke="#4a3b2c" stroke-width="1.2" stroke-dasharray="3,3"/>
 
@@ -2963,24 +2978,25 @@
                 <line x1="94" y1="92" x2="188" y2="62" stroke="#53d8fb" stroke-width="2.3"/>
                 <circle cx="188" cy="62" r="4" fill="#53d8fb" class="anim-pulse"/>
               </g>
-              <text x="48" y="106" fill="#e7c67d" font-size="7.8">O_A (0,0)</text>
-              <text x="152" y="54" fill="#53d8fb" font-size="7.8">Punta P(x_p, y_p)</text>
+              <text x="44" y="106" fill="#e7c67d" font-size="7.6">O_A (0,0)</text>
+              <text x="130" y="84" fill="#53d8fb" font-size="7.5">α</text>
+              <text x="148" y="52" fill="#53d8fb" font-size="7.6">Punta P(x_p, y_p)</text>
 
               <circle cx="258" cy="92" r="5.5" fill="#c2423b"/>
               <line x1="258" y1="92" x2="174" y2="92" stroke="#c2423b" stroke-width="2" stroke-dasharray="4,2"/>
-              <text x="242" y="108" fill="#f3a49f" font-size="7.8">O_B (d, 0)</text>
+              <text x="242" y="108" fill="#f3a49f" font-size="7.6">O_B (d, 0)</text>
 
-              <text x="14" y="169" fill="#b6a893" font-size="7.6">Todo ataque o compás se expresa por las coordenadas (x, y) de pie, guarda y punta</text>
+              <text x="14" y="168" fill="#b6a893" font-size="7.4">Todo ataque o compás se expresa por las coordenadas (x, y) y el ángulo de salida α</text>
             </svg>
             <figcaption class="diagram-caption">
-              Reconstrucción cartesiana: el círculo de la Destreza pasa a ser solo el lugar geométrico de puntos a igual radio $R$, pero cada posición se determina por sus coordenadas $(x, y)$.
+              Reconstrucción cartesiana: el círculo de la Destreza pasa a ser solo el lugar geométrico de puntos a igual radio $R$, pero cada posición se determina por sus coordenadas $(x, y)$ y el ángulo de salida $\alpha$.
               <span class="doc-credit">Base teórica: <em lang="la">Regulae</em> (Regla XIV) y <em lang="fr">La Géométrie</em> (Libro I, 1637).</span>
             </figcaption>
           </figure>
 
           <div class="math-dual-box">
             <div class="math-formula">
-              $$P_{\text{punta}} = \bigl(x_A + l_{\text{arm}}\cos\theta,\; y_A + l_{\text{arm}}\sin\theta\bigr), \qquad x^2 + y^2 = R^2$$
+              $$P_{\text{punta}} = \bigl(x_A + l_{\text{arm}}\cos\alpha,\; y_A + l_{\text{arm}}\sin\alpha\bigr), \qquad x^2 + y^2 = R^2$$
             </div>
             <div class="math-plain">
               <strong>Lectura cartesiana:</strong> En <em lang="fr">La Géométrie</em> (1637), Descartes demuestra que toda curva trazada con compás puede escribirse como una ecuación entre dos longitudes perpendiculares $x$ e $y$. Aplicado al tratado perdido, el «círculo común» de los maestros de armas deja de ser un dibujo fijo en el suelo para convertirse en un sistema de referencia móvil que acompaña al tirador allí donde pise.
@@ -2990,7 +3006,7 @@
         </article>
 
         <!-- HIPÓTESIS 2 -->
-        <article class="card">
+        <article class="card" data-layer="hyp">
           <div class="card-header">
             <div class="card-header-top">
               <span class="badge steel">Hipótesis II · Mecánica de la Hoja</span>
@@ -3006,23 +3022,23 @@
               <span class="body-legend"><strong>a</strong> Brazo A · <strong>b</strong> Brazo B · <strong>F</strong> Presión</span>
             </div>
             <svg width="360" height="178" viewBox="0 0 360 178" role="img" aria-label="Esquema mecánico cartesiano de la espada como palanca equilibrada en el punto de encuentro">
-              <text x="12" y="14" fill="#e7c67d" font-size="8.3" font-weight="bold">HIPÓTESIS II: EQUILIBRIO DE PALANCA SIN CUALIDADES OCULTAS</text>
-              <line x1="42" y1="88" x2="318" y2="88" stroke="#e7c67d" stroke-width="2.4"/>
+              <text x="12" y="14" fill="#e7c67d" font-size="8.2" font-weight="bold">HIPÓTESIS II: EQUILIBRIO DE PALANCA SIN CUALIDADES OCULTAS</text>
+              <line x1="42" y1="84" x2="318" y2="84" stroke="#e7c67d" stroke-width="2.4"/>
               <g class="anim-fulcrum">
-                <polygon points="148,88 140,104 156,104" fill="#53d8fb"/>
-                <text x="132" y="118" fill="#53d8fb" font-size="7.8" font-weight="bold">Contacto C</text>
+                <polygon points="148,84 140,100 156,100" fill="#53d8fb"/>
+                <text x="128" y="114" fill="#53d8fb" font-size="7.7" font-weight="bold">Contacto C</text>
               </g>
-              <circle cx="42" cy="88" r="6" fill="#e7c67d"/>
-              <text x="24" y="74" fill="#e7c67d" font-size="7.8">Mano A (F_A)</text>
-              <line x1="42" y1="88" x2="42" y2="128" stroke="#e7c67d" stroke-width="1.6" stroke-dasharray="3,2"/>
-              <text x="48" y="124" fill="#e7c67d" font-size="7.5">Brazo corto a</text>
+              <circle cx="42" cy="84" r="6" fill="#e7c67d"/>
+              <text x="20" y="70" fill="#e7c67d" font-size="7.7">Mano A (F_A)</text>
+              <line x1="42" y1="84" x2="42" y2="124" stroke="#e7c67d" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <text x="48" y="121" fill="#e7c67d" font-size="7.4">Brazo corto a</text>
 
-              <circle cx="318" cy="88" r="6" fill="#c2423b"/>
-              <text x="278" y="74" fill="#f3a49f" font-size="7.8">Mano B (F_B)</text>
-              <line x1="318" y1="88" x2="318" y2="128" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/>
-              <text x="228" y="124" fill="#f3a49f" font-size="7.5">Brazo largo b (b &gt; a)</text>
+              <circle cx="318" cy="84" r="6" fill="#c2423b"/>
+              <text x="274" y="70" fill="#f3a49f" font-size="7.7">Mano B (F_B)</text>
+              <line x1="318" y1="84" x2="318" y2="124" stroke="#c2423b" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <text x="224" y="121" fill="#f3a49f" font-size="7.4">Brazo largo b (b &gt; a)</text>
 
-              <text x="14" y="156" fill="#b6a893" font-size="7.8">F_A · a = F_B · b  ⇒  si a &lt; b, una fuerza menor en A vence a una fuerza mayor en B</text>
+              <text x="14" y="148" fill="#b6a893" font-size="7.5">Equilibrio: F_A · a = F_B · b  (si a &lt; b, una fuerza menor en A vence a una mayor en B)</text>
             </svg>
             <figcaption class="diagram-caption">
               Formulación puramente geométrica de la ventaja en el hierro: basta comparar las longitudes $a$ y $b$ medidas desde cada empuñadura hasta el punto de contacto $C$.
@@ -3042,7 +3058,7 @@
         </article>
 
         <!-- HIPÓTESIS 3 -->
-        <article class="card">
+        <article class="card" data-layer="hyp">
           <div class="card-header">
             <div class="card-header-top">
               <span class="badge crimson">Hipótesis III · Óptica y Trayectorias</span>
@@ -3050,33 +3066,33 @@
             </div>
             <h3>3. Determinación del Movimiento, Reflexión y Desvío Angular</h3>
           </div>
-          <p>En <em lang="fr">La Dioptrique</em> (1637), Descartes analiza el choque de una pelota contra una superficie inclinada descomponiendo su movimiento en dos <strong>determinaciones</strong> perpendiculares: una paralela al plano de contacto (que se conserva) y otra perpendicular (que se invierte o desvía). Este mismo esquema explica el deslizamiento de una estocada sobre una hoja en ángulo.</p>
+          <p>En <em lang="fr">La Dioptrique</em> (Discurso II, 1637), Descartes distingue rigurosamente entre la <strong>cantidad de movimiento</strong> (rapidez escalar) y su <strong>determinación</strong> (tendencia direccional), analizando el choque de una pelota contra una superficie inclinada mediante dos tendencias perpendiculares: una paralela al plano de contacto (que se conserva) y otra normal (que se invierte o desvía). Este mismo esquema explica el deslizamiento de una estocada sobre una hoja en ángulo.</p>
 
           <figure class="diagram-box">
             <div class="diagram-meta-bar">
               <span class="view-tag">Descomposición de movimiento · Ángulo de oposición</span>
-              <span class="body-legend"><strong>v_in</strong> Ataque · <strong>v_∥</strong> Desliza · <strong>v_⊥</strong> Frenada</span>
+              <span class="body-legend"><strong>v_in</strong> Ataque · <strong>v_par</strong> Desliza · <strong>v_norm</strong> Frenada</span>
             </div>
             <svg width="360" height="178" viewBox="0 0 360 178" role="img" aria-label="Esquema cartesiano de descomposición del movimiento de una estocada al incidir sobre una hoja inclinada">
-              <text x="12" y="14" fill="#e7c67d" font-size="8.3" font-weight="bold">HIPÓTESIS III: DETERMINACIÓN PARALELA Y PERPENDICULAR</text>
+              <text x="12" y="14" fill="#e7c67d" font-size="8.2" font-weight="bold">HIPÓTESIS III: DETERMINACIÓN PARALELA Y NORMAL</text>
               <line x1="138" y1="136" x2="228" y2="42" stroke="#e7c67d" stroke-width="2.8"/>
-              <text x="232" y="48" fill="#e7c67d" font-size="7.8">Hoja defensiva (plano)</text>
+              <text x="232" y="48" fill="#e7c67d" font-size="7.7">Hoja defensiva (plano)</text>
 
               <line x1="66" y1="88" x2="182" y2="88" stroke="#c2423b" stroke-width="2.2" class="anim-dash"/>
               <polygon points="182,88 173,84 173,92" fill="#c2423b"/>
-              <text x="64" y="78" fill="#f3a49f" font-size="7.8">Ataque entrante</text>
+              <text x="64" y="78" fill="#f3a49f" font-size="7.7">Ataque entrante</text>
 
               <circle cx="183" cy="88" r="5" fill="#53d8fb" class="anim-pulse"/>
               <line x1="183" y1="88" x2="226" y2="44" stroke="#53d8fb" stroke-width="2" stroke-dasharray="3,2"/>
-              <text x="150" y="34" fill="#53d8fb" font-size="7.6">Componente paralela (desliza fuera)</text>
+              <text x="144" y="34" fill="#53d8fb" font-size="7.5">Determinación paralela (desliza)</text>
               <line x1="183" y1="88" x2="216" y2="120" stroke="#cfd8e0" stroke-width="1.6" stroke-dasharray="2,2"/>
-              <text x="218" y="126" fill="#cfd8e0" font-size="7.5">Componente normal (detenida)</text>
+              <text x="218" y="126" fill="#cfd8e0" font-size="7.4">Determinación normal (detenida)</text>
 
-              <text x="14" y="164" fill="#b6a893" font-size="7.6">Una hoja inclinada no necesita frenar toda la fuerza: basta desviar la componente normal</text>
+              <text x="14" y="164" fill="#b6a893" font-size="7.5">Una hoja inclinada no frena toda la fuerza: basta desviar la determinación normal</text>
             </svg>
             <figcaption class="diagram-caption">
-              Analogía directa con el análisis cartesiano del choque y la reflexión (<em lang="fr">La Dioptrique</em>, Discurso II): la inclinación de la hoja convierte un impacto frontal en un deslizamiento inofensivo hacia el exterior.
-              <span class="doc-credit">Base teórica: Descomposición de «determinaciones» del movimiento (1619–1637).</span>
+              Analogía directa con la distinción cartesiana entre movimiento y determinación (<em lang="fr">La Dioptrique</em>, Discurso II), formalizada aquí mediante proyección trigonométrica: la inclinación de la hoja convierte un impacto frontal en un deslizamiento inofensivo hacia el exterior.
+              <span class="doc-credit">Base teórica: Distinción entre movimiento y «determinación» (1619–1637).</span>
             </figcaption>
           </figure>
 
@@ -3085,22 +3101,22 @@
               $$v_{\parallel} = v \cos\beta \quad (\text{desliza por el filo}), \qquad v_{\perp} = v \sin\beta \quad (\text{absorbida por la guarda})$$
             </div>
             <div class="math-plain">
-              <strong>Lectura cartesiana:</strong> Para Descartes, la rapidez escalar es distinta de su <em>determinación</em> direccional. Colocar la espada en ángulo $\beta$ respecto a la estocada contraria exige una fuerza mínima para neutralizar solo la componente perpendicular $v\sin\beta$, dejando que el resto del impulso rival se pierda deslizándose fuera del cuerpo.
+              <strong>Lectura cartesiana:</strong> Para Descartes, la rapidez escalar es distinta de su <em>determinación</em> direccional. Expresado en términos analíticos modernos, colocar la espada en ángulo $\beta$ respecto a la estocada contraria exige neutralizar únicamente la proyección normal $v\sin\beta$, dejando que el resto del impulso rival se disipe deslizándose fuera del cuerpo.
               <br><strong>Ejemplo (sin matemáticas):</strong> Si intentas parar una pelota de tenis golpeándola de frente con la raqueta plana, sientes todo el impacto en la muñeca. Si inclinas la raqueta en diagonal, la pelota resbala hacia un lado sin frenarse en seco. Una buena parada de esgrima hace exactamente eso: pone una «rampa» inclinada para que la punta enemiga resbale fuera de tu cuerpo.
             </div>
           </div>
         </article>
 
         <!-- HIPÓTESIS 4 -->
-        <article class="card">
+        <article class="card" data-layer="hyp">
           <div class="card-header">
             <div class="card-header-top">
               <span class="badge steel">Hipótesis IV · Tiempo y Compás</span>
-              <span class="badge">Caída de Graves y Cinemática</span>
+              <span class="badge">Cinemática (1618) y <em lang="fr">Passions</em> (1649)</span>
             </div>
-            <h3>4. Economía del Movimiento: Trayectoria Mínima y Tiempo de Ejecución</h3>
+            <h3>4. Economía del Movimiento: Trayectoria Mínima y Control Corporal</h3>
           </div>
-          <p>En 1618–1619, uno de los primeros problemas resueltos por Descartes para Beeckman fue la relación entre espacio recorrido y tiempo en cuerpos en movimiento. Aplicado a la esgrima —en sintonía con Agrippa (1553) y la Destreza—, Descartes habría demostrado que <strong>toda acción compuesta o circular consume más tiempo que la recta o la cuerda</strong>, salvo que gane ángulo simultáneamente.</p>
+          <p>En 1618–1619, uno de los primeros problemas resueltos por Descartes para Beeckman fue la relación entre espacio recorrido y tiempo en cuerpos en movimiento. Aplicado a la esgrima —en sintonía con Agrippa (1553) y la Destreza—, Descartes habría demostrado que <strong>toda acción compuesta o circular consume más tiempo que la recta o la cuerda</strong> para ganar un mismo ángulo central $\theta$ sobre un círculo de radio $R$.</p>
 
           <figure class="diagram-box">
             <div class="diagram-meta-bar">
@@ -3108,39 +3124,42 @@
               <span class="body-legend"><strong>s_1</strong> Recta · <strong>s_2</strong> Cuerda · <strong>s_3</strong> Arco</span>
             </div>
             <svg width="360" height="178" viewBox="0 0 360 178" role="img" aria-label="Esquema cartesiano comparando la longitud y el tiempo de estocada recta, compás por cuerda y rodeo circular">
-              <text x="12" y="14" fill="#e7c67d" font-size="8.3" font-weight="bold">HIPÓTESIS IV: RECTA (d), CUERDA (2R·sen θ/2) Y ARCO (R·θ)</text>
+              <text x="12" y="14" fill="#e7c67d" font-size="8.2" font-weight="bold">HIPÓTESIS IV: RECTA (d), CUERDA (2R·sen θ/2) Y ARCO (R·θ)</text>
               <circle cx="180" cy="96" r="56" fill="none" stroke="#4a3b2c" stroke-width="1.3" stroke-dasharray="3,3"/>
+              <circle cx="180" cy="96" r="2.8" fill="#8c6d46"/>
+              <line x1="180" y1="96" x2="180" y2="40" stroke="#8c6d46" stroke-width="1" stroke-dasharray="2,2"/>
+              <text x="163" y="83" fill="#e7c67d" font-size="7.3">θ (central)</text>
 
               <circle cx="124" cy="96" r="5" fill="#e7c67d"/>
-              <text x="98" y="112" fill="#e7c67d" font-size="7.8">A</text>
+              <text x="98" y="112" fill="#e7c67d" font-size="7.7">A</text>
               <circle cx="236" cy="96" r="5" fill="#c2423b" class="anim-pulse"/>
-              <text x="244" y="100" fill="#f3a49f" font-size="7.8">B</text>
+              <text x="244" y="100" fill="#f3a49f" font-size="7.7">B</text>
 
               <line x1="124" y1="96" x2="236" y2="96" stroke="#53d8fb" stroke-width="2" class="anim-dash"/>
-              <text x="148" y="90" fill="#53d8fb" font-size="7.5">1. Recta (mínima)</text>
+              <text x="136" y="108" fill="#53d8fb" font-size="7.3">1. Recta (mínima)</text>
 
               <line x1="124" y1="96" x2="180" y2="40" stroke="#e7c67d" stroke-width="2"/>
               <circle cx="180" cy="40" r="4.5" fill="#e7c67d"/>
-              <text x="116" y="54" fill="#e7c67d" font-size="7.5">2. Cuerda</text>
+              <text x="114" y="54" fill="#e7c67d" font-size="7.4">2. Cuerda</text>
 
               <path d="M124,96 A56,56 0 0,1 180,40" fill="none" stroke="#c2423b" stroke-width="1.8" stroke-dasharray="3,2"/>
-              <text x="188" y="42" fill="#f3a49f" font-size="7.5">3. Arco (más largo)</text>
+              <text x="188" y="42" fill="#f3a49f" font-size="7.4">3. Arco (más largo)</text>
 
-              <text x="14" y="164" fill="#b6a893" font-size="7.6">Desigualdad geométrica:  cuerda = 2R·sen(θ/2)  &lt;  arco = R·θ  ⇒  t_cuerda &lt; t_arco</text>
+              <text x="14" y="164" fill="#b6a893" font-size="7.4">Para un mismo ángulo central θ en radio R: cuerda 2R·sen(θ/2) &lt; arco R·θ</text>
             </svg>
             <figcaption class="diagram-caption">
-              Justificación deductiva del compás transversal frente al rodeo circular: para ganar el mismo ángulo $\theta$, desplazarse por la cuerda requiere siempre menos distancia y tiempo que caminar por el arco.
-              <span class="doc-credit">Base teórica: Orden deductivo de las <em lang="la">Regulae</em> (Reglas V–VII) y cinemática de 1618–1619.</span>
+              Justificación deductiva del compás transversal frente al rodeo circular: para abrir un mismo ángulo central $\theta$ sobre la circunferencia de radio $R$ (distinto del ángulo de salida $\alpha$ de la Hipótesis I), desplazarse por la cuerda requiere siempre menos distancia y tiempo que caminar por el arco.
+              <span class="doc-credit">Base teórica: Orden deductivo de las <em lang="la">Regulae</em> (Reglas V–VII), cinemática (1618) y <em lang="fr">Les Passions de l'Âme</em> (1649).</span>
             </figcaption>
           </figure>
 
           <div class="math-dual-box">
             <div class="math-formula">
-              $$s_{\text{cuerda}} = 2R\sin\!\left(\frac{\theta}{2}\right) < s_{\text{arco}} = R\theta \quad (\text{para todo } \theta > 0)$$
+              $$s_{\text{cuerda}} = 2R\sin\!\left(\frac{\theta}{2}\right) < s_{\text{arco}} = R\theta \quad (\text{para todo ángulo central } \theta \in (0, \pi])$$
             </div>
             <div class="math-plain">
-              <strong>Lectura cartesiana:</strong> El método cartesiano ordena las acciones de lo más simple a lo más compuesto. Si dos desplazamientos producen el mismo cambio de ángulo $\theta$ respecto al adversario, la razón dicta elegir siempre el trayecto rectilíneo (la cuerda $2R\sin(\theta/2)$) frente al curvo ($R\theta$), reservando la curva solo cuando haya que rodear un obstáculo material en la línea.
-              <br><strong>Ejemplo (sin matemáticas):</strong> Si quieres colocarte a un costado de un árbol o de un oponente para verlo desde otro ángulo, puedes rodearlo caminando en círculo o cortar en línea recta hacia ese punto del costado (como cruzar una rotonda en línea recta en lugar de bordear toda la curva). El atajo recto siempre es más corto y te hace llegar antes.
+              <strong>Lectura cartesiana y gobierno de las pasiones:</strong> El método ordena las acciones de lo más simple a lo más compuesto, eligiendo siempre el trayecto rectilíneo (cuerda $2R\sin(\theta/2)$) frente al curvo ($R\theta$) para un mismo ángulo central $\theta$. Además, en <em lang="fr">Les Passions de l'Âme</em> (1649, arts. 44–50 y 171–176), Descartes subrayará que el ejercicio habitual del cuerpo entrena los <em>espíritus animales</em> para que la voluntad gobierne el ímpetu o el temor y ejecute la respuesta geométricamente óptima sin vacilación.
+              <br><strong>Ejemplo (sin matemáticas):</strong> Si quieres colocarte a un costado de un oponente para cambiar de ángulo, cortar en línea recta hacia ese punto del costado (como cruzar una rotonda por su cuerda en lugar de bordear toda la curva) siempre te hace llegar antes. Y como señalaría el propio Descartes años después, la práctica constante adiestra los reflejos para que el miedo o la prisa no te hagan dar rodeos inútiles.
             </div>
           </div>
         </article>
@@ -3148,7 +3167,7 @@
 
       <!-- APARTADO 4: ESTRUCTURA HIPOTÉTICA DEL TRATADO PERDIDO -->
       <h3 class="sub-heading"><span>4. Propuesta de Índice Deductivo del <em lang="fr">Traité de l'Escrime</em> Perdido</span></h3>
-      <div class="table-wrap">
+      <div class="table-wrap" data-layer="hyp">
         <table>
           <thead>
             <tr>
@@ -3178,10 +3197,10 @@
               <td>Cuadernos de Breda con Beeckman (1618), <em lang="fr">La Dioptrique</em> (1637) y <em>Explicación de las máquinas simples</em> (1637).</td>
             </tr>
             <tr>
-              <td><strong>IV. De la Sucesión Temporal y de las Acciones Compuestas</strong></td>
-              <td>Cálculo del tiempo relativo entre ataque directo, finta (movimiento compuesto) y respuesta, eliminando movimientos superfluos.</td>
+              <td><strong>IV. De la Sucesión Temporal, el Hábito y las Acciones Compuestas</strong></td>
+              <td>Cálculo del tiempo relativo entre ataque directo, finta y respuesta, unido al dominio del ánimo y del hábito corporal.</td>
               <td><em>Tiempo</em> y <em>medida</em> (Di Grassi 1570; Agrippa 1553) y crítica a las tretas vulgares (Pacheco 1608).</td>
-              <td><em>Discours de la Méthode</em> (1637, Segunda Parte: los cuatro preceptos del método) y <em lang="la">Principia Philosophiae</em> (1644, leyes del movimiento).</td>
+              <td><em>Discours de la Méthode</em> (1637), <em lang="la">Principia Philosophiae</em> (1644) y <em lang="fr">Les Passions de l'Âme</em> (1649).</td>
             </tr>
           </tbody>
         </table>
@@ -3194,6 +3213,7 @@
           <thead>
             <tr>
               <th>Fuente / Obra</th>
+              <th>Estatus Documental</th>
               <th>Autor</th>
               <th>Fecha</th>
               <th>Relevancia para la Hipótesis Descartes</th>
@@ -3202,33 +3222,45 @@
           <tbody>
             <tr>
               <td><strong><em lang="fr">La Vie de Monsieur Des-Cartes</em> (Libro I)</strong></td>
+              <td><span class="badge crimson">Testimonio biográfico</span></td>
               <td>Adrien Baillet</td>
               <td>1691 (París)</td>
               <td>Principal fuente biográfica temprana que menciona expresamente el tratado perdido sobre el arte de la esgrima (<em lang="fr">Traité de l'Escrime</em>) redactado por el joven Descartes.</td>
             </tr>
             <tr>
               <td><strong><em lang="la">Journal tenu par Isaac Beeckman de 1604 à 1634</em></strong></td>
+              <td><span class="badge crimson">Cuaderno de época</span></td>
               <td>Isaac Beeckman (ed. C. de Waard)</td>
               <td>1618–1619 (Breda)</td>
               <td>Documenta el encuentro en Breda (nov. 1618) y los problemas de mecánica, palanca, caída de cuerpos y <em>physico-mathematica</em> trabajados con Descartes.</td>
             </tr>
             <tr>
+              <td><strong><em lang="fr">Académie de l'Espée</em></strong></td>
+              <td><span class="badge">Tratado contemporáneo</span></td>
+              <td>Girard Thibault d'Anvers</td>
+              <td>1628 (Leiden)</td>
+              <td>Testimonio directo de la recepción geométrica hispano-neerlandesa en Flandes y Holanda en el mismo entorno geográfico y temporal de Descartes.</td>
+            </tr>
+            <tr>
               <td><strong><em lang="la">Regulae ad directionem ingenii</em></strong></td>
+              <td><span class="badge steel">Obra posterior de Descartes</span></td>
               <td>René Descartes</td>
               <td>c. 1628 (póst. 1701)</td>
               <td>Expone la <em>Mathesis Universalis</em> y la reducción de problemas espaciales y mecánicos a orden, medida y líneas rectas.</td>
             </tr>
             <tr>
-              <td><strong><em lang="fr">Académie de l'Espée</em></strong></td>
-              <td>Girard Thibault d'Anvers</td>
-              <td>1628 (Leiden)</td>
-              <td>Testimonio directo de la esgrima geométrica hispano-neerlandesa en Flandes y Holanda en el mismo entorno geográfico y temporal de Descartes.</td>
-            </tr>
-            <tr>
-              <td><strong><em lang="fr">Discours de la Méthode</em> &amp; <em lang="fr">La Géométrie</em> / <em lang="fr">La Dioptrique</em></strong></td>
+              <td><strong><em lang="fr">Discours de la Méthode</em>, <em lang="fr">La Géométrie</em> &amp; <em lang="fr">La Dioptrique</em></strong></td>
+              <td><span class="badge steel">Obra posterior de Descartes</span></td>
               <td>René Descartes</td>
               <td>1637 (Leiden)</td>
-              <td>Funda la geometría analítica (ejes y ecuaciones de curvas) y la descomposición vectorial de movimientos e impactos.</td>
+              <td>Funda la geometría analítica (ejes y ecuaciones de curvas) y la distinción entre movimiento y determinación en impactos y desvíos.</td>
+            </tr>
+            <tr>
+              <td><strong><em lang="fr">Les Passions de l'Âme</em></strong></td>
+              <td><span class="badge steel">Obra posterior de Descartes</span></td>
+              <td>René Descartes</td>
+              <td>1649 (Ámsterdam)</td>
+              <td>Articula el gobierno voluntario del cuerpo, el hábito motor y el control de las pasiones (coraje, audacia, temor) en el enfrentamiento físico.</td>
             </tr>
           </tbody>
         </table>
@@ -4040,6 +4072,31 @@
 
     [searchRef, filterRefCountry, filterRefSchool, filterRefType].forEach(el => el.addEventListener("input", renderReferences));
     renderReferences();
+
+
+// Filtro epistémico en Folio V (Descartes)
+    const descartesLayerBtns = document.querySelectorAll('[data-descartes-layer]');
+    const descartesLayerSummary = document.getElementById('descartes-layer-summary');
+    const descartesLayerSummaries = {
+      all: 'Mostrando el conjunto completo: datos biográficos documentados en Breda (1618–1619) junto con los cuatro ejes matemáticos reconstruidos desde su obra posterior.',
+      fact: 'Estrato 1 · Evidencia histórica documentada: estancia de Descartes en Breda (1618–1619), colaboración con Isaac Beeckman, entorno de Girard Thibault y testimonio de Adrien Baillet sobre el tratado perdido.',
+      hyp: 'Estrato 2 · Reconstrucción hipotética (1628–1649): proyección de las Regulae, La Géométrie, La Dioptrique, la ley de la palanca y Les Passions de l\'Âme sobre el arte de la esgrima.'
+    };
+
+    descartesLayerBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const layer = btn.dataset.descartesLayer;
+        descartesLayerBtns.forEach(b => b.classList.toggle('active', b === btn));
+        if (descartesLayerSummary) {
+          descartesLayerSummary.textContent = descartesLayerSummaries[layer] || '';
+        }
+        document.querySelectorAll('#descartes [data-layer]').forEach(el => {
+          const match = layer === 'all' || el.dataset.layer === layer;
+          el.style.opacity = match ? '1' : '0.32';
+          el.style.transition = 'opacity 0.25s ease';
+        });
+      });
+    });
   </script>
 </body>
 </html>
