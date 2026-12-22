@@ -9,84 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
 
-.alpha-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.9rem 0 1rem;
-  padding: 0.7rem 0.8rem;
-  background: var(--vellum-mid);
-  border: 1px solid var(--ink-border);
-  border-radius: 4px;
-  align-items: center;
-}
-
-.alpha-btn {
-  background: var(--vellum-card);
-  border: 1px solid var(--ink-border);
-  color: var(--parchment-muted);
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 0.38rem 0.62rem;
-  border-radius: 3px;
-  cursor: pointer;
-  transition: all 0.18s ease;
-  min-width: 32px;
-  text-align: center;
-}
-
-.alpha-btn:hover:not(:disabled) {
-  color: var(--gold-bright);
-  border-color: var(--gold);
-  background: rgba(200, 157, 76, 0.12);
-}
-
-.alpha-btn.active {
-  background: linear-gradient(180deg, rgba(200, 157, 76, 0.24), rgba(142, 41, 36, 0.18));
-  border-color: var(--gold-bright);
-  color: var(--gold-bright);
-}
-
-.alpha-btn:disabled {
-  opacity: 0.32;
-  cursor: not-allowed;
-}
-
-.glossary-meta-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 1.1rem;
-  font-size: 0.84rem;
-  color: var(--parchment-muted);
-}
-
-.folio-ref-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.75rem;
-  padding: 0.28rem 0.62rem;
-  border-radius: 3px;
-  background: rgba(200, 157, 76, 0.1);
-  border: 1px solid rgba(200, 157, 76, 0.32);
-  color: var(--gold-bright);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.folio-ref-pill:hover {
-  background: rgba(200, 157, 76, 0.22);
-  border-color: var(--gold-bright);
-}
-
-
     :root {
       --vellum-dark: #14100c;
       --vellum-mid: #1c1611;
@@ -1079,6 +1001,84 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
+
+.alpha-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.9rem 0 1rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--vellum-mid);
+  border: 1px solid var(--ink-border);
+  border-radius: 4px;
+  align-items: center;
+}
+
+.alpha-btn {
+  background: var(--vellum-card);
+  border: 1px solid var(--ink-border);
+  color: var(--parchment-muted);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.38rem 0.62rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-width: 32px;
+  text-align: center;
+}
+
+.alpha-btn:hover:not(:disabled) {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  background: rgba(200, 157, 76, 0.12);
+}
+
+.alpha-btn.active {
+  background: linear-gradient(180deg, rgba(200, 157, 76, 0.24), rgba(142, 41, 36, 0.18));
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.alpha-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.glossary-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.84rem;
+  color: var(--parchment-muted);
+}
+
+.folio-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 3px;
+  background: rgba(200, 157, 76, 0.1);
+  border: 1px solid rgba(200, 157, 76, 0.32);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.folio-ref-pill:hover {
+  background: rgba(200, 157, 76, 0.22);
+  border-color: var(--gold-bright);
+}
+
   </style>
   <script>
     window.MathJax = {
@@ -1513,7 +1513,6 @@
     </section>
 
     <!-- FOLIO III -->
-    <!-- FOLIO III -->
     <section id="principios" class="section" aria-labelledby="folio3-title">
       <div class="folio-heading">
         <h2 id="folio3-title" class="section-title">Geometría Aplicada, Paradas y Tretas Visuales</h2>
@@ -1635,7 +1634,7 @@
             </div>
             <svg width="360" height="202" viewBox="0 0 360 202" role="img" aria-label="Diagrama de los tercios de hoja —fuerte, medio y débil— y efecto de palanca al cargar el fuerte sobre el débil rival">
               <text x="12" y="14" fill="#e7c67d" font-size="8.6" font-weight="bold">1. TERCIOS DE HOJA → 2. ENCUENTRO → 3. PALANCA</text>
-              <text x="34" y="38" fill="#e7c67d" font-size="8">Fuerte (30–126)</text>
+              <text x="34" y="38" fill="#e7c67d" font-size="8">Fuerte (guarda)</text>
               <text x="156" y="38" fill="#cfd8e0" font-size="8">Medio</text>
               <text x="246" y="38" fill="#f3a49f" font-size="8">Débil (punta)</text>
               <ellipse cx="26" cy="54" rx="4" ry="2.2" fill="#e7c67d"/>
@@ -2777,7 +2776,7 @@
           <li><strong>Begoña Masip:</strong> mi <em>principessa guerrera</em>, por acompañarme en el fragor de la lucha durante todos estos años y seguir siempre eligiendo pelear y no rendirse.</li>
           <li><strong>Natasjia Solgaard:</strong> por haber sido una mujer impresionante a la que muchas echamos en falta, por haberme escuchado hace muchos años esta idea y darme ánimos para algún día plasmarla; un beso enorme al cielo.</li>
         </ul>
-        <p style="margin-top:0.75rem; margin-bottom:0.65rem;">Para ellas, para las que lucharon antes de nosotras,  y para todas las mujeres con las que he cruzado hierros o compartido momentos en torneos, gracias por seguir ahí.</p>
+        <p style="margin-top:0.75rem; margin-bottom:0.65rem;">Para ellas, para las que lucharon antes de nosotras, y para todas las mujeres con las que he cruzado hierros o compartido momentos en torneos, gracias por seguir ahí.</p>
         <p style="margin-top:0; margin-bottom:0; font-family:var(--font-serif); font-style:italic; font-size:1.05rem; color:var(--gold-bright);">Firmado, Jezabella Bernal Gándara.</p>
       </div>
     </section>
@@ -3723,7 +3722,7 @@
       { author: "Hank Döbringer / Johannes Liechtenauer", year: "1389", century: "XIV", school: "Alemana", weapons: "Espada larga, daga, lucha", summary: "Glosa los versos de Liechtenauer; expone Vor, Nach e Indes, los golpes maestros, Fühlen y combate en armadura." },
       { author: "Fiore dei Liberi (Fior di Battaglia)", year: "c. 1409–1410", century: "XV", school: "Italiana", weapons: "Lucha, daga, espada larga, lanza, hacha", summary: "Sistema integral de combate a pie y a caballo, desarmado y con armas, articulado en guardias (poste) y abrazare." },
       { author: "Hans Talhoffer", year: "1459", century: "XV", school: "Alemana", weapons: "Espada larga, espada y broquel, daga, lucha", summary: "Manuscrito ilustrado de la tradición de Liechtenauer con técnicas de espada larga, combate judicial y lucha." },
-      { author: "Jaime Pons y Pedro de la Torre", year: "1474 (referencias posteriores) ", century: "XV", school: "Española", weapons: "Espada y armas blancas", summary: "Jaime Pons y Pedro de la Torre: citados en la tradición posterior (como Pacheco de Narváez), sin constancia documental directa conservada como tratados impresos de escuela codificada (que nace con Carranza en 1582)." },
+      { author: "Jaime Pons y Pedro de la Torre", year: "1474 (referencias posteriores)", century: "XV", school: "Española", weapons: "Espada y armas blancas", summary: "Jaime Pons y Pedro de la Torre: citados en la tradición posterior (como Pacheco de Narváez), sin constancia documental directa conservada como tratados impresos de escuela codificada (que nace con Carranza en 1582)." },
       { author: "Filippo Vadi (De Arte Gladiatoria Dimicandi)", year: "c. 1482–1487", century: "XV", school: "Italiana", weapons: "Espada larga, daga, lucha, armas de asta", summary: "Reelabora la tradición de Fiore subrayando la proporción corporal, el ritmo y la ejecución marcial." },
       { author: "Pietro Monte", year: "1509", century: "XVI", school: "Italiana", weapons: "Armas diversas, lucha, equitación", summary: "Tratado latino sobre adiestramiento físico, combate y arte militar en el entorno renacentista." },
       { author: "Francisco Román", year: "1532", century: "XVI", school: "Española", weapons: "Espada y destreza común", summary: "Obra temprana de la tradición práctica ibérica anterior a la sistematización de Carranza." },
@@ -3800,8 +3799,9 @@
     function activateTab(tabId) {
       tabButtons.forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
       sections.forEach(s => s.classList.toggle("active", s.id === tabId));
-      if (window.MathJax && window.MathJax.typesetPromise) {
-        window.MathJax.typesetPromise();
+      const activeSection = document.getElementById(tabId);
+      if (window.MathJax && window.MathJax.typesetPromise && activeSection) {
+        window.MathJax.typesetPromise([activeSection]);
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -3891,7 +3891,7 @@
       `).join("") : `<p style="color:var(--parchment-muted);">No se encontraron tratados con esos filtros.</p>`;
     }
 
-    [searchTreatise, filterTreatiseSchool, filterTreatiseCentury].forEach(el => el.addEventListener("input", renderTreatises));
+    [searchTreatise, filterTreatiseSchool, filterTreatiseCentury].forEach(el => { el.addEventListener("input", renderTreatises); el.addEventListener("change", renderTreatises); });
     renderTreatises();
 
     const guardsGrid = document.getElementById("guards-grid");
@@ -3940,7 +3940,7 @@
       `).join("") : `<p style="color:var(--parchment-muted);">No hay elementos que coincidan con los filtros.</p>`;
     }
 
-    [filterItemType, filterGuardSchool, filterGuardWeapon, searchItem].forEach(el => el.addEventListener("input", renderItems));
+    [filterItemType, filterGuardSchool, filterGuardWeapon, searchItem].forEach(el => { el.addEventListener("input", renderItems); el.addEventListener("change", renderItems); });
     renderItems();
 
     const tretasContainer = document.getElementById("tretas-container");
@@ -4017,7 +4017,7 @@
       }
     }
 
-    [filterTretaCat, filterTretaProblem, filterTretaSchool, groupTretaMode, searchTreta].forEach(el => el.addEventListener("input", renderTretas));
+    [filterTretaCat, filterTretaProblem, filterTretaSchool, groupTretaMode, searchTreta].forEach(el => { el.addEventListener("input", renderTretas); el.addEventListener("change", renderTretas); });
     renderTretas();
 
     const refsTbody = document.getElementById("refs-tbody");
@@ -4057,7 +4057,7 @@
       `).join("") : `<tr><td colspan="8" style="text-align:center; padding:1.5rem;">No hay referencias que coincidan con los filtros seleccionados.</td></tr>`;
     }
 
-    [searchRef, filterRefCountry, filterRefSchool, filterRefType].forEach(el => el.addEventListener("input", renderReferences));
+    [searchRef, filterRefCountry, filterRefSchool, filterRefType].forEach(el => { el.addEventListener("input", renderReferences); el.addEventListener("change", renderReferences); });
     renderReferences();
 
 const GLOSSARY_DATA = [
