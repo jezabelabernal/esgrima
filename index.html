@@ -1077,8 +1077,78 @@
 .folio-ref-pill:hover {
   background: rgba(200, 157, 76, 0.22);
   border-color: var(--gold-bright);
+} 
+.codex-footer {
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid rgba(200, 157, 76, 0.28);
+  background: linear-gradient(180deg, rgba(200, 157, 76, 0.04), rgba(0, 0, 0, 0.18));
 }
 
+.codex-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.codex-footer-meta {
+  flex: 0 0 auto;
+}
+
+.codex-author {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--parchment-muted, #b6a893);
+  white-space: nowrap;
+}
+
+.codex-colophon {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(200, 157, 76, 0.28);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--parchment, #efe6d5);
+}
+
+@media (max-width: 900px) {
+  .codex-footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.65rem;
+  }
+  .codex-author {
+    white-space: normal;
+  }
+  .codex-colophon {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid rgba(200, 157, 76, 0.2);
+    padding-top: 0.65rem;
+  }
+}
+@media (max-width: 760px) {
+  .codex-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    text-align: center;
+  }
+  .codex-footer-divider { display: none; }
+  .codex-colophon {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid rgba(200, 157, 76, 0.2);
+    padding-top: 0.8rem;
+  }
+}
   </style>
   <script>
     window.MathJax = {
@@ -3324,9 +3394,6 @@
 
   </main>
 
-  <footer>
-    Codex Armorum — Escuelas, Maestros, Tratados, Guardias, Paradas, Tretas y Fuentes.
-  </footer>
 
   <script>
     const schoolDetails = {
@@ -4273,5 +4340,25 @@ renderGlossary();
 
 
   </script>
+</main>
+
+<footer class="codex-footer">
+  <div class="codex-footer-inner">
+    <div class="codex-footer-meta">
+      <p class="codex-author">
+        © 2026 · <strong>Jezabella Bernal Gándara</strong><br>
+        Investigación, análisis científico, revisión documental, diseño y desarrollo.
+      </p>
+    </div>
+
+    <div class="codex-footer-divider" aria-hidden="true">✦</div>
+
+    <p class="codex-colophon">
+      <em>In memoriam</em> — a mi padre, teniente de infantería, la primera persona que me enseñó a admirar y a entender la esgrima.<br>
+      Su recuerdo me enseñó a buscar orden en los ángulos, rigor en los números y que la distancia no es un vacío, sino una proporción que se calcula con compás.
+    </p>
+  </div>
+</footer>
+</body>
 </body>
 </html>
