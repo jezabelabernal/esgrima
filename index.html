@@ -1148,7 +1148,7 @@
         </article>
         <article class="kpi-card">
           <span>Tratados Catalogados</span>
-          <strong id="kpi-treatises">32</strong>
+          <strong id="kpi-treatises">35</strong>
           <small style="color:var(--parchment-muted)">Fuentes históricas y manuscritos catalogados</small>
         </article>
       </div>
@@ -3279,7 +3279,18 @@
   <div class="note-banner">
     <strong>Cómo consultar el glosario:</strong> Cada ficha recoge el <strong>término original</strong> con su etiqueta de idioma, la <strong>escuela o tradición</strong>, una <strong>definición clara e históricamente rigurosa</strong> y un enlace directo al <strong>Folio relacionado</strong> para ver esquemas, tratados o contexto doctrinal.
   </div>
-
+<div class="kpi-grid" style="margin-bottom:1.25rem;">
+    <article class="kpi-card">
+      <span>Términos Catalogados</span>
+      <strong id="kpi-glossary-total">0</strong>
+      <small style="color:var(--parchment-muted)">Entradas en GLOSSARY_DATA</small>
+    </article>
+    <article class="kpi-card">
+      <span>Términos Visibles</span>
+      <strong id="kpi-glossary-visible">0</strong>
+      <small style="color:var(--parchment-muted)">Según búsqueda, idioma, folio y letra</small>
+    </article>
+  </div>
   <div class="filters">
     <input type="text" id="search-glossary" placeholder="Buscar término original, definición, escuela o folio (p. ej. Fühlen, Cavazione, Atajo)..." style="min-width:300px; flex:1;">
     <select id="filter-glossary-lang" aria-label="Filtrar por tradición o idioma">
@@ -3788,11 +3799,14 @@
       { type: "Edición impresa", country: "España", school: "Española", author: "Manuel Cruzado y Peralta", title: "Las tretas de la vulgar y común esgrima...", year: "1702", publisher: "Imprenta de Melchor Álvarez (Madrid)", linkText: "Scribd — Las tretas de la vulgar y común esgrima", linkUrl: "https://es.scribd.com/document/189594206/Las-Tretas-de-La-Vulgar-Esgrima-Cruzado-y-Peralta", linkKind: "Copia digital" },
       { type: "Edición impresa", country: "España", school: "Española", author: "Luis Pacheco de Narváez (Ed. AGEA)", title: "Compendio de filosofía y destreza en el manejo de las armas, reducido a lo esencial", year: "Ed. moderna", publisher: "AGEA Editora", linkText: "AGEA Editora — Compendio reducido a lo esencial", linkUrl: "https://ageaeditora.com/es/producto/5621/", linkKind: "Edición crítica impresa (AGEA Editora)" }
     ];
-
+const kpiSchools = document.getElementById("kpi-schools");
+    if (kpiSchools && typeof schoolDetails === "object") {
+      kpiSchools.textContent = String(Object.keys(schoolDetails).length);
+    }
     document.getElementById("kpi-items").textContent = String(items.length);
     document.getElementById("kpi-tretas").textContent = String(tretas.length);
     document.getElementById("kpi-treatises").textContent = String(treatises.length);
-
+   
     const tabButtons = document.querySelectorAll(".tab-btn");
     const sections = document.querySelectorAll(".section");
 
@@ -4068,7 +4082,7 @@ const GLOSSARY_DATA = [
       { term: "Battuta", lang: "Italiano", school: "Escuela Italiana (Agrippa / Di Grassi / Capoferro)", folio: "Folio III", def: "Golpe seco o batimiento ejecutado contra la hoja del adversario para apartarla de la línea central y abrir un hueco antes de estocar o cortar." },
       { term: "Binden", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Döbringer / Meyer)", folio: "Folio III", def: "Acción de atar o enlazar las hojas en el contacto (Indes) para controlar la espada rival y sentir su presión mediante el Fühlen." },
       { term: "Bloßfechten", lang: "Alemán", school: "Escuela Alemana (Liechtenauer / Talhoffer / Meyer)", folio: "Folio I", def: "Combate 'sin armadura' o a cuerpo descubierto, contrapuesto al combate con arnés (Harnischfechten), centrado en el alcance, el Vor y los golpes maestros." },
-      { term: "Broquel", lang: "Español (Destreza)", school: "Tradición Europea e Ibérica (MS I.33 / Marozzo / Silver)", folio: "Folio II", def: "Escudo circular pequeño empuñado en la mano izquierda junto con la espada para proteger la mano armada, cerrar líneas de ataque y acompañar la estocada." },
+      { term: "Broquel", lang: "Multilingüe / Ibérico", school: "Tradición Europea e Ibérica (MS I.33 / Marozzo / Silver)", folio: "Folio II", def: "Escudo circular pequeño empuñado en la mano izquierda junto con la espada para proteger la mano armada, cerrar líneas de ataque y acompañar la estocada." },
       { term: "Cavazione", lang: "Italiano", school: "Escuela Italiana (Marozzo / Capoferro)", folio: "Folio III", def: "Movimiento por el que se libera la punta de la hoja contraria pasándola por debajo o alrededor de ella para buscar una línea descubierta." },
       { term: "Círculo Común", lang: "Español (Destreza)", school: "Verdadera Destreza (Carranza / Pacheco / Thibault)", folio: "Folio III", def: "Figura geométrica de referencia trazada sobre el suelo entre dos contendientes, sobre la que se analizan diámetros, cuerdas, ángulos y compases." },
       { term: "Compás", lang: "Español (Destreza)", school: "Verdadera Destreza (Pacheco / Etenhard / Rada)", folio: "Folio III", def: "Desplazamiento medido de pies y cuerpo (recto, extraño, de trepidación, transversal, curvo o mixto) para regular distancia, ángulo y exposición." },
@@ -4201,7 +4215,15 @@ function renderGlossary() {
     const letterInfo = activeGlossaryLetter === "Todas" ? "todas las iniciales" : `inicial «${activeGlossaryLetter}»`;
     countLabel.textContent = `Mostrando ${finalItems.length} de ${GLOSSARY_DATA.length} términos (${letterInfo})`;
   }
+const glossaryTotalEl = document.getElementById("kpi-glossary-total");
+  if (glossaryTotalEl && Array.isArray(GLOSSARY_DATA)) {
+    glossaryTotalEl.textContent = String(GLOSSARY_DATA.length);
+  }
 
+  const glossaryVisibleEl = document.getElementById("kpi-glossary-visible");
+  if (glossaryVisibleEl) {
+    glossaryVisibleEl.textContent = String(finalItems.length);
+  }
   if (!finalItems.length) {
     grid.innerHTML = `<p style="color:var(--parchment-muted); grid-column: 1 / -1;">No se encontraron términos que coincidan con los filtros seleccionados.</p>`;
     return;
